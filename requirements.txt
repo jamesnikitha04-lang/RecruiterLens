@@ -1,0 +1,8 @@
+flask
+pandas
+openpyxl
+fastembed
+chromadb
+groq
+python-dotenv
+gunicorn

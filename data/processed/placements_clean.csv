@@ -1,0 +1,379 @@
+company_name,department,academic_year,offer_count
+Ethnus,CIVIL,2022-23,6
+HYHAUS,CIVIL,2022-23,1
+Juego Studios,CIVIL,2022-23,1
+Rinex Technologies,CIVIL,2022-23,2
+Tech Mahindra,CIVIL,2022-23,4
+6D Technologies,CSE,2022-23,7
+Accord Software,CSE,2022-23,1
+E and Y,CSE,2022-23,2
+Emplay,CSE,2022-23,3
+Ethnus,CSE,2022-23,9
+First floor,CSE,2022-23,8
+HEXAWARE,CSE,2022-23,1
+IBM,CSE,2022-23,2
+IOPEX Technologies,CSE,2022-23,18
+Isocrates,CSE,2022-23,4
+Juego Studios,CSE,2022-23,1
+Lumen Tech,CSE,2022-23,1
+Maple Labs,CSE,2022-23,1
+PENTAGON SPACE,CSE,2022-23,1
+SONATA SOFTWARE,CSE,2022-23,1
+Specbee,CSE,2022-23,1
+Strategent Tech,CSE,2022-23,3
+TCS Digital,CSE,2022-23,5
+TCS Ninja,CSE,2022-23,3
+TECNOTREE,CSE,2022-23,4
+Talent Pace,CSE,2022-23,2
+Tech Mahindra,CSE,2022-23,5
+Thought works,CSE,2022-23,1
+Zscaler,CSE,2022-23,1
+6D Technologies,ECE,2022-23,2
+Accord Software,ECE,2022-23,2
+Amarakosha Tech,ECE,2022-23,2
+First floor,ECE,2022-23,6
+HEXAWARE,ECE,2022-23,1
+Happiest Minds,ECE,2022-23,2
+IBM,ECE,2022-23,1
+IOPEX Technologies,ECE,2022-23,13
+Juego Studios,ECE,2022-23,1
+PENTAGON SPACE,ECE,2022-23,1
+Rinex Technologies,ECE,2022-23,1
+SONATA SOFTWARE,ECE,2022-23,1
+Smartsoc,ECE,2022-23,3
+Strategent Tech,ECE,2022-23,3
+TCS Digital,ECE,2022-23,1
+TCS Ninja,ECE,2022-23,7
+TECNOTREE,ECE,2022-23,7
+Talent Pace,ECE,2022-23,1
+Tech Mahindra,ECE,2022-23,4
+6D Technologies,ISE,2022-23,11
+Accord Software,ISE,2022-23,2
+E and Y,ISE,2022-23,2
+FIRST AMERICAN,ISE,2022-23,1
+First floor,ISE,2022-23,3
+Happiest Minds,ISE,2022-23,1
+IOPEX Technologies,ISE,2022-23,21
+Isocrates,ISE,2022-23,6
+Juego Studios,ISE,2022-23,1
+Lumen Tech,ISE,2022-23,1
+PENTAGON SPACE,ISE,2022-23,1
+Rinex Technologies,ISE,2022-23,3
+Specbee,ISE,2022-23,1
+TCS Ninja,ISE,2022-23,5
+TECNOTREE,ISE,2022-23,6
+Technical Trainee,ISE,2022-23,1
+Coforge BPS,MBA,2022-23,5
+Edustation,MBA,2022-23,20
+Launched Global,MBA,2022-23,15
+Skillumni,MBA,2022-23,10
+Teachnook,MBA,2022-23,21
+6D Technologies,MCA,2022-23,4
+ARMSOFTECH AIR,MCA,2022-23,1
+Accenture,MCA,2022-23,1
+Armsoftech company,MCA,2022-23,1
+ExcelSoft Technologies Pvt Ltd,MCA,2022-23,1
+First Floor Digital agency,MCA,2022-23,3
+IOPEX Technologies,MCA,2022-23,3
+IQVIA Rds India pvt Ltd,MCA,2022-23,1
+"IQVIA, as Software developer",MCA,2022-23,1
+Intern at sukta solutions pvt Ltd,MCA,2022-23,1
+KodNest Technologies Pvt Ltd,MCA,2022-23,2
+Maharaja Institute of Technology Mysore,MCA,2022-23,1
+NDRK first grade college,MCA,2022-23,1
+Robosoft Technologies Private Limited,MCA,2022-23,1
+Software Engineer at Securaa.io,MCA,2022-23,1
+Sonata Software,MCA,2022-23,1
+TalentPace,MCA,2022-23,3
+AUTOMOTIVE EXCEL,MECHANICAL,2022-23,1
+Ethnus,MECHANICAL,2022-23,3
+INDO-MIM,MECHANICAL,2022-23,3
+Juego Studios,MECHANICAL,2022-23,1
+KGK Engineering,MECHANICAL,2022-23,3
+Quest Global,MECHANICAL,2022-23,2
+Rinex Technologies,MECHANICAL,2022-23,2
+SACHA ENGINEERING,MECHANICAL,2022-23,2
+Shahi Exports,MECHANICAL,2022-23,3
+TCS Ninja,MECHANICAL,2022-23,3
+Tech Mahindra,MECHANICAL,2022-23,1
+WELSPUN,MECHANICAL,2022-23,1
+AARBEE STRUCTURES,CIVIL,2023-24,4
+L & T,CIVIL,2023-24,1
+Nexus India Pvt Ltd,CIVIL,2023-24,16
+7 EDGE,CSE,2023-24,2
+Akamai Technologies,CSE,2023-24,2
+Destination Codegnan,CSE,2023-24,1
+EqualizeRCM,CSE,2023-24,2
+GODIGIT,CSE,2023-24,1
+IBM,CSE,2023-24,4
+IOPEX Technologies,CSE,2023-24,4
+ITC INFOTECH,CSE,2023-24,4
+TCS Digital,CSE,2023-24,5
+TCS Ninja,CSE,2023-24,4
+TCS Prime,CSE,2023-24,1
+UST GLOBAL,CSE,2023-24,4
+Akamai Technologies,ECE,2023-24,1
+EqualizeRCM,ECE,2023-24,7
+IBM,ECE,2023-24,1
+IOPEX Technologies,ECE,2023-24,3
+TCS Ninja,ECE,2023-24,3
+7 EDGE,ISE,2023-24,1
+EqualizeRCM,ISE,2023-24,6
+GODIGIT,ISE,2023-24,2
+IBM,ISE,2023-24,2
+IOPEX Technologies,ISE,2023-24,6
+ITC INFOTECH,ISE,2023-24,11
+TCS Ninja,ISE,2023-24,1
+Advanced Transmission,MBA,2023-24,1
+Bajaj Allianz,MBA,2023-24,1
+Berger Paints,MBA,2023-24,3
+Coforge,MBA,2023-24,5
+Edustation,MBA,2023-24,14
+Immaculate Education Service,MBA,2023-24,2
+Infosys,MBA,2023-24,2
+Launched,MBA,2023-24,16
+Launched Global,MBA,2023-24,1
+Narayana Health Care,MBA,2023-24,1
+Skillumni,MBA,2023-24,8
+Teachnook,MBA,2023-24,18
+Team Lease,MBA,2023-24,1
+ATME College of Engineering,MCA,2023-24,2
+Aahana Systems and Solutions,MCA,2023-24,1
+Accenture,MCA,2023-24,1
+Airowire Network Pvt Ltd,MCA,2023-24,1
+Alchemy Techsol India Pvt. Ltd.,MCA,2023-24,1
+BOSCH Limited Adugodi,MCA,2023-24,1
+Capgemini,MCA,2023-24,1
+Capulus Technologies Private Limited,MCA,2023-24,1
+Crayon,MCA,2023-24,1
+"DMS, RIE",MCA,2023-24,1
+G7 CR Technologies India Pvt. Ltd,MCA,2023-24,1
+Hutech Solutions,MCA,2023-24,1
+ICRC,MCA,2023-24,1
+Icube Consulting Services,MCA,2023-24,1
+Infosys,MCA,2023-24,4
+Isecurion Technology and Consulting Pvt Ltd,MCA,2023-24,1
+JSS Science and Technology University,MCA,2023-24,1
+Kyndryl,MCA,2023-24,1
+Maharaja Institute of Technology Mysore,MCA,2023-24,2
+Nakshatra Namaha Creations,MCA,2023-24,1
+Nexus Digitech Solutions,MCA,2023-24,1
+Outworx,MCA,2023-24,1
+Priacc Innovations,MCA,2023-24,1
+Relyonsoft Ltd,MCA,2023-24,1
+Resourcepro,MCA,2023-24,1
+Sanria Engineering and Consulting,MCA,2023-24,1
+Sree Cauvery First Grade College,MCA,2023-24,1
+Tech Mahindra,MCA,2023-24,1
+Theorem,MCA,2023-24,1
+VIRTUELE,MCA,2023-24,1
+Yeshas Academy,MCA,2023-24,1
+Difacto Robotics Automation,MECHANICAL,2023-24,1
+EqualizeRCM,MECHANICAL,2023-24,2
+Nexus India Pvt Ltd,MECHANICAL,2023-24,20
+RISHIFIBC,MECHANICAL,2023-24,1
+Aarbee Structures Pvt Ltd,CIVIL,2024-25,5
+Teachnook,CIVIL,2024-25,3
+CGS,CSE,2024-25,1
+Dyashin Technosoft Pvt Ltd,CSE,2024-25,3
+Evobi Automations,CSE,2024-25,2
+IBM,CSE,2024-25,2
+Infosys,CSE,2024-25,2
+Khyath Tech Media Pvt Ltd,CSE,2024-25,3
+Teachnook,CSE,2024-25,31
+Tech Mahindra,CSE,2024-25,4
+Technodyne Informatics,CSE,2024-25,2
+WizzyBox Pvt Ltd,CSE,2024-25,9
+EMMVEE ENERGY PVT LTD,ECE,2024-25,33
+Evobi Automations,ECE,2024-25,1
+Infosys,ECE,2024-25,3
+Leepra Technologies Pvt Ltd,ECE,2024-25,11
+Sanrad Medical Systems Pvt Ltd,ECE,2024-25,2
+Tata Electronics,ECE,2024-25,24
+Teachnook,ECE,2024-25,7
+ThinkSonic Global Solution Pvrt Ltd,ECE,2024-25,4
+CGS,ISE,2024-25,1
+Dyashin Technosoft Pvt Ltd,ISE,2024-25,2
+IBM,ISE,2024-25,3
+Infosys,ISE,2024-25,3
+Khyath Tech Media Pvt Ltd,ISE,2024-25,1
+Object IT Solutions,ISE,2024-25,2
+Teachnook,ISE,2024-25,13
+WizzyBox Pvt Ltd,ISE,2024-25,5
+"Advanced Transmission Pvt, Ltd",MBA,2024-25,10
+"Coforge BPS Pvt., Ltd.",MBA,2024-25,5
+EduStation,MBA,2024-25,9
+Intrainz Innovation,MBA,2024-25,14
+Launched Global,MBA,2024-25,35
+Muthoot Finance Corp,MBA,2024-25,2
+Skillumini,MBA,2024-25,3
+Skilluminy,MBA,2024-25,2
+"Skyra Techscape Pvt., Ltd.",MBA,2024-25,10
+Teachnook,MBA,2024-25,16
+Vidhyanth,MBA,2024-25,2
+"BRR Mahajana First Grade College, Mysuru",MCA,2024-25,1
+Bytamorph Zona Pvt Ltd,MCA,2024-25,1
+"Christ College Srirampura, Mysuru",MCA,2024-25,1
+Cyber Intelligence Global LLP,MCA,2024-25,3
+Infosys,MCA,2024-25,1
+Intrainz Innovation Private Ltd,MCA,2024-25,13
+Launched Global,MCA,2024-25,16
+Skillumni,MCA,2024-25,4
+"Skyra, Bengaluru",MCA,2024-25,10
+Spinny,MCA,2024-25,1
+"TCS, Bengaluru",MCA,2024-25,1
+V2Soft Pvt. Ltd,MCA,2024-25,1
+Vidyanth Edutech Pvt Ltd,MCA,2024-25,3
+Cleanfix Schevaran Systems PVT LTD,MECHANICAL,2024-25,1
+Conceptia Software Tecchnologies Pvt Ltd,MECHANICAL,2024-25,2
+EMMVEE ENERGY PVT LTD,MECHANICAL,2024-25,27
+HermanMiller,MECHANICAL,2024-25,1
+Teachnook,MECHANICAL,2024-25,2
+Anasol Counsultancy Services,AI,2025-26,1
+Awign,AI,2025-26,6
+Codeyoung,AI,2025-26,2
+Dhee Coding,AI,2025-26,2
+Global Quest Technologies,AI,2025-26,2
+IBM,AI,2025-26,3
+Innoknowvex Pvt Ltd,AI,2025-26,3
+Pentagon Space,AI,2025-26,3
+QSpiders,AI,2025-26,3
+SMG Ventures,AI,2025-26,6
+SR'S ADYAPAN EDUTECH PRIVATE LIMITED,AI,2025-26,1
+TCS Digital,AI,2025-26,1
+Unicorn Medix,AI,2025-26,1
+WizzyBox,AI,2025-26,1
+rProcess,AI,2025-26,7
+K12 Technologies,BCA,2025-26,8
+Pentagon Space,BCA,2025-26,5
+SR'S ADYAPAN EDUTECH PRIVATE LIMITED,BCA,2025-26,1
+Global Quest Technologies,BS,2025-26,1
+QSpiders,BS,2025-26,2
+Dhee Coding,CB,2025-26,1
+ABHIVRIDDHI CONSTRUCTIONS,CIVIL,2025-26,2
+ABHIVRIDDHI INFRATECH,CIVIL,2025-26,2
+ADVANCE ESTIMATING,CIVIL,2025-26,4
+BUILTECH ENGINEERING SOLUTIONS,CIVIL,2025-26,3
+CREDENZA BUILDING SOLUTIONS,CIVIL,2025-26,1
+DESAPEX,CIVIL,2025-26,3
+E CIVIL CONSULTING ENGINEERS,CIVIL,2025-26,1
+FOURTH WALL STUDIO,CIVIL,2025-26,3
+HOMBALE CONSTRUCTIONS,CIVIL,2025-26,2
+K12 TECHNOLOGIES,CIVIL,2025-26,1
+K12 Technologies,CIVIL,2025-26,3
+MGH INFRASTRUCTURES,CIVIL,2025-26,2
+MGH Infrastructure,CIVIL,2025-26,5
+NASCENT CONSTRUCTIONS,CIVIL,2025-26,2
+Nexus India INC,CIVIL,2025-26,6
+PLANIYA DESIGNS AND CONSTRUCTIONS,CIVIL,2025-26,1
+PRABODHITHA,CIVIL,2025-26,10
+PRAKRUTHI CONSTRUCTIONS,CIVIL,2025-26,2
+RK INFRASTRUCTURES,CIVIL,2025-26,1
+S R CONSTRUCTIONS,CIVIL,2025-26,4
+SHATHAYU CONSTRUCTIONS,CIVIL,2025-26,6
+SOBHA LIMITED,CIVIL,2025-26,6
+SURAKSHA CONSTRUCTIONS,CIVIL,2025-26,4
+THREE PLUS ARCHITECTS AND ENGINEERS,CIVIL,2025-26,4
+UNIVERSAL SURVEYORS AND SOIL TESTING LAB,CIVIL,2025-26,1
+YOHO INTERIORS,CIVIL,2025-26,7
+ZENITH CONSTRUCTIONS,CIVIL,2025-26,5
+ZERO 2 INFINITY,CIVIL,2025-26,2
+Alpha Innovations,CSBS,2025-26,3
+Awign,CSBS,2025-26,2
+Codeyoung,CSBS,2025-26,1
+Innoknowvex Pvt Ltd,CSBS,2025-26,1
+MGH Infrastructure,CSBS,2025-26,1
+Pentagon Space,CSBS,2025-26,4
+QSpiders,CSBS,2025-26,1
+SR'S ADYAPAN EDUTECH PRIVATE LIMITED,CSBS,2025-26,5
+WizzyBox,CSBS,2025-26,2
+SR'S ADYAPAN EDUTECH PRIVATE LIMITED,CSDS,2025-26,1
+ATEU Software,CSE,2025-26,4
+Awign,CSE,2025-26,2
+Codeyoung,CSE,2025-26,8
+Dhee Coding,CSE,2025-26,7
+Dyashin Technosoft Pvt. Ltd,CSE,2025-26,2
+HeartiestMind Technologies,CSE,2025-26,2
+IBM,CSE,2025-26,2
+Infosys,CSE,2025-26,3
+Jaro Education,CSE,2025-26,2
+MGH Infrastructure,CSE,2025-26,1
+Mphasis,CSE,2025-26,5
+Pentagon Space,CSE,2025-26,6
+QC Consulting Pvt Ltd.,CSE,2025-26,2
+QSpiders,CSE,2025-26,9
+SAVHN Tech Solutions,CSE,2025-26,3
+SMG Ventures,CSE,2025-26,4
+SR'S ADYAPAN EDUTECH PRIVATE LIMITED,CSE,2025-26,6
+STEM Avishkar,CSE,2025-26,1
+TCS Digital,CSE,2025-26,2
+Theorem,CSE,2025-26,1
+VSTAND4U,CSE,2025-26,2
+Vlookup Business Solutions Pvt. Ltd.,CSE,2025-26,2
+WizzyBox,CSE,2025-26,4
+rProcess,CSE,2025-26,13
+Rangsons Aerospace Private Limited,CSE-AI,2025-26,2
+Xtransmatrix,CSE-AI,2025-26,2
+Altimetrik,DS,2025-26,1
+Awign,DS,2025-26,1
+Codeyoung,DS,2025-26,1
+Dhee Coding,DS,2025-26,9
+DigiBull AI Private Limited,DS,2025-26,2
+EV91 Technologies Pvt. Ltd.,DS,2025-26,1
+Infosys,DS,2025-26,1
+Jaro Education,DS,2025-26,1
+MGH Infrastructure,DS,2025-26,1
+Pentagon Space,DS,2025-26,1
+QSpiders,DS,2025-26,2
+SMG Ventures,DS,2025-26,1
+SR'S ADYAPAN EDUTECH PRIVATE LIMITED,DS,2025-26,1
+VSTAND4U,DS,2025-26,1
+WizzyBox,DS,2025-26,3
+Dhee Coding,ECE,2025-26,1
+EMMVEE Energy Private Limited,ECE,2025-26,60
+Elobchip Electronics,ECE,2025-26,3
+Foxconn,ECE,2025-26,15
+K12 Technologies,ECE,2025-26,3
+Kaynes Technology India Limited,ECE,2025-26,6
+MGH Infrastructure,ECE,2025-26,2
+Machani Ramesh Engineering Pvt. Ltd.,ECE,2025-26,8
+SASMOS HET Technologies,ECE,2025-26,4
+Tayana Mobility Technologies Pvt. Ltd.,ECE,2025-26,1
+Tycoon Innovative Technology,ECE,2025-26,7
+VSTAND4U,ECE,2025-26,1
+WizzyBox,ECE,2025-26,2
+esenz innovations pvt. ltd.,ECE,2025-26,3
+Alpha Innovations,ISE,2025-26,2
+Awign,ISE,2025-26,12
+DigiBull AI Private Limited,ISE,2025-26,1
+EV91 Technologies Pvt. Ltd.,ISE,2025-26,1
+Global Quest Technologies,ISE,2025-26,4
+HeartiestMind Technologies,ISE,2025-26,3
+PEOL Technologies,ISE,2025-26,1
+SR'S ADYAPAN EDUTECH PRIVATE LIMITED,ISE,2025-26,4
+Sniper Systems & Solutions Pvt Ltd.,ISE,2025-26,3
+Theorem,ISE,2025-26,5
+rProcess,ISE,2025-26,4
+Globussoft,MBA,2025-26,3
+Intraniz / Internspot,MBA,2025-26,50
+WizzyBox,MBA,2025-26,8
+Dyashin Technosoft Pvt. Ltd,MCA,2025-26,1
+Global Quest Technologies,MCA,2025-26,5
+MGH Infrastructure,MCA,2025-26,1
+Pentagon Space,MCA,2025-26,25
+WizzyBox,MCA,2025-26,1
+AT & S,MECHANICAL,2025-26,3
+AUNDE Boshoku Pvt. Ltd.,MECHANICAL,2025-26,2
+Askar Microns,MECHANICAL,2025-26,1
+BK Power Tech,MECHANICAL,2025-26,5
+IFFCO Dubai,MECHANICAL,2025-26,3
+Kaynes Technology,MECHANICAL,2025-26,5
+Kuduma Precisions,MECHANICAL,2025-26,6
+MGH Infrastructure,MECHANICAL,2025-26,2
+NBS Bio Scientific Pvt. Ltd,MECHANICAL,2025-26,9
+NNF Tech Pvt ltd,MECHANICAL,2025-26,2
+Omni Matrix Pvt ltd,MECHANICAL,2025-26,1
+Padmini Aromatics,MECHANICAL,2025-26,2
+Pricol Precision Products Pvt. Ltd,MECHANICAL,2025-26,9
+RP Automation,MECHANICAL,2025-26,2
+Trelleborg India Pvt. Ltd,MECHANICAL,2025-26,4
