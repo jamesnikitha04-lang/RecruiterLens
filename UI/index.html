@@ -2,923 +2,249 @@
 <html lang="en">
 
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>RecruiterLens — MIT Mysore Placement Explorer</title>
-  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
-    globalThis.tailwind = globalThis.tailwind || {};
-    globalThis.tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          colors: {
-            'light-primary': '#00666C',
-            'light-on-primary': '#FFFFFF',
-            'light-primary-container': '#008189',
-            'light-on-primary-container': '#F4FEFF',
-            'light-secondary': '#575C82',
-            'light-on-secondary': '#FFFFFF',
-            'light-secondary-container': '#CDD1FE',
-            'light-on-secondary-container': '#54597F',
-            'light-tertiary': '#7B5500',
-            'light-on-tertiary': '#FFFFFF',
-            'light-tertiary-container': '#9B6C00',
-            'light-on-tertiary-container': '#FFFBFF',
-            'light-error': '#BA1A1A',
-            'light-on-error': '#FFFFFF',
-            'light-error-container': '#FFDAD6',
-            'light-on-error-container': '#93000A',
-            'light-background': '#F6FAFA',
-            'light-on-background': '#171C1D',
-            'light-surface': '#F6FAFA',
-            'light-surface-dim': '#D6DBDB',
-            'light-surface-bright': '#F6FAFA',
-            'light-surface-container-lowest': '#FFFFFF',
-            'light-surface-container-low': '#F0F4F4',
-            'light-surface-container': '#EAEFEF',
-            'light-surface-container-high': '#E4E9E9',
-            'light-surface-container-highest': '#DFE3E3',
-            'light-on-surface': '#171C1D',
-            'light-surface-variant': '#D8E5E6',
-            'light-on-surface-variant': '#3D494A',
-            'light-outline': '#6D797A',
-            'light-outline-variant': '#BCC9CA',
-            'light-inverse-surface': '#2C3132',
-            'light-inverse-on-surface': '#EDF2F2',
-            'light-inverse-primary': '#69D6DF',
-            'light-shadow': '#000000',
-            'light-scrim': '#000000',
-            'dark-primary': '#69D6DF',
-            'dark-on-primary': '#00363A',
-            'dark-primary-container': '#239FA8',
-            'dark-on-primary-container': '#002123',
-            'dark-secondary': '#BFC4F0',
-            'dark-on-secondary': '#292E51',
-            'dark-secondary-container': '#3F4469',
-            'dark-on-secondary-container': '#AEB2DE',
-            'dark-tertiary': '#FFBA36',
-            'dark-on-tertiary': '#432C00',
-            'dark-tertiary-container': '#BF8600',
-            'dark-on-tertiary-container': '#2A1A00',
-            'dark-error': '#FFB4AB',
-            'dark-on-error': '#690005',
-            'dark-error-container': '#93000A',
-            'dark-on-error-container': '#FFDAD6',
-            'dark-background': '#0F1415',
-            'dark-on-background': '#DFE3E3',
-            'dark-surface': '#0F1415',
-            'dark-surface-dim': '#0F1415',
-            'dark-surface-bright': '#353A3A',
-            'dark-surface-container-lowest': '#0A0F10',
-            'dark-surface-container-low': '#171C1D',
-            'dark-surface-container': '#1B2121',
-            'dark-surface-container-high': '#262B2B',
-            'dark-surface-container-highest': '#303636',
-            'dark-on-surface': '#DFE3E3',
-            'dark-surface-variant': '#3D494A',
-            'dark-on-surface-variant': '#BCC9CA',
-            'dark-outline': '#879394',
-            'dark-outline-variant': '#3D494A',
-            'dark-inverse-surface': '#DFE3E3',
-            'dark-inverse-on-surface': '#2C3132',
-            'dark-inverse-primary': '#00696F',
-            'dark-shadow': '#000000',
-            'dark-scrim': '#000000',
-          },
-          borderRadius: {
-            'sm': '4px',
-            'DEFAULT': '6px',
-            'md': '8px',
-            'lg': '12px',
-            'full': '9999px',
-          },
-          spacing: {
-            'gutter-xs': '4px',
-            'gutter-sm': '8px',
-            'gutter-md': '12px',
-            'gutter-lg': '16px',
-            'gutter-xl': '24px',
-            'section': '32px',
-            'page-margin': '24px',
-          },
-          fontFamily: {
-            'display': ['"Literata"', 'sans-serif'],
-            'headline': ['"Literata"', 'sans-serif'],
-            'title': ['"Andika"', 'sans-serif'],
-            'body': ['"Andika"', 'sans-serif'],
-            'label': ['"Andika"', 'sans-serif'],
-            'mono': ['"Source Code Pro"', 'monospace'],
-          },
-          fontSize: {
-            'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.4px', fontWeight: '600' }],
-            'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
-            'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '600' }],
-            'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
-            'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
-            'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
-            'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
-            'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
-            'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
-            'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
-            'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '700' }],
-            'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '700' }],
-            'mono-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
-            'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
-            'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
-          },
-          transitionDuration: {
-            'state-change': '100ms',
-            'surface-enter': '200ms',
-            'surface-exit': '150ms',
-          },
-          transitionDelay: {
-            'state-change': '0ms',
-            'surface-enter': '0ms',
-            'surface-exit': '0ms',
-          },
-          transitionTimingFunction: {
-            'state-change': 'ease-out',
-            'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
-            'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
-          },
-        },
-      },
-    };
-    if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
-  </script>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&amp;family=Literata:wght@500;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap"
-    rel="stylesheet">
-  <link
-    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block"
-    rel="stylesheet">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RecruiterLens — MIT Mysore Placement Discovery</title>
+  <script src="https://cdn.tailwindcss.com"></script>
   <style>
-    .material-symbols-outlined,
-    .material-symbols-rounded,
-    .material-symbols-sharp,
-    .material-icons {
-      display: inline-block;
-      width: 1em;
-      height: 1em;
-      line-height: 1 !important;
-      box-sizing: content-box;
-      overflow: hidden;
-      white-space: nowrap;
-      direction: ltr;
-      vertical-align: middle;
+    body {
+      background-image: linear-gradient(rgba(8, 8, 8, 0.82), rgba(10, 10, 10, 0.90)), url('/UI/campus.jpg');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      color: #f5e6c8;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    .gold-gradient {
+      background: linear-gradient(135deg, #d4af37 0%, #f5d061 50%, #b8860b 100%);
+      color: #0a0a0a;
+    }
+
+    .gold-border {
+      border-color: rgba(212, 175, 55, 0.45);
+    }
+
+    .glass-dark {
+      background: rgba(14, 14, 14, 0.86);
+      backdrop-filter: blur(10px);
     }
   </style>
 </head>
 
-<body class="bg-light-surface text-light-on-surface font-body antialiased">
-  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+<body class="min-h-screen flex flex-col">
 
-    <!-- Top Academic Header -->
-    <header class="bg-light-surface-container-lowest border-b border-light-outline-variant">
-      <div
-        class="max-w-[1200px] mx-auto px-gutter-lg md:px-page-margin py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
-        <div class="flex items-center gap-gutter-md">
-          <div class="w-9 h-9 rounded bg-light-primary text-light-on-primary flex items-center justify-center">
-            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">query_stats</span>
-          </div>
-          <div class="flex flex-col">
-            <span data-design-text-token="title-md"
-              class="font-title text-title-md text-light-on-surface">RecruiterLens</span>
-            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">MIT
-              Mysore • Placement Archive</span>
-          </div>
-        </div>
-        <div class="flex items-center gap-gutter-sm">
-          <span data-design-text-token="mono-sm"
-            class="font-mono text-mono-sm tabular-nums px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant">
-            Records: 2021–2025
-          </span>
-        </div>
-      </div>
-    </header>
-
-    <!-- Main Content -->
-    <main
-      class="flex-1 w-full max-w-[1200px] mx-auto px-gutter-lg md:px-page-margin py-section flex flex-col gap-section">
-
-      <!-- Welcome Hero & Natural Language Search -->
-      <section aria-labelledby="welcome-heading"
-        class="flex flex-col items-center text-center gap-gutter-lg max-w-3xl mx-auto w-full">
-        <div class="flex flex-col gap-gutter-sm">
-          <h1 id="welcome-heading" data-design-text-token="display-lg"
-            class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance">
-            Welcome to RecruiterLens
-          </h1>
-          <p data-design-text-token="body-lg"
-            class="font-body text-body-lg text-light-on-surface-variant text-pretty max-w-2xl mx-auto">
-            Explore MIT Mysore’s historical campus placement data. Ask natural language questions or filter by
-            engineering branch to review past recruiters, hiring years, and cross-branch offer counts.
-          </p>
-        </div>
-
-        <!-- Natural Language Search Box -->
-        <div class="w-full">
-          <!-- COMPONENT: searchbar-standard -->
-          <form id="placement-search-form" data-component-id="searchbar-standard" data-component-type="searchbar"
-            data-component-variant="standard" role="search"
-            class="flex items-center w-full rounded bg-light-surface-container-lowest border border-light-outline-variant focus-within:border-light-primary focus-within:ring-1 focus-within:ring-light-primary p-gutter-xs transition-colors duration-state-change ease-state-change">
-            <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant pl-gutter-md pr-gutter-sm"
-              aria-hidden="true">search</span>
-            <input id="search-input" type="search" aria-label="Ask a natural language placement question"
-              placeholder="Ask a question (e.g., Which companies hired ECE students in 2024?)"
-              class="flex-1 bg-transparent border-none focus:ring-0 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant py-gutter-sm">
-            <button id="clear-search-btn" type="button" aria-label="Clear search query"
-              class="hidden items-center justify-center w-8 h-8 rounded text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low mr-gutter-xs">
-              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
-            </button>
-            <button type="submit" aria-label="Submit search"
-              class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
-              <span data-design-text-token="label-lg" class="font-label text-label-lg">Ask</span>
-            </button>
-          </form>
-        </div>
-
-        <!-- Example Questions for Students -->
-        <div class="flex flex-col items-center gap-gutter-sm w-full">
-          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">
-            Try an example question:
-          </span>
-          <div class="flex flex-wrap items-center justify-center gap-gutter-sm">
-            <!-- COMPONENT: chip-with-icon -->
-            <button data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon"
-              type="button" data-example-query="Which companies hired ECE students in 2024?"
-              class="example-query-btn inline-flex items-center gap-1.5 px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant hover:bg-light-surface-variant focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
-              <span class="material-symbols-outlined text-[16px] text-light-primary"
-                aria-hidden="true">auto_awesome</span>
-              <span data-design-text-token="body-sm" class="font-body text-body-sm">Which companies hired ECE students
-                in 2024?</span>
-            </button>
-
-            <button data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon"
-              type="button" data-example-query="Show Infosys offers across all branches"
-              class="example-query-btn inline-flex items-center gap-1.5 px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant hover:bg-light-surface-variant focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
-              <span class="material-symbols-outlined text-[16px] text-light-primary"
-                aria-hidden="true">auto_awesome</span>
-              <span data-design-text-token="body-sm" class="font-body text-body-sm">Show Infosys offers across all
-                branches</span>
-            </button>
-
-            <button data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon"
-              type="button" data-example-query="Core recruiters for Mechanical Engineering"
-              class="example-query-btn inline-flex items-center gap-1.5 px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant hover:bg-light-surface-variant focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
-              <span class="material-symbols-outlined text-[16px] text-light-primary"
-                aria-hidden="true">auto_awesome</span>
-              <span data-design-text-token="body-sm" class="font-body text-body-sm">Core recruiters for Mechanical
-                Engineering</span>
-            </button>
-
-            <button data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon"
-              type="button" data-example-query="Did Google hire from MIT Mysore?"
-              class="example-query-btn inline-flex items-center gap-1.5 px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant hover:bg-light-surface-variant focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
-              <span class="material-symbols-outlined text-[16px] text-light-primary"
-                aria-hidden="true">help_outline</span>
-              <span data-design-text-token="body-sm" class="font-body text-body-sm">Did Google hire from MIT
-                Mysore?</span>
-            </button>
-          </div>
-        </div>
-      </section>
-
-      <!-- Branch Selection & View Controls Bar -->
-      <section aria-label="Branch selection and display controls"
-        class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-lg flex flex-col md:flex-row md:items-center justify-between gap-gutter-lg">
-        <div class="flex flex-col sm:flex-row sm:items-center gap-gutter-md">
-          <span data-design-text-token="label-md"
-            class="font-label text-label-md text-light-on-surface-variant shrink-0">
-            Select Branch:
-          </span>
-          <div class="flex flex-wrap items-center gap-gutter-sm" role="group" aria-label="MIT Mysore Branches">
-            <!-- COMPONENT: chip-filter-selected -->
-            <button data-component-id="chip-filter-selected" data-component-type="chip" data-component-variant="filter"
-              aria-pressed="true" type="button" data-branch="ALL"
-              class="branch-chip inline-flex items-center gap-1.5 px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary border border-light-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
-              <span data-design-text-token="label-md" class="font-label text-label-md">All Branches</span>
-            </button>
-
-            <!-- COMPONENT: chip-action -->
-            <button data-component-id="chip-action" data-component-type="chip" data-component-variant="filter"
-              aria-pressed="false" type="button" data-branch="CSE"
-              class="branch-chip inline-flex items-center gap-1.5 px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant hover:bg-light-surface-container-low hover:text-light-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
-              <span data-design-text-token="label-md" class="font-label text-label-md">CSE</span>
-            </button>
-
-            <button data-component-id="chip-action" data-component-type="chip" data-component-variant="filter"
-              aria-pressed="false" type="button" data-branch="ISE"
-              class="branch-chip inline-flex items-center gap-1.5 px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant hover:bg-light-surface-container-low hover:text-light-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
-              <span data-design-text-token="label-md" class="font-label text-label-md">ISE</span>
-            </button>
-
-            <button data-component-id="chip-action" data-component-type="chip" data-component-variant="filter"
-              aria-pressed="false" type="button" data-branch="ECE"
-              class="branch-chip inline-flex items-center gap-1.5 px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant hover:bg-light-surface-container-low hover:text-light-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
-              <span data-design-text-token="label-md" class="font-label text-label-md">ECE</span>
-            </button>
-
-            <button data-component-id="chip-action" data-component-type="chip" data-component-variant="filter"
-              aria-pressed="false" type="button" data-branch="ME"
-              class="branch-chip inline-flex items-center gap-1.5 px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant hover:bg-light-surface-container-low hover:text-light-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
-              <span data-design-text-token="label-md" class="font-label text-label-md">ME</span>
-            </button>
-
-            <button data-component-id="chip-action" data-component-type="chip" data-component-variant="filter"
-              aria-pressed="false" type="button" data-branch="CE"
-              class="branch-chip inline-flex items-center gap-1.5 px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant hover:bg-light-surface-container-low hover:text-light-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
-              <span data-design-text-token="label-md" class="font-label text-label-md">CE</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- View Mode Toggle (Cards / Table) -->
-        <div class="flex items-center gap-gutter-sm shrink-0">
-          <span data-design-text-token="label-md"
-            class="font-label text-label-md text-light-on-surface-variant">View:</span>
-          <div
-            class="inline-flex rounded border border-light-outline-variant bg-light-surface-container-low p-gutter-xs gap-gutter-xs"
-            role="group" aria-label="Company display format">
-            <!-- COMPONENT: button-with-icon -->
-            <button id="view-cards-btn" data-component-id="button-with-icon-active" data-component-type="button"
-              data-component-variant="with-icon" type="button" aria-pressed="true"
-              class="inline-flex items-center gap-1.5 px-gutter-md py-gutter-xs rounded-sm bg-light-surface-container-lowest text-light-primary border border-light-outline-variant transition-colors duration-state-change ease-state-change">
-              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">grid_view</span>
-              <span data-design-text-token="label-md" class="font-label text-label-md">Cards</span>
-            </button>
-            <button id="view-table-btn" data-component-id="button-with-icon" data-component-type="button"
-              data-component-variant="with-icon" type="button" aria-pressed="false"
-              class="inline-flex items-center gap-1.5 px-gutter-md py-gutter-xs rounded-sm text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change">
-              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">table_chart</span>
-              <span data-design-text-token="label-md" class="font-label text-label-md">Table</span>
-            </button>
-          </div>
-        </div>
-      </section>
-
-      <!-- Active Answer Summary Banner -->
-      <div id="answer-banner"
-        class="hidden bg-light-surface-container-low border border-light-outline-variant rounded px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
-        <div class="flex items-center gap-gutter-sm">
-          <span class="material-symbols-outlined text-[20px] text-light-primary" aria-hidden="true">insights</span>
-          <p id="answer-summary-text" data-design-text-token="body-md"
-            class="font-body text-body-md text-light-on-surface"></p>
-        </div>
-        <button id="reset-banner-btn" data-component-id="button-secondary" data-component-type="button"
-          data-component-variant="secondary" type="button"
-          class="inline-flex items-center gap-1.5 px-gutter-md py-gutter-xs rounded bg-light-surface-container-lowest text-light-primary border border-light-outline-variant hover:bg-light-surface-container transition-colors duration-state-change ease-state-change">
-          <span data-design-text-token="label-md" class="font-label text-label-md">Reset Query</span>
-        </button>
-      </div>
-
-      <!-- Empty State: No Hiring Record Found -->
-      <section id="empty-state" aria-live="polite"
-        class="hidden bg-light-surface-container-lowest border border-light-outline-variant rounded p-section flex flex-col items-center text-center gap-gutter-md">
-        <div
-          class="w-12 h-12 rounded-full bg-light-surface-container-low text-light-secondary flex items-center justify-center border border-light-outline-variant">
-          <span class="material-symbols-outlined text-[24px]" aria-hidden="true">search_off</span>
-        </div>
-        <div class="flex flex-col gap-gutter-xs max-w-lg">
-          <h2 id="empty-state-title" data-design-text-token="headline-md"
-            class="font-headline text-headline-md text-light-on-surface">
-            No matching placement records found.
-          </h2>
-          <p id="empty-state-message" data-design-text-token="body-md"
-            class="font-body text-body-md text-light-on-surface-variant text-pretty">
-            No historical MIT Mysore placement records match your current query. Try broadening your branch selection or
-            searching for another recruiter.
-          </p>
-        </div>
-        <div class="flex flex-wrap items-center justify-center gap-gutter-md pt-gutter-sm">
-          <!-- COMPONENT: button-primary -->
-          <button id="empty-reset-btn" data-component-id="button-primary" data-component-type="button"
-            data-component-variant="primary" type="button"
-            class="inline-flex items-center justify-center gap-2 px-gutter-lg py-gutter-sm rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
-            <span data-design-text-token="label-lg" class="font-label text-label-lg">Show All Recruiters</span>
-          </button>
-          <!-- COMPONENT: button-secondary -->
-          <button id="empty-suggestion-btn" data-component-id="button-secondary" data-component-type="button"
-            data-component-variant="secondary" type="button"
-            class="inline-flex items-center justify-center gap-2 px-gutter-lg py-gutter-sm rounded bg-light-surface-container-lowest text-light-primary border border-light-outline-variant hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
-            <span data-design-text-token="label-lg" class="font-label text-label-lg">Try: Infosys offers</span>
-          </button>
-        </div>
-      </section>
-
-      <!-- Company Details Section (Cards or Table) -->
-      <section id="company-results-section" aria-labelledby="company-results-heading"
-        class="flex flex-col gap-gutter-lg">
-        <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
-          <div>
-            <h2 id="company-results-heading" data-design-text-token="headline-lg"
-              class="font-headline text-headline-lg text-light-on-surface">
-              Company Hiring Records
-            </h2>
-            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
-              Historical recruitment years and total student offers by company.
-            </p>
-          </div>
-          <span id="results-count" data-design-text-token="mono-sm"
-            class="font-mono text-mono-sm tabular-nums text-light-on-surface-variant">
-            Showing 6 companies
-          </span>
-        </div>
-
-        <!-- Cards Grid View -->
-        <div id="company-cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
-          <!-- Populated dynamically from dataset -->
-        </div>
-
-        <!-- Company Details Table View -->
-        <div id="company-table-container" class="hidden w-full overflow-x-auto">
-          <!-- COMPONENT: table-standard -->
-          <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard"
-            class="w-full rounded bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden">
-            <table class="w-full text-left border-collapse">
-              <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
-                <tr>
-                  <th scope="col"
-                    class="px-gutter-lg py-gutter-md font-label text-label-md text-light-on-surface-variant">
-                    <span data-design-text-token="label-md">Company</span>
-                  </th>
-                  <th scope="col"
-                    class="px-gutter-md py-gutter-md font-label text-label-md text-light-on-surface-variant">
-                    <span data-design-text-token="label-md">Sector</span>
-                  </th>
-                  <th scope="col"
-                    class="px-gutter-md py-gutter-md font-label text-label-md text-light-on-surface-variant">
-                    <span data-design-text-token="label-md">Recruitment Years</span>
-                  </th>
-                  <th scope="col"
-                    class="px-gutter-md py-gutter-md font-label text-label-md text-light-on-surface-variant">
-                    <span data-design-text-token="label-md">Branches Hired</span>
-                  </th>
-                  <th scope="col"
-                    class="px-gutter-lg py-gutter-md font-label text-label-md text-light-on-surface text-right">
-                    <span data-design-text-token="label-md">Total Offers</span>
-                  </th>
-                </tr>
-              </thead>
-              <tbody id="company-table-body" class="divide-y divide-light-outline-variant">
-                <!-- Populated dynamically -->
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      <!-- Cross-Branch Company Comparison Matrix -->
-      <section id="comparison-section" aria-labelledby="comparison-heading" class="flex flex-col gap-gutter-lg">
-        <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
-          <div>
-            <h2 id="comparison-heading" data-design-text-token="headline-lg"
-              class="font-headline text-headline-lg text-light-on-surface">
-              Cross-Branch Company Comparison
-            </h2>
-            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
-              Side-by-side distribution of historical offers across MIT Mysore engineering departments.
-            </p>
-          </div>
-          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
-            Dash (—) indicates 0 recorded offers
-          </span>
-        </div>
-
-        <div class="w-full overflow-x-auto">
-          <!-- COMPONENT: table-standard -->
-          <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard"
-            class="w-full rounded bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden">
-            <table class="w-full text-left border-collapse">
-              <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
-                <tr>
-                  <th scope="col"
-                    class="px-gutter-lg py-gutter-md font-label text-label-md text-light-on-surface-variant">
-                    <span data-design-text-token="label-md">Company</span>
-                  </th>
-                  <th scope="col"
-                    class="px-gutter-md py-gutter-md font-label text-label-md text-light-on-surface-variant">
-                    <span data-design-text-token="label-md">Years</span>
-                  </th>
-                  <th scope="col" data-col-branch="CSE"
-                    class="comparison-col-header px-gutter-md py-gutter-md font-label text-label-md text-light-on-surface-variant text-right">
-                    <span data-design-text-token="label-md">CSE</span>
-                  </th>
-                  <th scope="col" data-col-branch="ISE"
-                    class="comparison-col-header px-gutter-md py-gutter-md font-label text-label-md text-light-on-surface-variant text-right">
-                    <span data-design-text-token="label-md">ISE</span>
-                  </th>
-                  <th scope="col" data-col-branch="ECE"
-                    class="comparison-col-header px-gutter-md py-gutter-md font-label text-label-md text-light-on-surface-variant text-right">
-                    <span data-design-text-token="label-md">ECE</span>
-                  </th>
-                  <th scope="col" data-col-branch="ME"
-                    class="comparison-col-header px-gutter-md py-gutter-md font-label text-label-md text-light-on-surface-variant text-right">
-                    <span data-design-text-token="label-md">ME</span>
-                  </th>
-                  <th scope="col" data-col-branch="CE"
-                    class="comparison-col-header px-gutter-md py-gutter-md font-label text-label-md text-light-on-surface-variant text-right">
-                    <span data-design-text-token="label-md">CE</span>
-                  </th>
-                  <th scope="col"
-                    class="px-gutter-lg py-gutter-md font-label text-label-md text-light-on-surface text-right">
-                    <span data-design-text-token="label-md">Total</span>
-                  </th>
-                </tr>
-              </thead>
-              <tbody id="comparison-table-body" class="divide-y divide-light-outline-variant">
-                <!-- Populated dynamically -->
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-    </main>
-
-    <!-- Footer Disclaimer -->
-    <footer class="bg-light-surface-container-low border-t border-light-outline-variant mt-auto">
-      <div
-        class="max-w-[1200px] mx-auto px-gutter-lg md:px-page-margin py-gutter-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-sm">
-        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
-          RecruiterLens provides information based on historical MIT Mysore placement data. Past hiring records do not
-          guarantee future recruitment drives.
-        </p>
-        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant shrink-0">
-          MIT Mysore
-        </span>
-      </div>
-    </footer>
-
+  <!-- Welcome Pop-up Modal -->
+  <div id="welcome-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/80 px-4">
+    <div class="glass-dark border border-[#d4af37] rounded-2xl max-w-md w-full p-6 text-center shadow-2xl">
+      <div class="w-12 h-12 mx-auto mb-3 rounded-full gold-gradient flex items-center justify-center font-bold text-xl">
+        R</div>
+      <h2 class="text-2xl font-bold text-[#f5d061] mb-2">Welcome to RecruiterLens!</h2>
+      <p class="text-sm text-amber-100/80 mb-5">
+        Explore 4 years of historical MIT Mysore campus placement data. Ask any question about companies, branches,
+        years, or offer counts.
+      </p>
+      <button id="close-welcome-btn"
+        class="gold-gradient font-semibold px-6 py-2.5 rounded-full text-sm hover:opacity-90 transition cursor-pointer">
+        Get Started
+      </button>
+    </div>
   </div>
+
+  <!-- Header -->
+  <header
+    class="w-full px-6 py-4 flex items-center justify-between border-b border-[#d4af37]/25 bg-black/50 backdrop-blur-md">
+    <div class="flex items-center gap-3">
+      <div class="w-9 h-9 rounded-lg gold-gradient flex items-center justify-center font-bold text-lg">R</div>
+      <span class="text-xl font-bold tracking-wide text-[#f5d061]">RecruiterLens</span>
+    </div>
+    <span class="text-xs text-[#d4af37]/80 uppercase tracking-widest">MIT Mysore Placements</span>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 flex flex-col items-center justify-center px-4 py-10">
+    <div class="w-full max-w-3xl text-center mb-8">
+      <h1 class="text-3xl sm:text-5xl font-extrabold text-[#f5d061] mb-3 tracking-tight">
+        Find Your Placement Insights
+      </h1>
+      <p class="text-sm sm:text-base text-amber-100/80">
+        Search MIT Mysore historical recruiters, branch-wise hiring, and offer counts.
+      </p>
+    </div>
+
+    <!-- Google-Style Search Box with Dropdown -->
+    <div class="w-full max-w-2xl relative mb-8">
+      <form id="placement-search-form"
+        class="relative flex items-center glass-dark border-2 border-[#d4af37]/60 rounded-full px-4 py-2 shadow-xl focus-within:border-[#f5d061]">
+        <svg class="w-5 h-5 text-[#d4af37] mr-3 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z" />
+        </svg>
+        <input id="search-input" type="text" autocomplete="off"
+          placeholder="Ask a placement question (e.g., Which companies hired CSE in 2024-25?)..."
+          class="w-full bg-transparent text-amber-50 placeholder-amber-200/50 focus:outline-none text-sm sm:text-base py-1.5" />
+        <button type="submit"
+          class="gold-gradient font-semibold px-5 py-2 rounded-full text-sm ml-2 shrink-0 hover:opacity-90 transition cursor-pointer">
+          Search
+        </button>
+      </form>
+
+      <!-- Dropdown Suggestions (hidden initially, shown on focus/input) -->
+      <div id="search-dropdown"
+        class="hidden absolute left-0 right-0 mt-2 glass-dark border border-[#d4af37]/50 rounded-2xl shadow-2xl overflow-hidden z-30">
+        <div class="px-4 py-2 text-xs uppercase tracking-wider text-[#d4af37]/70 border-b border-[#d4af37]/20">
+          Suggested Placement Queries
+        </div>
+        <ul id="dropdown-list" class="divide-y divide-[#d4af37]/15 text-left text-sm"></ul>
+      </div>
+    </div>
+
+    <!-- Results Section (Hidden initially, shown ONLY after asking a query) -->
+    <section id="results-section" class="hidden w-full max-w-5xl space-y-6">
+      <!-- Phase 6 Guarded Answer -->
+      <div class="glass-dark border gold-border rounded-2xl p-6 shadow-xl">
+        <h2 class="text-sm font-semibold uppercase tracking-wider text-[#d4af37] mb-2">RecruiterLens Answer</h2>
+        <div id="ai-answer-box" class="text-amber-50 text-sm sm:text-base whitespace-pre-line leading-relaxed"></div>
+      </div>
+
+      <!-- Company Offers Graph -->
+      <div id="chart-card" class="hidden glass-dark border gold-border rounded-2xl p-6 shadow-xl">
+        <h2 class="text-sm font-semibold uppercase tracking-wider text-[#d4af37] mb-4">Company Offer Distribution</h2>
+        <div id="offer-chart" class="space-y-3"></div>
+      </div>
+
+      <!-- Company Details Cards -->
+      <div id="cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="w-full px-6 py-4 text-center text-xs text-amber-200/70 border-t border-[#d4af37]/25 bg-black/60">
+    RecruiterLens provides information based on historical MIT Mysore placement data. Past hiring records do not
+    guarantee future recruitment drives.
+  </footer>
 
   <script>
     (function () {
-      const PLACEMENT_DATA = [
-        {
-          id: "infosys",
-          name: "Infosys",
-          sector: "IT Services & Consulting",
-          years: [2021, 2022, 2023, 2024, 2025],
-          yearOffers: { 2021: 22, 2022: 38, 2023: 24, 2024: 19, 2025: 15 },
-          branches: { CSE: 44, ISE: 28, ECE: 31, ME: 11, CE: 4 },
-          summary: "Consistent campus recruiter hiring for Systems Engineer and Specialist Programmer roles across all departments."
-        },
-        {
-          id: "tcs",
-          name: "TCS (Tata Consultancy Services)",
-          sector: "IT Services & Enterprise",
-          years: [2021, 2022, 2023, 2024, 2025],
-          yearOffers: { 2021: 19, 2022: 29, 2023: 21, 2024: 17, 2025: 16 },
-          branches: { CSE: 36, ISE: 24, ECE: 25, ME: 12, CE: 5 },
-          summary: "Recruits through TCS Ninja and Digital tracks with steady multi-year intake from CSE, ISE, and ECE."
-        },
-        {
-          id: "bosch",
-          name: "Bosch Global Software",
-          sector: "Embedded & Automotive R&D",
-          years: [2022, 2023, 2024, 2025],
-          yearOffers: { 2022: 12, 2023: 9, 2024: 11, 2025: 10 },
-          branches: { CSE: 16, ISE: 9, ECE: 14, ME: 3, CE: 0 },
-          summary: "Focuses on embedded software, automotive electronics, and testing roles for CSE, ISE, and ECE graduates."
-        },
-        {
-          id: "cognizant",
-          name: "Cognizant",
-          sector: "Digital & Cloud Engineering",
-          years: [2021, 2022, 2023, 2024],
-          yearOffers: { 2021: 14, 2022: 21, 2023: 15, 2024: 12 },
-          branches: { CSE: 25, ISE: 19, ECE: 18, ME: 0, CE: 0 },
-          summary: "Hires GenC and GenC Elevate software trainees primarily from computing and electronics branches."
-        },
-        {
-          id: "ltts",
-          name: "L&T Technology Services",
-          sector: "Core Engineering & R&D",
-          years: [2022, 2023, 2024, 2025],
-          yearOffers: { 2022: 8, 2023: 7, 2024: 9, 2025: 8 },
-          branches: { CSE: 6, ISE: 2, ECE: 10, ME: 14, CE: 0 },
-          summary: "Key core engineering recruiter for Mechanical and Electronics students in product design and embedded systems."
-        },
-        {
-          id: "mercedes",
-          name: "Mercedes-Benz R&D India",
-          sector: "Automotive R&D",
-          years: [2023, 2024, 2025],
-          yearOffers: { 2023: 4, 2024: 5, 2025: 4 },
-          branches: { CSE: 5, ISE: 2, ECE: 4, ME: 2, CE: 0 },
-          summary: "Selective R&D hiring for simulation, CAD/CAE, and connected vehicle software engineering."
-        }
+      const SUGGESTIONS = [
+        "Which companies hired ECE students in 2024-25?",
+        "Show Infosys offers across all branches",
+        "Which companies hired Mechanical students?",
+        "Which companies hired from CSE in 2023-24?",
+        "Tell me about Tech Mahindra placements"
       ];
 
-      const BRANCH_LIST = ["CSE", "ISE", "ECE", "ME", "CE"];
-      let selectedBranch = "ALL";
-      let searchQuery = "";
-      let viewMode = "cards";
-
+      const welcomeModal = document.getElementById("welcome-modal");
+      const closeWelcomeBtn = document.getElementById("close-welcome-btn");
       const searchForm = document.getElementById("placement-search-form");
       const searchInput = document.getElementById("search-input");
-      const clearSearchBtn = document.getElementById("clear-search-btn");
-      const branchChips = document.querySelectorAll(".branch-chip");
-      const exampleBtns = document.querySelectorAll(".example-query-btn");
-      const viewCardsBtn = document.getElementById("view-cards-btn");
-      const viewTableBtn = document.getElementById("view-table-btn");
-      const answerBanner = document.getElementById("answer-banner");
-      const answerSummaryText = document.getElementById("answer-summary-text");
-      const resetBannerBtn = document.getElementById("reset-banner-btn");
-      const emptyState = document.getElementById("empty-state");
-      const emptyStateTitle = document.getElementById("empty-state-title");
-      const emptyStateMessage = document.getElementById("empty-state-message");
-      const emptyResetBtn = document.getElementById("empty-reset-btn");
-      const emptySuggestionBtn = document.getElementById("empty-suggestion-btn");
-      const companyResultsSection = document.getElementById("company-results-section");
-      const comparisonSection = document.getElementById("comparison-section");
-      const companyCardsGrid = document.getElementById("company-cards-grid");
-      const companyTableContainer = document.getElementById("company-table-container");
-      const companyTableBody = document.getElementById("company-table-body");
-      const comparisonTableBody = document.getElementById("comparison-table-body");
-      const resultsCount = document.getElementById("results-count");
+      const dropdown = document.getElementById("search-dropdown");
+      const dropdownList = document.getElementById("dropdown-list");
+      const resultsSection = document.getElementById("results-section");
+      const answerBox = document.getElementById("ai-answer-box");
+      const chartCard = document.getElementById("chart-card");
+      const offerChart = document.getElementById("offer-chart");
+      const cardsGrid = document.getElementById("cards-grid");
 
-      function getTotalOffers(company, branch) {
-        if (branch === "ALL") {
-          return Object.values(company.branches).reduce((sum, n) => sum + n, 0);
-        }
-        return company.branches[branch] || 0;
-      }
+      closeWelcomeBtn.addEventListener("click", () => {
+        welcomeModal.classList.add("hidden");
+      });
 
-      function getYearRange(years) {
-        if (years.length === 1) return String(years[0]);
-        return `${Math.min(...years)}–${Math.max(...years)}`;
-      }
+      function renderDropdown(filterText) {
+        const q = (filterText || "").toLowerCase().trim();
+        const items = q
+          ? SUGGESTIONS.filter((s) => s.toLowerCase().includes(q))
+          : SUGGESTIONS;
 
-      function parseNaturalLanguageQuery(raw) {
-        const q = raw.trim().toLowerCase();
-        if (!q) return { textTerms: [], branchHint: null, yearHint: null, sectorHint: null };
-
-        let branchHint = null;
-        if (/\bcse\b|computer science/.test(q)) branchHint = "CSE";
-        else if (/\bise\b|information science/.test(q)) branchHint = "ISE";
-        else if (/\bece\b|electronics/.test(q)) branchHint = "ECE";
-        else if (/\bme\b|mechanical/.test(q)) branchHint = "ME";
-        else if (/\bce\b|civil/.test(q)) branchHint = "CE";
-
-        const yearMatch = q.match(/\b(202[1-5])\b/);
-        const yearHint = yearMatch ? Number(yearMatch[1]) : null;
-
-        let sectorHint = null;
-        if (/\bcore\b|\bmechanical\b|\bautomotive\b/.test(q)) sectorHint = "core";
-
-        const stopWords = new Set([
-          "which", "companies", "company", "hired", "hire", "students", "in", "for",
-          "show", "offers", "across", "all", "branches", "branch", "did", "from",
-          "mit", "mysore", "core", "recruiters", "recruiter", "engineering", "the",
-          "what", "are", "how", "many", "placements", "placement", "data", "years",
-          "cse", "ise", "ece", "me", "ce", "mechanical", "civil", "electronics",
-          "computer", "science", "information", "2021", "2022", "2023", "2024", "2025"
-        ]);
-
-        const tokens = q.replace(/[^a-z0-9\s]/g, " ").split(/\s+/).filter(Boolean);
-        const textTerms = tokens.filter((t) => !stopWords.has(t));
-
-        return { textTerms, branchHint, yearHint, sectorHint };
-      }
-
-      function filterCompanies() {
-        const { textTerms, branchHint, yearHint, sectorHint } = parseNaturalLanguageQuery(searchQuery);
-        const effectiveBranch = selectedBranch !== "ALL" ? selectedBranch : (branchHint || "ALL");
-
-        return PLACEMENT_DATA.filter((company) => {
-          if (effectiveBranch !== "ALL" && (company.branches[effectiveBranch] || 0) === 0) {
-            return false;
-          }
-          if (yearHint && !company.years.includes(yearHint)) {
-            return false;
-          }
-          if (sectorHint === "core") {
-            const isCore = company.sector.toLowerCase().includes("core") || company.sector.toLowerCase().includes("automotive") || company.branches.ME > 0 && company.id !== "infosys" && company.id !== "tcs";
-            if (!isCore) return false;
-          }
-          if (textTerms.length > 0) {
-            const haystack = `${company.name} ${company.sector} ${company.summary}`.toLowerCase();
-            const matchesAll = textTerms.every((term) => haystack.includes(term));
-            if (!matchesAll) return false;
-          }
-          return true;
-        });
-      }
-
-      function updateBranchChipsUI() {
-        branchChips.forEach((chip) => {
-          const isSelected = chip.dataset.branch === selectedBranch;
-          chip.setAttribute("aria-pressed", String(isSelected));
-          if (isSelected) {
-            chip.className = "branch-chip inline-flex items-center gap-1.5 px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary border border-light-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change";
-          } else {
-            chip.className = "branch-chip inline-flex items-center gap-1.5 px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant hover:bg-light-surface-container-low hover:text-light-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change";
-          }
-        });
-      }
-
-      function updateViewToggleUI() {
-        if (viewMode === "cards") {
-          viewCardsBtn.setAttribute("aria-pressed", "true");
-          viewTableBtn.setAttribute("aria-pressed", "false");
-          viewCardsBtn.dataset.componentId = "button-with-icon-active";
-          viewTableBtn.dataset.componentId = "button-with-icon";
-          viewCardsBtn.className = "inline-flex items-center gap-1.5 px-gutter-md py-gutter-xs rounded-sm bg-light-surface-container-lowest text-light-primary border border-light-outline-variant transition-colors duration-state-change ease-state-change";
-          viewTableBtn.className = "inline-flex items-center gap-1.5 px-gutter-md py-gutter-xs rounded-sm text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change";
-          companyCardsGrid.classList.remove("hidden");
-          companyTableContainer.classList.add("hidden");
-        } else {
-          viewCardsBtn.setAttribute("aria-pressed", "false");
-          viewTableBtn.setAttribute("aria-pressed", "true");
-          viewCardsBtn.dataset.componentId = "button-with-icon";
-          viewTableBtn.dataset.componentId = "button-with-icon-active";
-          viewTableBtn.className = "inline-flex items-center gap-1.5 px-gutter-md py-gutter-xs rounded-sm bg-light-surface-container-lowest text-light-primary border border-light-outline-variant transition-colors duration-state-change ease-state-change";
-          viewCardsBtn.className = "inline-flex items-center gap-1.5 px-gutter-md py-gutter-xs rounded-sm text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change";
-          companyCardsGrid.classList.add("hidden");
-          companyTableContainer.classList.remove("hidden");
-        }
-      }
-
-      function render() {
-        const parsed = parseNaturalLanguageQuery(searchQuery);
-        const effectiveBranch = selectedBranch !== "ALL" ? selectedBranch : (parsed.branchHint || "ALL");
-        const filtered = filterCompanies();
-
-        if (searchQuery.trim()) {
-          clearSearchBtn.classList.remove("hidden");
-          clearSearchBtn.classList.add("inline-flex");
-        } else {
-          clearSearchBtn.classList.add("hidden");
-          clearSearchBtn.classList.remove("inline-flex");
-        }
-
-        if (filtered.length === 0) {
-          companyResultsSection.classList.add("hidden");
-          comparisonSection.classList.add("hidden");
-          answerBanner.classList.add("hidden");
-          emptyState.classList.remove("hidden");
-          emptyStateTitle.textContent = effectiveBranch !== "ALL"
-            ? "No hiring record for this branch."
-            : "No matching placement records found.";
-          const branchLabel = effectiveBranch === "ALL" ? "All Branches" : effectiveBranch;
-          const queryLabel = searchQuery.trim() ? `"${searchQuery.trim()}"` : "your current filters";
-          emptyStateMessage.textContent = `No historical MIT Mysore placement records found for ${queryLabel} in ${branchLabel} (2021–2025).`;
+        if (items.length === 0) {
+          dropdown.classList.add("hidden");
           return;
         }
 
-        emptyState.classList.add("hidden");
-        companyResultsSection.classList.remove("hidden");
-        comparisonSection.classList.remove("hidden");
+        dropdownList.innerHTML = items
+          .map(
+            (item) => `
+              <li>
+                <button type="button" class="w-full text-left px-4 py-2.5 text-amber-100 hover:bg-[#d4af37]/20 hover:text-[#f5d061] transition cursor-pointer">
+                  ${item}
+                </button>
+              </li>`
+          )
+          .join("");
 
-        const totalMatchingOffers = filtered.reduce((sum, c) => sum + getTotalOffers(c, effectiveBranch), 0);
-        if (searchQuery.trim() || selectedBranch !== "ALL") {
-          answerBanner.classList.remove("hidden");
-          const branchDesc = effectiveBranch === "ALL" ? "across all branches" : `for ${effectiveBranch}`;
-          answerSummaryText.textContent = `Found ${filtered.length} ${filtered.length === 1 ? "company" : "companies"} with ${totalMatchingOffers} historical offers ${branchDesc}${parsed.yearHint ? ` (active in ${parsed.yearHint})` : ""}.`;
-        } else {
-          answerBanner.classList.add("hidden");
-        }
-
-        resultsCount.textContent = `Showing ${filtered.length} ${filtered.length === 1 ? "company" : "companies"}`;
-
-        // Render Cards
-        companyCardsGrid.innerHTML = filtered.map((company) => {
-          const offers = getTotalOffers(company, effectiveBranch);
-          const offersLabel = effectiveBranch === "ALL" ? `${offers} offers` : `${offers} ${effectiveBranch} offers`;
-          const activeBranches = BRANCH_LIST.filter((b) => company.branches[b] > 0);
-          const recentYearsHtml = company.years.slice(-4).map((yr) => `
-            <div class="flex flex-col items-center px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-low border border-light-outline-variant">
-              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums text-light-on-surface-variant">${yr}</span>
-              <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums text-light-on-surface">${company.yearOffers[yr]}</span>
-            </div>
-          `).join("");
-
-          const branchTagsHtml = activeBranches.map((b) => {
-            const isHighlighted = effectiveBranch === b;
-            const cls = isHighlighted
-              ? "bg-light-secondary-container text-light-on-secondary-container border-light-secondary"
-              : "bg-light-surface-container-low text-light-on-surface-variant border-light-outline-variant";
-            return `<span data-design-text-token="label-md" class="font-label text-label-md px-gutter-sm py-gutter-xs rounded-full border ${cls}">${b}</span>`;
-          }).join("");
-
-          return `
-            <article
-              data-component-id="card-action"
-              data-component-type="card"
-              data-component-variant="action"
-              class="h-full flex flex-col justify-between gap-gutter-md p-gutter-lg rounded bg-light-surface-container-lowest border border-light-outline-variant"
-            >
-              <div class="flex flex-col gap-gutter-md">
-                <header class="flex items-start justify-between gap-gutter-sm">
-                  <div>
-                    <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">${company.name}</h3>
-                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">${company.sector} • ${getYearRange(company.years)}</p>
-                  </div>
-                  <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums shrink-0 px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low text-light-primary border border-light-outline-variant">
-                    ${offersLabel}
-                  </span>
-                </header>
-
-                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
-                  ${company.summary}
-                </p>
-
-                <div class="flex flex-col gap-gutter-xs">
-                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Offers by Recruitment Year</span>
-                  <div class="grid grid-cols-4 gap-gutter-xs">
-                    ${recentYearsHtml}
-                  </div>
-                </div>
-              </div>
-
-              <footer class="flex flex-wrap items-center gap-gutter-xs pt-gutter-sm border-t border-light-outline-variant">
-                ${branchTagsHtml}
-              </footer>
-            </article>
-          `;
-        }).join("");
-
-        // Render Company Table
-        companyTableBody.innerHTML = filtered.map((company) => {
-          const offers = getTotalOffers(company, effectiveBranch);
-          const activeBranches = BRANCH_LIST.filter((b) => company.branches[b] > 0).join(", ");
-          return `
-            <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
-              <td class="px-gutter-lg py-gutter-md font-title text-title-md text-light-on-surface">
-                <span data-design-text-token="title-md">${company.name}</span>
-              </td>
-              <td class="px-gutter-md py-gutter-md font-body text-body-md text-light-on-surface-variant">
-                <span data-design-text-token="body-md">${company.sector}</span>
-              </td>
-              <td class="px-gutter-md py-gutter-md font-mono text-mono-md tabular-nums text-light-on-surface">
-                <span data-design-text-token="mono-md">${getYearRange(company.years)}</span>
-              </td>
-              <td class="px-gutter-md py-gutter-md font-body text-body-md text-light-on-surface-variant">
-                <span data-design-text-token="body-md">${activeBranches}</span>
-              </td>
-              <td class="px-gutter-lg py-gutter-md font-mono text-mono-md tabular-nums text-light-primary text-right">
-                <span data-design-text-token="mono-md">${offers}</span>
-              </td>
-            </tr>
-          `;
-        }).join("");
-
-        // Highlight selected branch header in comparison matrix
-        document.querySelectorAll(".comparison-col-header").forEach((th) => {
-          const colBranch = th.dataset.colBranch;
-          if (effectiveBranch === colBranch) {
-            th.classList.add("bg-light-surface-variant", "text-light-primary");
-            th.classList.remove("text-light-on-surface-variant");
-          } else {
-            th.classList.remove("bg-light-surface-variant", "text-light-primary");
-            th.classList.add("text-light-on-surface-variant");
-          }
+        dropdownList.querySelectorAll("button").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            searchInput.value = btn.textContent.trim();
+            dropdown.classList.add("hidden");
+            runQuery(searchInput.value);
+          });
         });
 
-        // Render Cross-Branch Comparison Matrix
-        comparisonTableBody.innerHTML = filtered.map((company) => {
-          const total = getTotalOffers(company, "ALL");
-          const branchCells = BRANCH_LIST.map((b) => {
-            const val = company.branches[b] || 0;
-            const isHighlighted = effectiveBranch === b;
-            const cellBg = isHighlighted ? "bg-light-surface-container-low text-light-primary" : "text-light-on-surface";
-            return `
-              <td class="px-gutter-md py-gutter-md font-mono text-mono-md tabular-nums text-right ${cellBg}">
-                <span data-design-text-token="mono-md">${val > 0 ? val : "—"}</span>
-              </td>
-            `;
-          }).join("");
-
-          return `
-            <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
-              <td class="px-gutter-lg py-gutter-md font-title text-title-md text-light-on-surface">
-                <span data-design-text-token="title-md">${company.name}</span>
-              </td>
-              <td class="px-gutter-md py-gutter-md font-mono text-mono-sm tabular-nums text-light-on-surface-variant">
-                <span data-design-text-token="mono-sm">${getYearRange(company.years)}</span>
-              </td>
-              ${branchCells}
-              <td class="px-gutter-lg py-gutter-md font-mono text-mono-md tabular-nums text-light-primary text-right">
-                <span data-design-text-token="mono-md">${total}</span>
-              </td>
-            </tr>
-          `;
-        }).join("");
+        dropdown.classList.remove("hidden");
       }
 
-      async function askRecruiterLens(question) {
-        if (!question || !question.trim()) return;
-        let box = document.getElementById("ai-answer-box");
-        if (!box) {
-          box = document.createElement("div");
-          box.id = "ai-answer-box";
-          box.className = "mb-4 p-4 rounded-xl border border-slate-200 bg-white text-slate-800 text-sm whitespace-pre-line shadow-sm";
-          searchForm.parentElement.appendChild(box);
+      searchInput.addEventListener("focus", () => renderDropdown(searchInput.value));
+      searchInput.addEventListener("input", () => renderDropdown(searchInput.value));
+      document.addEventListener("click", (e) => {
+        if (!searchForm.contains(e.target) && !dropdown.contains(e.target)) {
+          dropdown.classList.add("hidden");
         }
-        box.textContent = "Searching placement records...";
+      });
+
+      function renderResults(data) {
+        resultsSection.classList.remove("hidden");
+        answerBox.textContent = data.answer || "No matching placement records found.";
+
+        const matches = Array.isArray(data.matches) ? data.matches : [];
+        if (matches.length === 0) {
+          chartCard.classList.add("hidden");
+          cardsGrid.innerHTML = "";
+          return;
+        }
+
+        // Render bar chart
+        const maxOffers = Math.max(...matches.map((m) => m.offer_count || 1), 1);
+        chartCard.classList.remove("hidden");
+        offerChart.innerHTML = matches
+          .slice(0, 10)
+          .map((m) => {
+            const pct = Math.round(((m.offer_count || 0) / maxOffers) * 100);
+            return `
+              <div>
+                <div class="flex justify-between text-xs text-amber-100 mb-1">
+                  <span>${m.company_name} (${m.department}, ${m.academic_year})</span>
+                  <span class="text-[#f5d061] font-semibold">${m.offer_count} offers</span>
+                </div>
+                <div class="w-full bg-black/60 rounded-full h-2.5 border border-[#d4af37]/25">
+                  <div class="gold-gradient h-2.5 rounded-full" style="width: ${pct}%"></div>
+                </div>
+              </div>`;
+          })
+          .join("");
+
+        // Render company cards
+        cardsGrid.innerHTML = matches
+          .map(
+            (m) => `
+              <div class="glass-dark border gold-border rounded-xl p-4 shadow-lg">
+                <h3 class="text-base font-bold text-[#f5d061] mb-1">${m.company_name}</h3>
+                <p class="text-xs text-amber-200/80 mb-2">Branch: <span class="font-semibold text-amber-50">${m.department}</span></p>
+                <div class="flex items-center justify-between text-xs pt-2 border-t border-[#d4af37]/20">
+                  <span class="text-amber-200/80">Year: ${m.academic_year}</span>
+                  <span class="px-2.5 py-0.5 rounded-full gold-gradient font-semibold">${m.offer_count} Offers</span>
+                </div>
+              </div>`
+          )
+          .join("");
+      }
+
+      async function runQuery(question) {
+        if (!question || !question.trim()) return;
+        resultsSection.classList.remove("hidden");
+        answerBox.textContent = "Searching placement records...";
+        chartCard.classList.add("hidden");
+        cardsGrid.innerHTML = "";
+
         try {
           const res = await fetch("/api/query", {
             method: "POST",
@@ -926,86 +252,19 @@
             body: JSON.stringify({ query: question }),
           });
           const data = await res.json();
-          box.textContent = data.answer || "No matching placement records found.";
+          renderResults(data);
         } catch (err) {
-          box.textContent = "Unable to reach RecruiterLens server. Please try again.";
+          answerBox.textContent = "Unable to reach RecruiterLens server. Please try again.";
         }
       }
 
-      searchForm.addEventListener("submit", function (e) {
+      searchForm.addEventListener("submit", (e) => {
         e.preventDefault();
-        searchQuery = searchInput.value;
-        render();
-        askRecruiterLens(searchQuery);
+        dropdown.classList.add("hidden");
+        runQuery(searchInput.value);
       });
-
-      searchInput.addEventListener("input", function () {
-        searchQuery = searchInput.value;
-        render();
-      });
-
-      clearSearchBtn.addEventListener("click", function () {
-        searchInput.value = "";
-        searchQuery = "";
-        render();
-      });
-
-      branchChips.forEach((chip) => {
-        chip.addEventListener("click", function () {
-          selectedBranch = chip.dataset.branch;
-          updateBranchChipsUI();
-          render();
-        });
-      });
-
-      exampleBtns.forEach((btn) => {
-        btn.addEventListener("click", function () {
-          const q = btn.dataset.exampleQuery;
-          searchInput.value = q;
-          searchQuery = q;
-          selectedBranch = "ALL";
-          updateBranchChipsUI();
-          render();
-          askRecruiterLens(q);
-        });
-      });
-
-      viewCardsBtn.addEventListener("click", function () {
-        viewMode = "cards";
-        updateViewToggleUI();
-      });
-
-      viewTableBtn.addEventListener("click", function () {
-        viewMode = "table";
-        updateViewToggleUI();
-      });
-
-      function resetAll() {
-        searchInput.value = "";
-        searchQuery = "";
-        selectedBranch = "ALL";
-        updateBranchChipsUI();
-        render();
-      }
-
-      resetBannerBtn.addEventListener("click", resetAll);
-      emptyResetBtn.addEventListener("click", resetAll);
-      emptySuggestionBtn.addEventListener("click", function () {
-        const q = "Show Infosys offers across all branches";
-        searchInput.value = q;
-        searchQuery = q;
-        selectedBranch = "ALL";
-        updateBranchChipsUI();
-        render();
-      });
-
-      updateBranchChipsUI();
-      updateViewToggleUI();
-      render();
     })();
   </script>
-
-
 </body>
 
 </html>

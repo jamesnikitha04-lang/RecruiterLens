@@ -133,6 +133,48 @@ def index():
     return send_from_directory("UI", "index.html")
 
 
+@app.route("/api/companies", methods=["GET"])
+def api_companies():
+    """Return aggregated company records from placements.db for the UI cards/table."""
+    if not DB_PATH.exists():
+        return jsonify([])
+
+    with sqlite3.connect(DB_PATH) as conn:
+        conn.row_factory = sqlite3.Row
+        rows = conn.execute(
+            "SELECT company_name, department, academic_year, offer_count FROM placements"
+        ).fetchall()
+
+    dept_ui_map = {"MECHANICAL": "ME", "CIVIL": "CE"}
+    companies: dict[str, dict] = {}
+    for r in rows:
+        name = r["company_name"]
+        dept = dept_ui_map.get(r["department"], r["department"])
+        year = r["academic_year"]
+        offers = int(r["offer_count"])
+
+        if name not in companies:
+            companies[name] = {
+                "id": re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-"),
+                "name": name,
+                "sector": "Campus Recruiter",
+                "years": set(),
+                "yearOffers": {},
+                "branches": {},
+                "summary": f"Historical MIT Mysore campus recruiter.",
+            }
+        c = companies[name]
+        c["years"].add(year)
+        c["yearOffers"][year] = c["yearOffers"].get(year, 0) + offers
+        c["branches"][dept] = c["branches"].get(dept, 0) + offers
+
+    result = []
+    for c in sorted(companies.values(), key=lambda x: sum(x["branches"].values()), reverse=True):
+        c["years"] = sorted(c["years"])
+        result.append(c)
+    return jsonify(result)
+
+
 @app.route("/api/query", methods=["POST"])
 def api_query():
     data = request.get_json(silent=True) or {}
