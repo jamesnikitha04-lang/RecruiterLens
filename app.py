@@ -24,7 +24,12 @@ BRANCH_ALIASES = {
     "CSDS": ["csds"],
     "BCA": ["bca"],
 }
-YEARS = ["2022-23", "2023-24", "2024-25", "2025-26"]
+YEAR_ALIASES = {
+    "2022-23": ["2022-23", "2022-2023"],
+    "2023-24": ["2023-24", "2023-2024"],
+    "2024-25": ["2024-25", "2024-2025"],
+    "2025-26": ["2025-26", "2025-2026"],
+}
 
 
 def extract_filters(query: str) -> tuple[str | None, str | None]:
@@ -34,7 +39,10 @@ def extract_filters(query: str) -> tuple[str | None, str | None]:
         if any(re.search(rf"\b{re.escape(a)}\b", q_lower) for a in aliases):
             detected_dept = canonical
             break
-    detected_year = next((y for y in YEARS if y in q_lower), None)
+    detected_year = next(
+        (canonical for canonical, aliases in YEAR_ALIASES.items() if any(a in q_lower for a in aliases)),
+        None,
+    )
     return detected_dept, detected_year
 
 load_dotenv()
@@ -85,12 +93,13 @@ def query_sqlite(query: str, limit: int = 15) -> tuple[list[dict], str | None]:
             params.extend([f"%{w.lower()}%" for w in words])
 
     where_sql = f"WHERE {' AND '.join(clauses)}" if clauses else ""
+    effective_limit = limit if year else 60
     sql = (
         f"SELECT company_name, department, academic_year, offer_count "
         f"FROM placements {where_sql} "
-        f"ORDER BY academic_year DESC, offer_count DESC LIMIT ?"
+        f"ORDER BY offer_count DESC, academic_year DESC LIMIT ?"
     )
-    params.append(limit)
+    params.append(effective_limit)
 
     with sqlite3.connect(DB_PATH) as conn:
         conn.row_factory = sqlite3.Row
