@@ -4,6 +4,7 @@ import json
 import os
 import re
 import sqlite3
+import time
 from pathlib import Path
 from dotenv import load_dotenv
 from flask import Flask, Response, jsonify, request, send_from_directory, stream_with_context
@@ -201,6 +202,27 @@ def api_query():
         "analytics": state["analytics"],
         "comparison": state["comparison"],
         "trace": state["trace"],
+    })
+
+
+@app.route("/api/chat", methods=["POST"])
+def api_chat():
+    """Structured chatbot endpoint returning answer, agent_activity, and supporting_records."""
+    t0 = time.perf_counter()
+    data = request.get_json(silent=True) or {}
+    message = str(data.get("message", data.get("query", ""))).strip()
+    conversation_id = data.get("conversation_id") or data.get("session_id")
+
+    state = run_agent_graph(message, session_id=conversation_id)
+    elapsed_ms = round((time.perf_counter() - t0) * 1000, 2)
+    return jsonify({
+        "status": "blocked" if not state["allowed"] else "success",
+        "answer": state["answer"],
+        "agent_activity": state["trace"],
+        "supporting_records": state["matches"],
+        "conversation_id": conversation_id,
+        "intent": state["intent"],
+        "response_time_ms": elapsed_ms,
     })
 
 

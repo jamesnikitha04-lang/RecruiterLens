@@ -3,7 +3,7 @@
 
   let chatSessionId = (crypto && crypto.randomUUID) ? crypto.randomUUID() : "chat-" + Date.now();
   const WELCOME_MSG =
-    "Hello! I'm RecruiterLens AI. I can help you explore historical placement records, compare branches, analyse recruiting companies and discover hiring trends.";
+    "Hello! I'm RecruiterLens AI, your placement intelligence assistant. Ask me about companies, branches, recruitment years and historical placement trends at MIT Mysore.";
 
   const root = document.createElement("div");
   root.id = "rl-chatbot-root";
