@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RecruiterLens — Placement Analytics Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body {
+      background-color: #060608;
+      color: #f4f4f5;
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+    .charcoal-card {
+      background: #121216;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .crimson-btn {
+      background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+      color: #ffffff;
+    }
+    .crimson-btn:hover {
+      background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased">
+
+  <!-- Navigation -->
+  <header class="sticky top-0 z-40 w-full border-b border-white/10 bg-[#08080b]/90 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between">
+      <a href="/" class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-lg crimson-btn flex items-center justify-center font-extrabold text-base">R</div>
+        <span class="text-lg font-bold text-white">RecruiterLens</span>
+        <span class="hidden sm:inline-block text-[11px] uppercase tracking-widest text-red-400 font-semibold">Analytics</span>
+      </a>
+      <nav class="flex flex-wrap items-center gap-4 sm:gap-6 text-xs sm:text-sm font-medium text-zinc-300">
+        <a href="/" class="hover:text-white transition">Home</a>
+        <a href="/#ai-assistant" class="hover:text-white transition">AI Assistant</a>
+        <a href="/companies" class="hover:text-white transition">Company Explorer</a>
+        <a href="/analytics" class="text-red-400 font-semibold">Analytics</a>
+        <a href="/#about" class="hover:text-white transition">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-8 space-y-6">
+    <!-- Header + Export -->
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div>
+        <h1 class="text-2xl sm:text-3xl font-extrabold text-white">Placement Analytics Dashboard</h1>
+        <p class="text-xs sm:text-sm text-zinc-400">Aggregated from MIT Mysore placement records (2022–23 to 2025–26). Click any company or branch to inspect records.</p>
+      </div>
+      <button id="export-csv-btn" class="crimson-btn px-4 py-2 rounded-lg text-xs font-semibold cursor-pointer self-start">
+        Export Filtered CSV
+      </button>
+    </div>
+
+    <!-- Filters -->
+    <section class="charcoal-card rounded-2xl p-5 space-y-4">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div>
+          <label class="block text-xs text-zinc-400 mb-1">Company Search</label>
+          <input id="filter-company" type="text" placeholder="e.g. Infosys, IBM, Tech Mahindra..." class="w-full bg-black/60 border border-white/15 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-red-500" />
+        </div>
+        <div>
+          <label class="block text-xs text-zinc-400 mb-1">Minimum Offers (per record)</label>
+          <input id="filter-min-offers" type="number" min="1" value="1" class="w-full bg-black/60 border border-white/15 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-red-500" />
+        </div>
+        <div>
+          <label class="block text-xs text-zinc-400 mb-1">Academic Years (Compare)</label>
+          <div id="filter-years" class="flex flex-wrap gap-2 pt-1"></div>
+        </div>
+      </div>
+      <div>
+        <div class="flex items-center justify-between mb-1.5">
+          <label class="text-xs text-zinc-400">Branches (Multi-select)</label>
+          <button id="reset-filters-btn" class="text-xs text-red-400 hover:underline cursor-pointer">Reset Filters</button>
+        </div>
+        <div id="filter-branches" class="flex flex-wrap gap-2"></div>
+      </div>
+    </section>
+
+    <!-- KPI Summary -->
+    <section class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="charcoal-card rounded-xl p-4">
+        <p class="text-xs text-zinc-400">Total Offers</p>
+        <p id="kpi-offers" class="text-2xl font-extrabold text-white mt-1">0</p>
+      </div>
+      <div class="charcoal-card rounded-xl p-4">
+        <p class="text-xs text-zinc-400">Unique Companies</p>
+        <p id="kpi-companies" class="text-2xl font-extrabold text-red-400 mt-1">0</p>
+      </div>
+      <div class="charcoal-card rounded-xl p-4">
+        <p class="text-xs text-zinc-400">Repeat Recruiters (&gt;1 yr)</p>
+        <p id="kpi-repeat" class="text-2xl font-extrabold text-white mt-1">0</p>
+      </div>
+      <div class="charcoal-card rounded-xl p-4">
+        <p class="text-xs text-zinc-400">Cross-Branch Recruiters</p>
+        <p id="kpi-cross" class="text-2xl font-extrabold text-red-400 mt-1">0</p>
+      </div>
+    </section>
+
+    <!-- Charts Grid -->
+    <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div class="charcoal-card rounded-2xl p-5">
+        <h2 class="text-xs font-semibold uppercase tracking-wider text-red-400 mb-3">1. Company-Wise Offer Count (Top 15)</h2>
+        <canvas id="chart-company-offers" height="220"></canvas>
+      </div>
+      <div class="charcoal-card rounded-2xl p-5">
+        <h2 class="text-xs font-semibold uppercase tracking-wider text-red-400 mb-3">2. Branch-Wise Offer Distribution</h2>
+        <canvas id="chart-branch-dist" height="220"></canvas>
+      </div>
+      <div class="charcoal-card rounded-2xl p-5">
+        <h2 class="text-xs font-semibold uppercase tracking-wider text-red-400 mb-3">3. Year-Wise Historical Hiring Trends</h2>
+        <canvas id="chart-year-trends" height="200"></canvas>
+      </div>
+      <div class="charcoal-card rounded-2xl p-5">
+        <h2 class="text-xs font-semibold uppercase tracking-wider text-red-400 mb-3">7. Year-Wise Company Hiring Frequency</h2>
+        <canvas id="chart-year-freq" height="200"></canvas>
+      </div>
+    </section>
+
+    <!-- Heatmap -->
+    <section class="charcoal-card rounded-2xl p-5 overflow-x-auto">
+      <h2 class="text-xs font-semibold uppercase tracking-wider text-red-400 mb-3">4. Company vs. Branch Hiring Heatmap (Top 12 Companies)</h2>
+      <div id="heatmap-container"></div>
+    </section>
+
+    <!-- Repeat Recruiters & Cross-Branch Comparison -->
+    <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div class="charcoal-card rounded-2xl p-5">
+        <h2 class="text-xs font-semibold uppercase tracking-wider text-red-400 mb-3">5. Repeat Recruiter Analysis</h2>
+        <div id="repeat-list" class="space-y-2 max-h-72 overflow-y-auto text-xs"></div>
+      </div>
+      <div class="charcoal-card rounded-2xl p-5">
+        <h2 class="text-xs font-semibold uppercase tracking-wider text-red-400 mb-3">6. Cross-Branch Company Comparison</h2>
+        <div id="cross-list" class="space-y-2 max-h-72 overflow-y-auto text-xs"></div>
+      </div>
+    </section>
+
+    <!-- Drill-down Panel -->
+    <section id="drilldown-panel" class="hidden charcoal-card rounded-2xl p-5 border border-red-500/40">
+      <div class="flex items-center justify-between mb-3">
+        <h2 id="drilldown-title" class="text-sm font-bold text-white"></h2>
+        <button id="close-drilldown" class="text-xs text-red-400 hover:underline cursor-pointer">Close</button>
+      </div>
+      <div id="drilldown-body" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 text-xs"></div>
+    </section>
+  </main>
+
+  <footer class="border-t border-white/10 bg-[#08080b] px-6 py-4 text-center text-xs text-zinc-500">
+    RecruiterLens provides information based on historical MIT Mysore placement data. Past hiring records do not guarantee future recruitment drives.
+  </footer>
+
+  <script>
+    (function () {
+      let ALL_ROWS = [];
+      let ALL_BRANCHES = [];
+      let ALL_YEARS = [];
+      let selectedBranches = new Set();
+      let selectedYears = new Set();
+      let charts = {};
+
+      const companyInput = document.getElementById("filter-company");
+      const minOffersInput = document.getElementById("filter-min-offers");
+      const branchContainer = document.getElementById("filter-branches");
+      const yearContainer = document.getElementById("filter-years");
+
+      function renderFilterChips() {
+        branchContainer.innerHTML = ALL_BRANCHES.map((b) => {
+          const active = selectedBranches.has(b);
+          return `<button type="button" data-branch="${b}" class="px-3 py-1 rounded-full text-xs border transition cursor-pointer ${active ? "bg-red-600 border-red-500 text-white" : "bg-black/50 border-white/15 text-zinc-300 hover:border-red-500/50"}">${b}</button>`;
+        }).join("");
+
+        yearContainer.innerHTML = ALL_YEARS.map((y) => {
+          const active = selectedYears.has(y);
+          return `<button type="button" data-year="${y}" class="px-3 py-1 rounded-full text-xs border transition cursor-pointer ${active ? "bg-red-600 border-red-500 text-white" : "bg-black/50 border-white/15 text-zinc-300 hover:border-red-500/50"}">${y}</button>`;
+        }).join("");
+
+        branchContainer.querySelectorAll("button").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const b = btn.dataset.branch;
+            if (selectedBranches.has(b)) selectedBranches.delete(b);
+            else selectedBranches.add(b);
+            renderFilterChips();
+            updateDashboard();
+          });
+        });
+
+        yearContainer.querySelectorAll("button").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const y = btn.dataset.year;
+            if (selectedYears.has(y)) selectedYears.delete(y);
+            else selectedYears.add(y);
+            renderFilterChips();
+            updateDashboard();
+          });
+        });
+      }
+
+      function getFilteredRows() {
+        const q = companyInput.value.trim().toLowerCase();
+        const minOff = parseInt(minOffersInput.value || "1", 10);
+        return ALL_ROWS.filter((r) => {
+          if (selectedBranches.size > 0 && !selectedBranches.has(r.department)) return false;
+          if (selectedYears.size > 0 && !selectedYears.has(r.academic_year)) return false;
+          if (q && !r.company_name.toLowerCase().includes(q)) return false;
+          if (r.offer_count < minOff) return false;
+          return true;
+        });
+      }
+
+      function showDrilldown(title, rows) {
+        const panel = document.getElementById("drilldown-panel");
+        document.getElementById("drilldown-title").textContent = title;
+        document.getElementById("drilldown-body").innerHTML = rows
+          .map((r) => `<div class="p-3 rounded-lg bg-black/50 border border-white/10"><div class="font-semibold text-white">${r.company_name}</div><div class="text-zinc-400">${r.department} &bull; ${r.academic_year}</div><div class="text-red-400 font-semibold mt-1">${r.offer_count} offers</div></div>`)
+          .join("");
+        panel.classList.remove("hidden");
+        panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+
+      document.getElementById("close-drilldown").addEventListener("click", () => {
+        document.getElementById("drilldown-panel").classList.add("hidden");
+      });
+
+      function makeChart(id, type, labels, data, label, onClickFn) {
+        if (charts[id]) charts[id].destroy();
+        const ctx = document.getElementById(id).getContext("2d");
+        charts[id] = new Chart(ctx, {
+          type,
+          data: {
+            labels,
+            datasets: [{
+              label,
+              data,
+              backgroundColor: type === "line" ? "rgba(220,38,38,0.2)" : "rgba(220,38,38,0.75)",
+              borderColor: "#ef4444",
+              borderWidth: 2,
+              tension: 0.3,
+              fill: type === "line",
+            }],
+          },
+          options: {
+            responsive: true,
+            onClick: (_, els) => {
+              if (els.length && onClickFn) onClickFn(labels[els[0].index]);
+            },
+            plugins: { legend: { labels: { color: "#d4d4d8" } } },
+            scales: type === "doughnut" ? {} : {
+              x: { ticks: { color: "#a1a1aa", font: { size: 10 } }, grid: { color: "rgba(255,255,255,0.05)" } },
+              y: { ticks: { color: "#a1a1aa" }, grid: { color: "rgba(255,255,255,0.05)" } },
+            },
+          },
+        });
+      }
+
+      function updateDashboard() {
+        const rows = getFilteredRows();
+
+        // KPIs
+        const totalOffers = rows.reduce((s, r) => s + r.offer_count, 0);
+        const compYears = {};
+        const compBranches = {};
+        const compOffers = {};
+        const branchOffers = {};
+        const yearOffers = {};
+        const yearCompanies = {};
+
+        rows.forEach((r) => {
+          compOffers[r.company_name] = (compOffers[r.company_name] || 0) + r.offer_count;
+          branchOffers[r.department] = (branchOffers[r.department] || 0) + r.offer_count;
+          yearOffers[r.academic_year] = (yearOffers[r.academic_year] || 0) + r.offer_count;
+
+          compYears[r.company_name] = compYears[r.company_name] || new Set();
+          compYears[r.company_name].add(r.academic_year);
+
+          compBranches[r.company_name] = compBranches[r.company_name] || new Set();
+          compBranches[r.company_name].add(r.department);
+
+          yearCompanies[r.academic_year] = yearCompanies[r.academic_year] || new Set();
+          yearCompanies[r.academic_year].add(r.company_name);
+        });
+
+        const repeatComps = Object.entries(compYears).filter(([, ys]) => ys.size > 1);
+        const crossComps = Object.entries(compBranches).filter(([, bs]) => bs.size > 1);
+
+        document.getElementById("kpi-offers").textContent = totalOffers;
+        document.getElementById("kpi-companies").textContent = Object.keys(compOffers).length;
+        document.getElementById("kpi-repeat").textContent = repeatComps.length;
+        document.getElementById("kpi-cross").textContent = crossComps.length;
+
+        // 1. Company-wise offers
+        const topComps = Object.entries(compOffers).sort((a, b) => b[1] - a[1]).slice(0, 15);
+        makeChart("chart-company-offers", "bar", topComps.map((x) => x[0]), topComps.map((x) => x[1]), "Offers", (comp) => {
+          showDrilldown(`Company History: ${comp}`, rows.filter((r) => r.company_name === comp));
+        });
+
+        // 2. Branch-wise distribution
+        const bEntries = Object.entries(branchOffers).sort((a, b) => b[1] - a[1]);
+        makeChart("chart-branch-dist", "bar", bEntries.map((x) => x[0]), bEntries.map((x) => x[1]), "Offers by Branch", (br) => {
+          showDrilldown(`Branch Recruiters: ${br}`, rows.filter((r) => r.department === br));
+        });
+
+        // 3. Year-wise trends
+        const ySorted = Object.keys(yearOffers).sort();
+        makeChart("chart-year-trends", "line", ySorted, ySorted.map((y) => yearOffers[y]), "Total Offers");
+
+        // 7. Year-wise company frequency
+        makeChart("chart-year-freq", "bar", ySorted, ySorted.map((y) => yearCompanies[y].size), "Distinct Companies");
+
+        // 4. Heatmap
+        const top12 = topComps.slice(0, 12).map((x) => x[0]);
+        const activeBranches = bEntries.map((x) => x[0]);
+        const matrix = {};
+        let maxCell = 1;
+        rows.forEach((r) => {
+          if (!top12.includes(r.company_name)) return;
+          const k = `${r.company_name}::${r.department}`;
+          matrix[k] = (matrix[k] || 0) + r.offer_count;
+          if (matrix[k] > maxCell) maxCell = matrix[k];
+        });
+        let html = `<table class="w-full text-xs text-left border-collapse"><thead><tr><th class="p-2 text-zinc-400">Company</th>${activeBranches.map((b) => `<th class="p-2 text-zinc-400 text-center">${b}</th>`).join("")}</tr></thead><tbody>`;
+        top12.forEach((c) => {
+          html += `<tr class="border-t border-white/5"><td class="p-2 font-medium text-white">${c}</td>`;
+          activeBranches.forEach((b) => {
+            const val = matrix[`${c}::${b}`] || 0;
+            const alpha = val ? (0.2 + 0.7 * (val / maxCell)).toFixed(2) : 0;
+            html += `<td class="p-2 text-center" style="background: rgba(220,38,38,${alpha})" title="${c} - ${b}: ${val} offers">${val || "-"}</td>`;
+          });
+          html += `</tr>`;
+        });
+        html += `</tbody></table>`;
+        document.getElementById("heatmap-container").innerHTML = html;
+
+        // 5. Repeat Recruiters
+        document.getElementById("repeat-list").innerHTML = repeatComps
+          .sort((a, b) => b[1].size - a[1].size)
+          .map(([c, ys]) => `<div class="flex justify-between p-2.5 rounded-lg bg-black/40 border border-white/5"><span class="text-white font-medium">${c}</span><span class="text-red-400">${[...ys].sort().join(", ")}</span></div>`)
+          .join("") || `<p class="text-zinc-500">No repeat recruiters match current filters.</p>`;
+
+        // 6. Cross-Branch
+        document.getElementById("cross-list").innerHTML = crossComps
+          .sort((a, b) => b[1].size - a[1].size)
+          .map(([c, bs]) => `<div class="flex justify-between p-2.5 rounded-lg bg-black/40 border border-white/5"><span class="text-white font-medium">${c}</span><span class="text-zinc-300">${[...bs].sort().join(", ")}</span></div>`)
+          .join("") || `<p class="text-zinc-500">No cross-branch recruiters match current filters.</p>`;
+      }
+
+      companyInput.addEventListener("input", updateDashboard);
+      minOffersInput.addEventListener("input", updateDashboard);
+      document.getElementById("reset-filters-btn").addEventListener("click", () => {
+        selectedBranches.clear();
+        selectedYears.clear();
+        companyInput.value = "";
+        minOffersInput.value = "1";
+        renderFilterChips();
+        updateDashboard();
+      });
+
+      document.getElementById("export-csv-btn").addEventListener("click", () => {
+        const rows = getFilteredRows();
+        const csv = ["company_name,department,academic_year,offer_count", ...rows.map((r) => `"${r.company_name}",${r.department},${r.academic_year},${r.offer_count}`)].join("\n");
+        const blob = new Blob([csv], { type: "text/csv" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "recruiterlens_analytics.csv";
+        a.click();
+      });
+
+      fetch("/api/analytics")
+        .then((r) => r.json())
+        .then((data) => {
+          ALL_ROWS = data.rows || [];
+          ALL_BRANCHES = data.branches || [];
+          ALL_YEARS = data.years || [];
+          renderFilterChips();
+          updateDashboard();
+        });
+    })();
+  </script>
+</body>
+</html>

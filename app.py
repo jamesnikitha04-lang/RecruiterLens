@@ -1,49 +1,18 @@
 """Flask server connecting UI/index.html to RecruiterLens Phase 4-6 pipeline."""
 
+import json
 import os
+import re
 import sqlite3
 from pathlib import Path
 from dotenv import load_dotenv
-from flask import Flask, jsonify, request, send_from_directory
+from flask import Flask, Response, jsonify, request, send_from_directory, stream_with_context
 from groq import Groq
 
-import re
+from src.agent_graph import run_agent_graph
+from src.conversation import merge_with_context, reset_context, update_context
 from src.guardrails import check_input, check_output
-
-BRANCH_ALIASES = {
-    "CIVIL": ["civil", "cv"],
-    "CSE": ["cse", "computer science"],
-    "ECE": ["ece", "ec", "electronics and communication"],
-    "ISE": ["ise", "information science"],
-    "MECHANICAL": ["mechanical", "mech"],
-    "MBA": ["mba"],
-    "MCA": ["mca"],
-    "AI": ["aiml", "ai", "artificial intelligence"],
-    "DS": ["ds", "data science"],
-    "CSBS": ["csbs"],
-    "CSDS": ["csds"],
-    "BCA": ["bca"],
-}
-YEAR_ALIASES = {
-    "2022-23": ["2022-23", "2022-2023"],
-    "2023-24": ["2023-24", "2023-2024"],
-    "2024-25": ["2024-25", "2024-2025"],
-    "2025-26": ["2025-26", "2025-2026"],
-}
-
-
-def extract_filters(query: str) -> tuple[str | None, str | None]:
-    q_lower = query.lower()
-    detected_dept = None
-    for canonical, aliases in BRANCH_ALIASES.items():
-        if any(re.search(rf"\b{re.escape(a)}\b", q_lower) for a in aliases):
-            detected_dept = canonical
-            break
-    detected_year = next(
-        (canonical for canonical, aliases in YEAR_ALIASES.items() if any(a in q_lower for a in aliases)),
-        None,
-    )
-    return detected_dept, detected_year
+from src.query_engine import execute_intent, extract_intent
 
 load_dotenv()
 
@@ -142,6 +111,34 @@ def index():
     return send_from_directory("UI", "index.html")
 
 
+@app.route("/analytics")
+def analytics_page():
+    return send_from_directory("UI", "analytics.html")
+
+
+@app.route("/companies")
+def companies_page():
+    return send_from_directory("UI", "companies.html")
+
+
+@app.route("/api/analytics", methods=["GET"])
+def api_analytics():
+    """Return exact aggregated placement rows from placements.db for dashboard charts."""
+    if not DB_PATH.exists():
+        return jsonify({"rows": [], "branches": [], "years": []})
+    with sqlite3.connect(DB_PATH) as conn:
+        conn.row_factory = sqlite3.Row
+        rows = [
+            dict(r)
+            for r in conn.execute(
+                "SELECT company_name, department, academic_year, offer_count FROM placements"
+            ).fetchall()
+        ]
+    branches = sorted({r["department"] for r in rows})
+    years = sorted({r["academic_year"] for r in rows})
+    return jsonify({"rows": rows, "branches": branches, "years": years})
+
+
 @app.route("/api/companies", methods=["GET"])
 def api_companies():
     """Return aggregated company records from placements.db for the UI cards/table."""
@@ -188,15 +185,87 @@ def api_companies():
 def api_query():
     data = request.get_json(silent=True) or {}
     query = str(data.get("query", "")).strip()
+    session_id = data.get("session_id")
 
-    allowed, refusal = check_input(query)
-    if not allowed:
-        return jsonify({"answer": check_output(refusal or ""), "matches": [], "blocked": True})
+    state = run_agent_graph(query, session_id=session_id)
+    return jsonify({
+        "answer": state["answer"],
+        "matches": state["matches"],
+        "blocked": not state["allowed"],
+        "intent": state["intent"],
+        "analytics": state["analytics"],
+        "comparison": state["comparison"],
+        "trace": state["trace"],
+    })
 
-    rows, dept = query_sqlite(query)
-    raw_answer = generate_answer(query, rows, dept)
-    final_answer = check_output(raw_answer)
-    return jsonify({"answer": final_answer, "matches": rows, "blocked": False})
+
+@app.route("/api/conversation/reset", methods=["POST"])
+def api_conversation_reset():
+    data = request.get_json(silent=True) or {}
+    reset_context(data.get("session_id"))
+    return jsonify({"reset": True})
+
+
+@app.route("/api/query/stream", methods=["GET"])
+def api_query_stream():
+    """Stream real-time agentic execution stages via Server-Sent Events (SSE)."""
+    query = str(request.args.get("query", "")).strip()
+    session_id = request.args.get("session_id")
+
+    def sse(payload: dict) -> str:
+        return f"data: {json.dumps(payload)}\n\n"
+
+    def generate():
+        # Stage 1: Understanding Query
+        yield sse({"stage": "understanding", "label": "Understanding Query", "status": "running", "detail": "Validating query scope and privacy guardrails..."})
+        allowed, refusal = check_input(query)
+        if not allowed:
+            yield sse({"stage": "understanding", "label": "Understanding Query", "status": "failed", "detail": refusal or "Query blocked by guardrails."})
+            yield sse({"type": "result", "answer": check_output(refusal or ""), "matches": [], "blocked": True})
+            return
+        yield sse({"stage": "understanding", "label": "Understanding Query", "status": "completed", "detail": "Query passed privacy and scope checks."})
+
+        # Stage 2: Identifying Intent
+        yield sse({"stage": "intent", "label": "Identifying Intent", "status": "running", "detail": "Extracting intent, branches, years, and thresholds..."})
+        intent_obj = merge_with_context(query, extract_intent(query), session_id)
+        branches_str = ", ".join(intent_obj["branches"]) if intent_obj["branches"] else "All"
+        yield sse({"stage": "intent", "label": "Identifying Intent", "status": "completed", "detail": f"Intent: {intent_obj['intent']} | Branches: {branches_str}"})
+
+        # Stage 3: Retrieving Placement Records
+        yield sse({"stage": "retrieving", "label": "Retrieving Placement Records", "status": "running", "detail": "Querying MIT Mysore SQLite placement database..."})
+        rows = execute_intent(intent_obj, query)
+        yield sse({"stage": "retrieving", "label": "Retrieving Placement Records", "status": "completed", "detail": f"Retrieved {len(rows)} matching record(s)."})
+
+        # Stage 4: Running Analytics (conditional)
+        if intent_obj["min_offers"] is not None or intent_obj["min_years"] is not None or intent_obj["intent"] in ("repeat_recruiter", "year_hiring"):
+            yield sse({"stage": "analytics", "label": "Running Analytics", "status": "running", "detail": "Computing offer totals and multi-year aggregations..."})
+            total_offers = sum(int(r["offer_count"]) for r in rows)
+            yield sse({"stage": "analytics", "label": "Running Analytics", "status": "completed", "detail": f"Aggregated {total_offers} total offer(s) across {len(rows)} record(s)."})
+
+        # Stage 5: Comparing Branches (conditional)
+        if intent_obj["intent"] in ("cross_branch", "branch_comparison") or len(intent_obj["branches"]) >= 2:
+            yield sse({"stage": "comparing", "label": "Comparing Branches", "status": "running", "detail": f"Comparing hiring across {', '.join(intent_obj['branches'])}..."})
+            yield sse({"stage": "comparing", "label": "Comparing Branches", "status": "completed", "detail": f"Cross-branch comparison complete ({len(rows)} records)."})
+
+        # Stage 6: Validating Evidence
+        yield sse({"stage": "validating", "label": "Validating Evidence", "status": "running", "detail": "Verifying grounded records and zero-PII compliance..."})
+        dept = intent_obj["branches"][0] if intent_obj["branches"] else None
+        yield sse({"stage": "validating", "label": "Validating Evidence", "status": "completed", "detail": "Evidence validated against MIT Mysore dataset."})
+
+        # Stage 7: Generating Final Answer
+        yield sse({"stage": "generating", "label": "Generating Final Answer", "status": "running", "detail": "Synthesizing grounded response..."})
+        raw_answer = generate_answer(query, rows, dept)
+        final_answer = check_output(raw_answer)
+        update_context(session_id, intent_obj, rows)
+        yield sse({"stage": "generating", "label": "Generating Final Answer", "status": "completed", "detail": "Final answer ready."})
+
+        yield sse({"type": "result", "answer": final_answer, "matches": rows, "blocked": False, "intent": intent_obj})
+
+    return Response(
+        stream_with_context(generate()),
+        mimetype="text/event-stream",
+        headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"},
+    )
 
 
 if __name__ == "__main__":

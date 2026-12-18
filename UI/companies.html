@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RecruiterLens — Company Intelligence Explorer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { background-color: #060608; color: #f4f4f5; font-family: 'Inter', system-ui, sans-serif; }
+    .charcoal-card { background: #121216; border: 1px solid rgba(255, 255, 255, 0.08); transition: border-color 0.2s ease, transform 0.2s ease; }
+    .charcoal-card:hover { border-color: rgba(220, 38, 38, 0.45); }
+    .crimson-btn { background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%); color: #fff; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased">
+
+  <header class="sticky top-0 z-40 w-full border-b border-white/10 bg-[#08080b]/90 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between">
+      <a href="/" class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-lg crimson-btn flex items-center justify-center font-extrabold text-base">R</div>
+        <span class="text-lg font-bold text-white">RecruiterLens</span>
+        <span class="hidden sm:inline-block text-[11px] uppercase tracking-widest text-red-400 font-semibold">Company Explorer</span>
+      </a>
+      <nav class="flex flex-wrap items-center gap-4 sm:gap-6 text-xs sm:text-sm font-medium text-zinc-300">
+        <a href="/" class="hover:text-white transition">Home</a>
+        <a href="/#ai-assistant" class="hover:text-white transition">AI Assistant</a>
+        <a href="/companies" class="text-red-400 font-semibold">Company Explorer</a>
+        <a href="/analytics" class="hover:text-white transition">Analytics</a>
+        <a href="/#about" class="hover:text-white transition">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-8 space-y-6">
+    <div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold text-white">Company Intelligence Explorer</h1>
+      <p class="text-xs sm:text-sm text-zinc-400">Searchable directory of all MIT Mysore campus recruiters (2022–23 to 2025–26). Click any company to view its full historical profile.</p>
+    </div>
+
+    <!-- Search, Filter, Sort & Compare Controls -->
+    <section class="charcoal-card rounded-2xl p-5 space-y-4">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div>
+          <label class="block text-xs text-zinc-400 mb-1">Search Company</label>
+          <input id="search-company" type="text" placeholder="Type company name..." class="w-full bg-black/60 border border-white/15 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-red-500" />
+        </div>
+        <div>
+          <label class="block text-xs text-zinc-400 mb-1">Filter by Branch</label>
+          <select id="filter-branch" class="w-full bg-black/60 border border-white/15 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-red-500">
+            <option value="ALL">All Branches</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs text-zinc-400 mb-1">Filter by Year</label>
+          <select id="filter-year" class="w-full bg-black/60 border border-white/15 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-red-500">
+            <option value="ALL">All Years</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs text-zinc-400 mb-1">Sort By</label>
+          <select id="sort-by" class="w-full bg-black/60 border border-white/15 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-red-500">
+            <option value="offers">Total Historical Offers</option>
+            <option value="frequency">Hiring Frequency (Years)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Compare Two Companies -->
+      <div class="pt-3 border-t border-white/10 flex flex-col sm:flex-row items-stretch sm:items-end gap-3">
+        <div class="flex-1">
+          <label class="block text-xs text-zinc-400 mb-1">Compare Company A</label>
+          <select id="compare-a" class="w-full bg-black/60 border border-white/15 rounded-lg px-3 py-2 text-sm text-white"></select>
+        </div>
+        <div class="flex-1">
+          <label class="block text-xs text-zinc-400 mb-1">Compare Company B</label>
+          <select id="compare-b" class="w-full bg-black/60 border border-white/15 rounded-lg px-3 py-2 text-sm text-white"></select>
+        </div>
+        <button id="compare-btn" class="crimson-btn px-5 py-2 rounded-lg text-sm font-semibold cursor-pointer">Compare</button>
+      </div>
+    </section>
+
+    <!-- Comparison Panel -->
+    <section id="compare-panel" class="hidden charcoal-card rounded-2xl p-6 border border-red-500/40">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-sm font-bold uppercase tracking-wider text-red-400">Side-by-Side Company Comparison</h2>
+        <button id="close-compare" class="text-xs text-zinc-400 hover:text-white cursor-pointer">Close</button>
+      </div>
+      <div id="compare-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- Selected Company Detail Panel -->
+    <section id="detail-panel" class="hidden charcoal-card rounded-2xl p-6 border border-red-500/40">
+      <div class="flex items-center justify-between mb-4">
+        <h2 id="detail-name" class="text-xl font-extrabold text-white"></h2>
+        <button id="close-detail" class="text-xs text-red-400 hover:underline cursor-pointer">Close</button>
+      </div>
+      <div id="detail-body" class="space-y-4 text-sm"></div>
+    </section>
+
+    <!-- Company Directory Grid -->
+    <section>
+      <p id="directory-count" class="text-xs text-zinc-400 mb-3"></p>
+      <div id="company-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+  </main>
+
+  <footer class="border-t border-white/10 bg-[#08080b] px-6 py-4 text-center text-xs text-zinc-500">
+    RecruiterLens provides information based on historical MIT Mysore placement data. Past hiring records do not guarantee future recruitment drives.
+  </footer>
+
+  <script>
+    (function () {
+      let COMPANIES = [];
+      let TOTAL_DATASET_YEARS = 4;
+
+      const searchInput = document.getElementById("search-company");
+      const branchSelect = document.getElementById("filter-branch");
+      const yearSelect = document.getElementById("filter-year");
+      const sortSelect = document.getElementById("sort-by");
+      const companyGrid = document.getElementById("company-grid");
+      const compareA = document.getElementById("compare-a");
+      const compareB = document.getElementById("compare-b");
+
+      function buildCompanyProfiles(rows) {
+        const map = {};
+        rows.forEach((r) => {
+          if (!map[r.company_name]) {
+            map[r.company_name] = {
+              name: r.company_name,
+              branches: new Set(),
+              years: new Set(),
+              yearOffers: {},
+              totalOffers: 0,
+              records: [],
+            };
+          }
+          const c = map[r.company_name];
+          c.branches.add(r.department);
+          c.years.add(r.academic_year);
+          c.yearOffers[r.academic_year] = (c.yearOffers[r.academic_year] || 0) + r.offer_count;
+          c.totalOffers += r.offer_count;
+          c.records.push(r);
+        });
+        return Object.values(map).map((c) => ({
+          ...c,
+          branches: [...c.branches].sort(),
+          years: [...c.years].sort(),
+        }));
+      }
+
+      function renderDetail(c) {
+        const panel = document.getElementById("detail-panel");
+        document.getElementById("detail-name").textContent = c.name;
+        const yearBreakdown = c.years.map((y) => `<span class="px-2.5 py-1 rounded-lg bg-black/50 border border-white/10 text-xs">${y}: <strong class="text-red-400">${c.yearOffers[y]}</strong></span>`).join(" ");
+        const refs = c.records.map((r) => `<tr class="border-t border-white/5"><td class="py-1.5 text-zinc-200">${r.department}</td><td class="py-1.5 text-zinc-400">${r.academic_year}</td><td class="py-1.5 text-red-400 font-semibold">${r.offer_count}</td></tr>`).join("");
+
+        document.getElementById("detail-body").innerHTML = `
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+            <div class="p-3 rounded-xl bg-black/40 border border-white/5"><span class="text-zinc-400 block">Total Offers</span><strong class="text-lg text-white">${c.totalOffers}</strong></div>
+            <div class="p-3 rounded-xl bg-black/40 border border-white/5"><span class="text-zinc-400 block">Distinct Years</span><strong class="text-lg text-red-400">${c.years.length}</strong></div>
+            <div class="p-3 rounded-xl bg-black/40 border border-white/5"><span class="text-zinc-400 block">Hiring Frequency</span><strong class="text-lg text-white">${c.years.length}/${TOTAL_DATASET_YEARS} yrs</strong></div>
+            <div class="p-3 rounded-xl bg-black/40 border border-white/5"><span class="text-zinc-400 block">Branches</span><strong class="text-xs text-zinc-200">${c.branches.join(", ")}</strong></div>
+          </div>
+          <div><p class="text-xs text-zinc-400 mb-1.5">Year-Wise Offers:</p><div class="flex flex-wrap gap-2">${yearBreakdown}</div></div>
+          <div>
+            <p class="text-xs text-zinc-400 mb-1.5">Supporting Placement Records:</p>
+            <table class="w-full text-xs text-left"><thead><tr class="text-zinc-500"><th>Branch</th><th>Year</th><th>Offers</th></tr></thead><tbody>${refs}</tbody></table>
+          </div>
+        `;
+        panel.classList.remove("hidden");
+        panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+
+      function renderDirectory() {
+        const q = searchInput.value.trim().toLowerCase();
+        const br = branchSelect.value;
+        const yr = yearSelect.value;
+        const sortBy = sortSelect.value;
+
+        let list = COMPANIES.filter((c) => {
+          if (q && !c.name.toLowerCase().includes(q)) return false;
+          if (br !== "ALL" && !c.branches.includes(br)) return false;
+          if (yr !== "ALL" && !c.years.includes(yr)) return false;
+          return true;
+        });
+
+        list.sort((a, b) => sortBy === "frequency" ? (b.years.length - a.years.length || b.totalOffers - a.totalOffers) : (b.totalOffers - a.totalOffers));
+        document.getElementById("directory-count").textContent = `Showing ${list.length} company profiles`;
+
+        companyGrid.innerHTML = list.map((c) => `
+          <button type="button" data-company="${c.name}" class="company-card charcoal-card rounded-xl p-4 text-left cursor-pointer">
+            <div class="flex items-start justify-between gap-2 mb-2">
+              <h3 class="text-sm font-bold text-white">${c.name}</h3>
+              <span class="px-2 py-0.5 rounded-full bg-red-600/20 border border-red-500/40 text-red-300 text-[11px] font-semibold shrink-0">${c.totalOffers} offers</span>
+            </div>
+            <p class="text-xs text-zinc-400 mb-2">Branches: <span class="text-zinc-200">${c.branches.join(", ")}</span></p>
+            <p class="text-[11px] text-zinc-500">Years (${c.years.length}): ${c.years.join(", ")}</p>
+          </button>
+        `).join("");
+
+        companyGrid.querySelectorAll(".company-card").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const comp = COMPANIES.find((c) => c.name === btn.dataset.company);
+            if (comp) renderDetail(comp);
+          });
+        });
+      }
+
+      document.getElementById("close-detail").addEventListener("click", () => document.getElementById("detail-panel").classList.add("hidden"));
+      document.getElementById("close-compare").addEventListener("click", () => document.getElementById("compare-panel").classList.add("hidden"));
+
+      document.getElementById("compare-btn").addEventListener("click", () => {
+        const c1 = COMPANIES.find((c) => c.name === compareA.value);
+        const c2 = COMPANIES.find((c) => c.name === compareB.value);
+        if (!c1 || !c2) return;
+        document.getElementById("compare-grid").innerHTML = [c1, c2].map((c) => `
+          <div class="p-4 rounded-xl bg-black/50 border border-white/10 space-y-2 text-xs">
+            <h3 class="text-base font-bold text-white">${c.name}</h3>
+            <p class="text-zinc-400">Total Offers: <strong class="text-red-400">${c.totalOffers}</strong></p>
+            <p class="text-zinc-400">Hiring Frequency: <strong class="text-white">${c.years.length}/${TOTAL_DATASET_YEARS} years</strong></p>
+            <p class="text-zinc-400">Branches: <span class="text-zinc-200">${c.branches.join(", ")}</span></p>
+            <p class="text-zinc-400">Year-Wise: ${c.years.map((y) => `${y} (${c.yearOffers[y]})`).join(", ")}</p>
+          </div>
+        `).join("");
+        document.getElementById("compare-panel").classList.remove("hidden");
+      });
+
+      [searchInput, branchSelect, yearSelect, sortSelect].forEach((el) => el.addEventListener("input", renderDirectory));
+
+      fetch("/api/analytics")
+        .then((r) => r.json())
+        .then((data) => {
+          COMPANIES = buildCompanyProfiles(data.rows || []);
+          TOTAL_DATASET_YEARS = (data.years || []).length || 4;
+          (data.branches || []).forEach((b) => branchSelect.insertAdjacentHTML("beforeend", `<option value="${b}">${b}</option>`));
+          (data.years || []).forEach((y) => yearSelect.insertAdjacentHTML("beforeend", `<option value="${y}">${y}</option>`));
+          COMPANIES.slice().sort((a, b) => a.name.localeCompare(b.name)).forEach((c) => {
+            compareA.insertAdjacentHTML("beforeend", `<option value="${c.name}">${c.name}</option>`);
+            compareB.insertAdjacentHTML("beforeend", `<option value="${c.name}">${c.name}</option>`);
+          });
+          if (COMPANIES.length > 1) compareB.selectedIndex = 1;
+          renderDirectory();
+        });
+    })();
+  </script>
+</body>
+</html>

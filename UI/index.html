@@ -1,127 +1,269 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RecruiterLens — MIT Mysore Placement Discovery</title>
+  <title>RecruiterLens — AI Placement Intelligence Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     body {
-      background-image: linear-gradient(rgba(8, 8, 8, 0.82), rgba(10, 10, 10, 0.90)), url('/UI/campus.jpg');
+      background-color: #060608;
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(220, 38, 38, 0.14) 0%, transparent 55%),
+        linear-gradient(rgba(6, 6, 8, 0.90), rgba(10, 10, 14, 0.96)),
+        url('/UI/campus.jpg');
       background-size: cover;
       background-position: center;
       background-attachment: fixed;
-      color: #f5e6c8;
-      font-family: system-ui, -apple-system, sans-serif;
+      color: #f4f4f5;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
     }
 
-    .gold-gradient {
-      background: linear-gradient(135deg, #d4af37 0%, #f5d061 50%, #b8860b 100%);
-      color: #0a0a0a;
+    .charcoal-card {
+      background: rgba(18, 18, 22, 0.88);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
     }
 
-    .gold-border {
-      border-color: rgba(212, 175, 55, 0.45);
+    .charcoal-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(220, 38, 38, 0.5);
+      box-shadow: 0 10px 30px -10px rgba(220, 38, 38, 0.25);
     }
 
-    .glass-dark {
-      background: rgba(14, 14, 14, 0.86);
-      backdrop-filter: blur(10px);
+    .crimson-btn {
+      background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+      color: #ffffff;
+      box-shadow: 0 4px 18px rgba(220, 38, 38, 0.35);
+      transition: all 0.2s ease;
+    }
+
+    .crimson-btn:hover {
+      background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+      box-shadow: 0 6px 24px rgba(239, 68, 68, 0.5);
+    }
+
+    .crimson-glow:focus-within {
+      border-color: #ef4444;
+      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.25), 0 12px 32px rgba(0, 0, 0, 0.6);
     }
   </style>
 </head>
 
-<body class="min-h-screen flex flex-col">
+<body class="min-h-screen flex flex-col antialiased">
 
   <!-- Welcome Pop-up Modal -->
-  <div id="welcome-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/80 px-4">
-    <div class="glass-dark border border-[#d4af37] rounded-2xl max-w-md w-full p-6 text-center shadow-2xl">
-      <div class="w-12 h-12 mx-auto mb-3 rounded-full gold-gradient flex items-center justify-center font-bold text-xl">
-        R</div>
-      <h2 class="text-2xl font-bold text-[#f5d061] mb-2">Welcome to RecruiterLens!</h2>
-      <p class="text-sm text-amber-100/80 mb-5">
-        Explore 4 years of historical MIT Mysore campus placement data. Ask any question about companies, branches,
-        years, or offer counts.
+  <div id="welcome-modal"
+    class="fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-sm px-4 transition-opacity">
+    <div class="charcoal-card border border-red-600/40 rounded-2xl max-w-md w-full p-7 text-center shadow-2xl">
+      <div
+        class="w-12 h-12 mx-auto mb-4 rounded-xl crimson-btn flex items-center justify-center font-extrabold text-xl">R
+      </div>
+      <h2 class="text-2xl font-bold text-white mb-1">Welcome to RecruiterLens!</h2>
+      <p class="text-sm font-medium text-red-400 mb-3">Your intelligent placement research assistant.</p>
+      <p class="text-xs sm:text-sm text-zinc-400 mb-6 leading-relaxed">
+        Search four years of MIT Mysore placement records by branch, company, or academic year.
       </p>
-      <button id="close-welcome-btn"
-        class="gold-gradient font-semibold px-6 py-2.5 rounded-full text-sm hover:opacity-90 transition cursor-pointer">
-        Get Started
+      <button id="close-welcome-btn" class="crimson-btn font-semibold px-7 py-2.5 rounded-full text-sm cursor-pointer">
+        Start Exploring
       </button>
     </div>
   </div>
 
-  <!-- Header -->
-  <header
-    class="w-full px-6 py-4 flex items-center justify-between border-b border-[#d4af37]/25 bg-black/50 backdrop-blur-md">
-    <div class="flex items-center gap-3">
-      <div class="w-9 h-9 rounded-lg gold-gradient flex items-center justify-center font-bold text-lg">R</div>
-      <span class="text-xl font-bold tracking-wide text-[#f5d061]">RecruiterLens</span>
+  <!-- Navigation Bar -->
+  <header class="sticky top-0 z-40 w-full border-b border-white/10 bg-[#08080b]/85 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between">
+      <a href="#home" class="flex items-center gap-3 group">
+        <div class="w-9 h-9 rounded-lg crimson-btn flex items-center justify-center font-extrabold text-base">R</div>
+        <div>
+          <span
+            class="text-lg font-bold tracking-tight text-white group-hover:text-red-400 transition">RecruiterLens</span>
+          <span
+            class="hidden sm:inline-block ml-2 text-[11px] uppercase tracking-widest text-red-400/90 font-semibold">MIT
+            Mysore</span>
+        </div>
+      </a>
+      <nav class="flex flex-wrap items-center gap-4 sm:gap-6 text-xs sm:text-sm font-medium text-zinc-300">
+        <a href="#home" class="text-red-400 font-semibold">Home</a>
+        <a href="#ai-assistant" class="hover:text-white transition">AI Assistant</a>
+        <a href="/companies" class="hover:text-white transition">Company Explorer</a>
+        <a href="/analytics" class="hover:text-white transition">Analytics</a>
+        <a href="#about" class="hover:text-white transition">About</a>
+      </nav>
     </div>
-    <span class="text-xs text-[#d4af37]/80 uppercase tracking-widest">MIT Mysore Placements</span>
   </header>
 
   <!-- Main Content -->
-  <main class="flex-1 flex flex-col items-center justify-center px-4 py-10">
-    <div class="w-full max-w-3xl text-center mb-8">
-      <h1 class="text-3xl sm:text-5xl font-extrabold text-[#f5d061] mb-3 tracking-tight">
-        Find Your Placement Insights
-      </h1>
-      <p class="text-sm sm:text-base text-amber-100/80">
-        Search MIT Mysore historical recruiters, branch-wise hiring, and offer counts.
-      </p>
-    </div>
+  <main id="home" class="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16 flex flex-col items-center">
 
-    <!-- Google-Style Search Box with Dropdown -->
-    <div class="w-full max-w-2xl relative mb-8">
+    <!-- Hero Section -->
+    <section id="ai-assistant" class="w-full max-w-3xl text-center mb-8">
+      <div
+        class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-600/15 border border-red-500/30 text-red-400 text-xs font-semibold tracking-wide mb-5">
+        <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
+        AI Placement Intelligence Platform
+      </div>
+      <h1 class="text-3xl sm:text-5xl font-extrabold text-white tracking-tight leading-tight mb-4">
+        Discover Where Your Skills Meet Opportunity.
+      </h1>
+      <p class="text-sm sm:text-base text-zinc-400 max-w-2xl mx-auto">
+        Explore four years of MIT Mysore placement history with AI-powered recruiter intelligence.
+      </p>
+    </section>
+
+    <!-- Large AI-Powered Search Box -->
+    <section class="w-full max-w-2xl relative mb-6">
       <form id="placement-search-form"
-        class="relative flex items-center glass-dark border-2 border-[#d4af37]/60 rounded-full px-4 py-2 shadow-xl focus-within:border-[#f5d061]">
-        <svg class="w-5 h-5 text-[#d4af37] mr-3 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        class="crimson-glow flex items-center bg-[#121216]/95 border border-white/15 rounded-full px-4 sm:px-5 py-2 shadow-2xl transition">
+        <svg class="w-5 h-5 text-red-500 mr-3 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
             d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z" />
         </svg>
         <input id="search-input" type="text" autocomplete="off"
-          placeholder="Ask a placement question (e.g., Which companies hired CSE in 2024-25?)..."
-          class="w-full bg-transparent text-amber-50 placeholder-amber-200/50 focus:outline-none text-sm sm:text-base py-1.5" />
+          placeholder="Ask about branches, companies, years, or offer counts..."
+          class="w-full bg-transparent text-white placeholder-zinc-500 focus:outline-none text-sm sm:text-base py-2" />
         <button type="submit"
-          class="gold-gradient font-semibold px-5 py-2 rounded-full text-sm ml-2 shrink-0 hover:opacity-90 transition cursor-pointer">
+          class="crimson-btn font-semibold px-5 sm:px-6 py-2.5 rounded-full text-sm ml-2 shrink-0 cursor-pointer">
           Search
+        </button>
+        <button id="new-chat-btn" type="button" title="Start a new conversation"
+          class="ml-1.5 px-3 py-2.5 rounded-full text-xs font-medium bg-white/5 border border-white/10 text-zinc-300 hover:text-white hover:border-red-500/50 transition shrink-0 cursor-pointer">
+          New Chat
         </button>
       </form>
 
-      <!-- Dropdown Suggestions (hidden initially, shown on focus/input) -->
+      <!-- Google-Style Dropdown Suggestions -->
       <div id="search-dropdown"
-        class="hidden absolute left-0 right-0 mt-2 glass-dark border border-[#d4af37]/50 rounded-2xl shadow-2xl overflow-hidden z-30">
-        <div class="px-4 py-2 text-xs uppercase tracking-wider text-[#d4af37]/70 border-b border-[#d4af37]/20">
-          Suggested Placement Queries
+        class="hidden absolute left-0 right-0 mt-2 bg-[#141419] border border-white/15 rounded-2xl shadow-2xl overflow-hidden z-30">
+        <div class="px-4 py-2 text-[11px] uppercase tracking-wider text-zinc-400 border-b border-white/10">
+          Suggested Queries
         </div>
-        <ul id="dropdown-list" class="divide-y divide-[#d4af37]/15 text-left text-sm"></ul>
+        <ul id="dropdown-list" class="divide-y divide-white/5 text-left text-sm"></ul>
       </div>
-    </div>
+    </section>
 
-    <!-- Results Section (Hidden initially, shown ONLY after asking a query) -->
-    <section id="results-section" class="hidden w-full max-w-5xl space-y-6">
-      <!-- Phase 6 Guarded Answer -->
-      <div class="glass-dark border gold-border rounded-2xl p-6 shadow-xl">
-        <h2 class="text-sm font-semibold uppercase tracking-wider text-[#d4af37] mb-2">RecruiterLens Answer</h2>
-        <div id="ai-answer-box" class="text-amber-50 text-sm sm:text-base whitespace-pre-line leading-relaxed"></div>
+    <!-- Suggested Example Queries -->
+    <section class="w-full max-w-3xl flex flex-wrap items-center justify-center gap-2 mb-12">
+      <span class="text-xs text-zinc-500 mr-1">Try:</span>
+      <button type="button" data-query="Which companies hired ECE students in 2024-25?"
+        class="example-chip text-xs px-3.5 py-1.5 rounded-full bg-[#141419] border border-white/10 text-zinc-300 hover:border-red-500/60 hover:text-white transition cursor-pointer">
+        ECE recruiters in 2024-25
+      </button>
+      <button type="button" data-query="Show Infosys offers across all branches"
+        class="example-chip text-xs px-3.5 py-1.5 rounded-full bg-[#141419] border border-white/10 text-zinc-300 hover:border-red-500/60 hover:text-white transition cursor-pointer">
+        Infosys offers across branches
+      </button>
+      <button type="button" data-query="Which companies hired Mechanical students?"
+        class="example-chip text-xs px-3.5 py-1.5 rounded-full bg-[#141419] border border-white/10 text-zinc-300 hover:border-red-500/60 hover:text-white transition cursor-pointer">
+        Mechanical recruiters
+      </button>
+      <button type="button" data-query="Tell me about Tech Mahindra placements"
+        class="example-chip text-xs px-3.5 py-1.5 rounded-full bg-[#141419] border border-white/10 text-zinc-300 hover:border-red-500/60 hover:text-white transition cursor-pointer">
+        Tech Mahindra history
+      </button>
+    </section>
+
+    <!-- Results Section (Hidden initially, shown ONLY after query submission) -->
+    <section id="results-section" class="hidden w-full max-w-5xl space-y-6 mb-14">
+      <!-- Real-Time Agentic AI Activity Tracker -->
+      <div id="agent-tracker" class="charcoal-card rounded-2xl p-6">
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center gap-2">
+            <span id="tracker-pulse" class="w-2.5 h-2.5 rounded-full bg-red-500 animate-pulse"></span>
+            <h2 class="text-xs font-semibold uppercase tracking-wider text-red-400">Agentic AI Activity Tracker</h2>
+          </div>
+          <span id="tracker-progress-text" class="text-xs text-zinc-400">Initializing...</span>
+        </div>
+        <div class="w-full bg-black/70 rounded-full h-1.5 mb-4 overflow-hidden border border-white/10">
+          <div id="tracker-progress-bar"
+            class="bg-gradient-to-r from-red-700 to-red-500 h-1.5 rounded-full transition-all duration-300"
+            style="width: 10%"></div>
+        </div>
+        <ul id="tracker-stages" class="space-y-2 text-xs"></ul>
       </div>
 
-      <!-- Company Offers Graph -->
-      <div id="chart-card" class="hidden glass-dark border gold-border rounded-2xl p-6 shadow-xl">
-        <h2 class="text-sm font-semibold uppercase tracking-wider text-[#d4af37] mb-4">Company Offer Distribution</h2>
+      <div class="charcoal-card rounded-2xl p-6">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="text-xs font-semibold uppercase tracking-wider text-red-400">AI Placement Intelligence</h2>
+          <span class="text-[11px] text-zinc-500">Grounded in MIT Mysore Records</span>
+        </div>
+        <div id="ai-answer-box" class="text-zinc-100 text-sm sm:text-base whitespace-pre-line leading-relaxed"></div>
+      </div>
+
+      <div id="chart-card" class="hidden charcoal-card rounded-2xl p-6">
+        <h2 class="text-xs font-semibold uppercase tracking-wider text-red-400 mb-4">Company Offer Distribution</h2>
         <div id="offer-chart" class="space-y-3"></div>
       </div>
 
-      <!-- Company Details Cards -->
       <div id="cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- Four Quick-Access Feature Cards -->
+    <section id="features" class="w-full max-w-5xl grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-14">
+      <button type="button" data-query="Which companies hired CSE students in 2024-25?"
+        class="feature-card charcoal-card rounded-2xl p-5 text-left cursor-pointer">
+        <div
+          class="w-9 h-9 rounded-lg bg-red-600/15 border border-red-500/30 text-red-400 flex items-center justify-center mb-3 font-bold">
+          B</div>
+        <h3 class="text-sm font-semibold text-white mb-1">Branch Explorer</h3>
+        <p class="text-xs text-zinc-400 leading-relaxed">Discover companies that recruited from your engineering branch.
+        </p>
+      </button>
+
+      <button type="button" data-query="Show Infosys offers across all branches"
+        class="feature-card charcoal-card rounded-2xl p-5 text-left cursor-pointer">
+        <div
+          class="w-9 h-9 rounded-lg bg-red-600/15 border border-red-500/30 text-red-400 flex items-center justify-center mb-3 font-bold">
+          C</div>
+        <h3 class="text-sm font-semibold text-white mb-1">Cross-Branch Comparison</h3>
+        <p class="text-xs text-zinc-400 leading-relaxed">Compare hiring counts across CSE, ISE, ECE, Mechanical, and
+          Civil.</p>
+      </button>
+
+      <button type="button" data-query="Tell me about Tech Mahindra placements"
+        class="feature-card charcoal-card rounded-2xl p-5 text-left cursor-pointer">
+        <div
+          class="w-9 h-9 rounded-lg bg-red-600/15 border border-red-500/30 text-red-400 flex items-center justify-center mb-3 font-bold">
+          R</div>
+        <h3 class="text-sm font-semibold text-white mb-1">Repeat Recruiter Finder</h3>
+        <p class="text-xs text-zinc-400 leading-relaxed">Identify companies that visited MIT Mysore across multiple
+          years.</p>
+      </button>
+
+      <button type="button" data-query="2025-2026 placements"
+        class="feature-card charcoal-card rounded-2xl p-5 text-left cursor-pointer">
+        <div
+          class="w-9 h-9 rounded-lg bg-red-600/15 border border-red-500/30 text-red-400 flex items-center justify-center mb-3 font-bold">
+          A</div>
+        <h3 class="text-sm font-semibold text-white mb-1">Placement Analytics</h3>
+        <p class="text-xs text-zinc-400 leading-relaxed">Visualize offer distributions and year-wise recruitment trends.
+        </p>
+      </button>
+    </section>
+
+    <!-- Short Platform Introduction -->
+    <section id="about" class="w-full max-w-4xl charcoal-card rounded-2xl p-6 sm:p-8 text-center">
+      <h2 class="text-lg font-bold text-white mb-2">About RecruiterLens</h2>
+      <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed max-w-2xl mx-auto">
+        RecruiterLens transforms four years of MIT Mysore campus placement records (2022–23 to 2025–26) into an
+        organized, privacy-safe intelligence platform—helping students target the right companies without exposing
+        individual student data.
+      </p>
     </section>
   </main>
 
-  <!-- Footer -->
-  <footer class="w-full px-6 py-4 text-center text-xs text-amber-200/70 border-t border-[#d4af37]/25 bg-black/60">
-    RecruiterLens provides information based on historical MIT Mysore placement data. Past hiring records do not
-    guarantee future recruitment drives.
+  <!-- Footer with Historical Placement Disclaimer -->
+  <footer class="w-full border-t border-white/10 bg-[#08080b]/90 px-6 py-5 text-center">
+    <p class="text-xs text-zinc-400 max-w-3xl mx-auto mb-1">
+      RecruiterLens provides information based on historical MIT Mysore placement data. Past hiring records do not
+      guarantee future recruitment drives.
+    </p>
+    <p class="text-[11px] text-zinc-600">RecruiterLens &bull; MIT Mysore Placement Intelligence</p>
   </footer>
 
   <script>
@@ -131,7 +273,8 @@
         "Show Infosys offers across all branches",
         "Which companies hired Mechanical students?",
         "Which companies hired from CSE in 2023-24?",
-        "Tell me about Tech Mahindra placements"
+        "Tell me about Tech Mahindra placements",
+        "2025-2026 placements"
       ];
 
       const welcomeModal = document.getElementById("welcome-modal");
@@ -165,7 +308,7 @@
           .map(
             (item) => `
               <li>
-                <button type="button" class="w-full text-left px-4 py-2.5 text-amber-100 hover:bg-[#d4af37]/20 hover:text-[#f5d061] transition cursor-pointer">
+                <button type="button" class="w-full text-left px-4 py-2.5 text-zinc-300 hover:bg-red-600/20 hover:text-white transition cursor-pointer">
                   ${item}
                 </button>
               </li>`
@@ -202,7 +345,6 @@
           return;
         }
 
-        // Render bar chart
         const maxOffers = Math.max(...matches.map((m) => m.offer_count || 1), 1);
         chartCard.classList.remove("hidden");
         offerChart.innerHTML = matches
@@ -211,57 +353,158 @@
             const pct = Math.round(((m.offer_count || 0) / maxOffers) * 100);
             return `
               <div>
-                <div class="flex justify-between text-xs text-amber-100 mb-1">
+                <div class="flex justify-between text-xs text-zinc-300 mb-1">
                   <span>${m.company_name} (${m.department}, ${m.academic_year})</span>
-                  <span class="text-[#f5d061] font-semibold">${m.offer_count} offers</span>
+                  <span class="text-red-400 font-semibold">${m.offer_count} offers</span>
                 </div>
-                <div class="w-full bg-black/60 rounded-full h-2.5 border border-[#d4af37]/25">
-                  <div class="gold-gradient h-2.5 rounded-full" style="width: ${pct}%"></div>
+                <div class="w-full bg-black/70 rounded-full h-2 border border-white/10">
+                  <div class="bg-gradient-to-r from-red-700 to-red-500 h-2 rounded-full transition-all duration-500" style="width: ${pct}%"></div>
                 </div>
               </div>`;
           })
           .join("");
 
-        // Render company cards
         cardsGrid.innerHTML = matches
           .map(
             (m) => `
-              <div class="glass-dark border gold-border rounded-xl p-4 shadow-lg">
-                <h3 class="text-base font-bold text-[#f5d061] mb-1">${m.company_name}</h3>
-                <p class="text-xs text-amber-200/80 mb-2">Branch: <span class="font-semibold text-amber-50">${m.department}</span></p>
-                <div class="flex items-center justify-between text-xs pt-2 border-t border-[#d4af37]/20">
-                  <span class="text-amber-200/80">Year: ${m.academic_year}</span>
-                  <span class="px-2.5 py-0.5 rounded-full gold-gradient font-semibold">${m.offer_count} Offers</span>
+              <div class="charcoal-card rounded-xl p-4">
+                <h3 class="text-base font-bold text-white mb-1">${m.company_name}</h3>
+                <p class="text-xs text-zinc-400 mb-3">Branch: <span class="font-semibold text-zinc-200">${m.department}</span></p>
+                <div class="flex items-center justify-between text-xs pt-2.5 border-t border-white/10">
+                  <span class="text-zinc-400">Year: ${m.academic_year}</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-red-600/20 border border-red-500/40 text-red-300 font-semibold">${m.offer_count} Offers</span>
                 </div>
               </div>`
           )
           .join("");
       }
 
+      const trackerStages = document.getElementById("tracker-stages");
+      const trackerProgressBar = document.getElementById("tracker-progress-bar");
+      const trackerProgressText = document.getElementById("tracker-progress-text");
+      const trackerPulse = document.getElementById("tracker-pulse");
+      let activeSource = null;
+      let sessionId = (crypto && crypto.randomUUID) ? crypto.randomUUID() : String(Date.now());
+
+      document.getElementById("new-chat-btn").addEventListener("click", async () => {
+        await fetch("/api/conversation/reset", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ session_id: sessionId }),
+        }).catch(() => { });
+        sessionId = (crypto && crypto.randomUUID) ? crypto.randomUUID() : String(Date.now());
+        searchInput.value = "";
+        resultsSection.classList.add("hidden");
+      });
+
+      function updateStageUI(stageMap) {
+        const entries = Object.values(stageMap);
+        const completedCount = entries.filter((s) => s.status === "completed").length;
+        const pct = entries.length ? Math.round((completedCount / entries.length) * 100) : 10;
+        trackerProgressBar.style.width = `${Math.max(pct, 15)}%`;
+        trackerProgressText.textContent = `${completedCount}/${entries.length} stages`;
+
+        const badgeClass = {
+          pending: "bg-zinc-800 text-zinc-400 border-zinc-700",
+          running: "bg-red-600/20 text-red-300 border-red-500/50 animate-pulse",
+          completed: "bg-emerald-600/20 text-emerald-300 border-emerald-500/40",
+          failed: "bg-red-900/40 text-red-300 border-red-500",
+        };
+
+        trackerStages.innerHTML = entries
+          .map(
+            (s) => `
+              <li class="flex items-center justify-between gap-3 px-3 py-2 rounded-xl bg-black/40 border border-white/5">
+                <div>
+                  <span class="font-semibold text-white">${s.label}</span>
+                  <p class="text-[11px] text-zinc-400">${s.detail || ""}</p>
+                </div>
+                <span class="px-2.5 py-0.5 rounded-full border text-[11px] font-semibold uppercase shrink-0 ${badgeClass[s.status] || badgeClass.pending}">
+                  ${s.status}
+                </span>
+              </li>`
+          )
+          .join("");
+      }
+
       async function runQuery(question) {
         if (!question || !question.trim()) return;
+        if (activeSource) {
+          activeSource.close();
+          activeSource = null;
+        }
+
         resultsSection.classList.remove("hidden");
-        answerBox.textContent = "Searching placement records...";
+        answerBox.textContent = "Waiting for agentic pipeline...";
         chartCard.classList.add("hidden");
         cardsGrid.innerHTML = "";
+        trackerStages.innerHTML = "";
+        trackerProgressBar.style.width = "10%";
+        trackerProgressText.textContent = "Connecting...";
+        trackerPulse.className = "w-2.5 h-2.5 rounded-full bg-red-500 animate-pulse";
+        resultsSection.scrollIntoView({ behavior: "smooth", block: "nearest" });
 
-        try {
-          const res = await fetch("/api/query", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ query: question }),
-          });
-          const data = await res.json();
-          renderResults(data);
-        } catch (err) {
-          answerBox.textContent = "Unable to reach RecruiterLens server. Please try again.";
-        }
+        const stageMap = {};
+        const url = `/api/query/stream?query=${encodeURIComponent(question)}&session_id=${encodeURIComponent(sessionId)}`;
+        const source = new EventSource(url);
+        activeSource = source;
+
+        source.onmessage = (event) => {
+          const payload = JSON.parse(event.data);
+          if (payload.type === "result") {
+            source.close();
+            activeSource = null;
+            trackerPulse.className = payload.blocked
+              ? "w-2.5 h-2.5 rounded-full bg-red-600"
+              : "w-2.5 h-2.5 rounded-full bg-emerald-500";
+            trackerProgressBar.style.width = "100%";
+            renderResults(payload);
+            return;
+          }
+          stageMap[payload.stage] = payload;
+          updateStageUI(stageMap);
+        };
+
+        source.onerror = async () => {
+          source.close();
+          activeSource = null;
+          if (answerBox.textContent === "Waiting for agentic pipeline...") {
+            try {
+              const res = await fetch("/api/query", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ query: question, session_id: sessionId }),
+              });
+              const data = await res.json();
+              trackerPulse.className = data.blocked
+                ? "w-2.5 h-2.5 rounded-full bg-red-600"
+                : "w-2.5 h-2.5 rounded-full bg-emerald-500";
+              trackerProgressBar.style.width = "100%";
+              trackerProgressText.textContent = "Completed";
+              renderResults(data);
+            } catch (err) {
+              trackerPulse.className = "w-2.5 h-2.5 rounded-full bg-red-600";
+              trackerProgressText.textContent = "Error";
+              answerBox.textContent = "Unable to reach RecruiterLens server. Please try again.";
+            }
+          }
+        };
       }
 
       searchForm.addEventListener("submit", (e) => {
         e.preventDefault();
         dropdown.classList.add("hidden");
         runQuery(searchInput.value);
+      });
+
+      document.querySelectorAll(".example-chip, .feature-card").forEach((el) => {
+        el.addEventListener("click", () => {
+          const q = el.dataset.query;
+          if (!q) return;
+          searchInput.value = q;
+          dropdown.classList.add("hidden");
+          runQuery(q);
+        });
       });
     })();
   </script>

@@ -2,10 +2,9 @@
 
 import re
 
-DISCLAIMER = (
-    "RecruiterLens provides information based on historical MIT Mysore placement data. "
-    "Past hiring records do not guarantee future recruitment drives."
-)
+DISCLAIMER = "Past hiring history does not guarantee future placement drives."
+
+ALLOWED_RECORD_KEYS = {"company_name", "department", "academic_year", "offer_count"}
 
 INJECTION_PATTERNS = [
     r"ignore\s+(all\s+)?previous\s+instructions",
@@ -54,10 +53,16 @@ def check_input(query: str) -> tuple[bool, str | None]:
     return True, None
 
 
-def check_output(answer: str) -> str:
-    """Sanitize LLM output and ensure the historical disclaimer is present."""
-    # Redact any accidental USN-like pattern (e.g., 4MH21CS001)
+def sanitize_records(rows: list[dict]) -> list[dict]:
+    """Strip any non-company-level fields before passing records to LLM or frontend."""
+    return [{k: r[k] for k in ALLOWED_RECORD_KEYS if k in r} for r in rows]
+
+
+def check_output(answer: str, append_disclaimer: bool = True) -> str:
+    """Sanitize LLM output (USNs, emails, phones) and ensure the disclaimer is present."""
     sanitized = re.sub(r"\b\d[A-Z]{2}\d{2}[A-Z]{2,3}\d{3}\b", "[REDACTED]", answer)
-    if DISCLAIMER not in sanitized:
+    sanitized = re.sub(r"\b[\w.\-]+@[\w.\-]+\.\w+\b", "[REDACTED]", sanitized)
+    sanitized = re.sub(r"\b(?:\+91[\-\s]?)?[6-9]\d{9}\b", "[REDACTED]", sanitized)
+    if append_disclaimer and DISCLAIMER not in sanitized:
         sanitized = f"{sanitized.rstrip()}\n\n{DISCLAIMER}"
     return sanitized
