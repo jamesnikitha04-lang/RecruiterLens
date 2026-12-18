@@ -113,31 +113,9 @@
         <h2 class="text-xs font-semibold uppercase tracking-wider text-red-400 mb-3">2. Branch-Wise Offer Distribution</h2>
         <canvas id="chart-branch-dist" height="220"></canvas>
       </div>
-      <div class="charcoal-card rounded-2xl p-5">
+      <div class="charcoal-card rounded-2xl p-5 lg:col-span-2">
         <h2 class="text-xs font-semibold uppercase tracking-wider text-red-400 mb-3">3. Year-Wise Historical Hiring Trends</h2>
-        <canvas id="chart-year-trends" height="200"></canvas>
-      </div>
-      <div class="charcoal-card rounded-2xl p-5">
-        <h2 class="text-xs font-semibold uppercase tracking-wider text-red-400 mb-3">7. Year-Wise Company Hiring Frequency</h2>
-        <canvas id="chart-year-freq" height="200"></canvas>
-      </div>
-    </section>
-
-    <!-- Heatmap -->
-    <section class="charcoal-card rounded-2xl p-5 overflow-x-auto">
-      <h2 class="text-xs font-semibold uppercase tracking-wider text-red-400 mb-3">4. Company vs. Branch Hiring Heatmap (Top 12 Companies)</h2>
-      <div id="heatmap-container"></div>
-    </section>
-
-    <!-- Repeat Recruiters & Cross-Branch Comparison -->
-    <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-      <div class="charcoal-card rounded-2xl p-5">
-        <h2 class="text-xs font-semibold uppercase tracking-wider text-red-400 mb-3">5. Repeat Recruiter Analysis</h2>
-        <div id="repeat-list" class="space-y-2 max-h-72 overflow-y-auto text-xs"></div>
-      </div>
-      <div class="charcoal-card rounded-2xl p-5">
-        <h2 class="text-xs font-semibold uppercase tracking-wider text-red-400 mb-3">6. Cross-Branch Company Comparison</h2>
-        <div id="cross-list" class="space-y-2 max-h-72 overflow-y-auto text-xs"></div>
+        <canvas id="chart-year-trends" height="140"></canvas>
       </div>
     </section>
 
@@ -308,45 +286,6 @@
         // 3. Year-wise trends
         const ySorted = Object.keys(yearOffers).sort();
         makeChart("chart-year-trends", "line", ySorted, ySorted.map((y) => yearOffers[y]), "Total Offers");
-
-        // 7. Year-wise company frequency
-        makeChart("chart-year-freq", "bar", ySorted, ySorted.map((y) => yearCompanies[y].size), "Distinct Companies");
-
-        // 4. Heatmap
-        const top12 = topComps.slice(0, 12).map((x) => x[0]);
-        const activeBranches = bEntries.map((x) => x[0]);
-        const matrix = {};
-        let maxCell = 1;
-        rows.forEach((r) => {
-          if (!top12.includes(r.company_name)) return;
-          const k = `${r.company_name}::${r.department}`;
-          matrix[k] = (matrix[k] || 0) + r.offer_count;
-          if (matrix[k] > maxCell) maxCell = matrix[k];
-        });
-        let html = `<table class="w-full text-xs text-left border-collapse"><thead><tr><th class="p-2 text-zinc-400">Company</th>${activeBranches.map((b) => `<th class="p-2 text-zinc-400 text-center">${b}</th>`).join("")}</tr></thead><tbody>`;
-        top12.forEach((c) => {
-          html += `<tr class="border-t border-white/5"><td class="p-2 font-medium text-white">${c}</td>`;
-          activeBranches.forEach((b) => {
-            const val = matrix[`${c}::${b}`] || 0;
-            const alpha = val ? (0.2 + 0.7 * (val / maxCell)).toFixed(2) : 0;
-            html += `<td class="p-2 text-center" style="background: rgba(220,38,38,${alpha})" title="${c} - ${b}: ${val} offers">${val || "-"}</td>`;
-          });
-          html += `</tr>`;
-        });
-        html += `</tbody></table>`;
-        document.getElementById("heatmap-container").innerHTML = html;
-
-        // 5. Repeat Recruiters
-        document.getElementById("repeat-list").innerHTML = repeatComps
-          .sort((a, b) => b[1].size - a[1].size)
-          .map(([c, ys]) => `<div class="flex justify-between p-2.5 rounded-lg bg-black/40 border border-white/5"><span class="text-white font-medium">${c}</span><span class="text-red-400">${[...ys].sort().join(", ")}</span></div>`)
-          .join("") || `<p class="text-zinc-500">No repeat recruiters match current filters.</p>`;
-
-        // 6. Cross-Branch
-        document.getElementById("cross-list").innerHTML = crossComps
-          .sort((a, b) => b[1].size - a[1].size)
-          .map(([c, bs]) => `<div class="flex justify-between p-2.5 rounded-lg bg-black/40 border border-white/5"><span class="text-white font-medium">${c}</span><span class="text-zinc-300">${[...bs].sort().join(", ")}</span></div>`)
-          .join("") || `<p class="text-zinc-500">No cross-branch recruiters match current filters.</p>`;
       }
 
       companyInput.addEventListener("input", updateDashboard);
