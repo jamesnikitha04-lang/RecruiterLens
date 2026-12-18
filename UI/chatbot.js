@@ -8,16 +8,17 @@
   const root = document.createElement("div");
   root.id = "rl-chatbot-root";
   root.innerHTML = `
-    <button id="rl-chat-toggle" aria-label="Open RecruiterLens AI"
-      style="background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%); box-shadow: 0 8px 28px rgba(220, 38, 38, 0.45);"
-      class="fixed bottom-5 right-5 z-50 w-14 h-14 rounded-full text-white flex items-center justify-center cursor-pointer transition-transform hover:scale-105">
-      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <button id="rl-chat-toggle" type="button" aria-label="Open RecruiterLens AI"
+      style="background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%); box-shadow: 0 8px 28px rgba(220, 38, 38, 0.45); z-index: 9999;"
+      class="fixed bottom-5 right-5 w-14 h-14 rounded-full text-white flex items-center justify-center cursor-pointer transition-transform hover:scale-105">
+      <svg class="w-6 h-6 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/>
       </svg>
     </button>
 
     <div id="rl-chat-panel"
-      class="hidden fixed bottom-22 right-4 sm:right-5 z-50 w-[calc(100vw-2rem)] sm:w-96 max-h-[78vh] flex flex-col rounded-2xl bg-[#0c0c10] border border-red-600/40 shadow-2xl overflow-hidden transition-all">
+      style="z-index: 9999; bottom: 5.5rem;"
+      class="hidden fixed right-4 sm:right-5 w-[calc(100vw-2rem)] sm:w-96 max-h-[78vh] flex flex-col rounded-2xl bg-[#0c0c10] border border-red-600/40 shadow-2xl overflow-hidden transition-all">
       <div class="px-4 py-3 bg-[#14141a] border-b border-white/10 flex items-center justify-between">
         <div class="flex items-center gap-2.5">
           <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-red-600 to-red-800 text-white font-bold text-sm flex items-center justify-center">AI</div>
