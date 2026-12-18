@@ -11,51 +11,51 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     :root {
-      --rl-ivory: #F6F0E7;
-      --rl-white: #FFFCF7;
-      --rl-burgundy: #702638;
-      --rl-deep: #431824;
-      --rl-rose: #C58B91;
-      --rl-text: #292124;
-      --rl-muted: #81747A;
-      --rl-border: #E8DCD3;
+      --rl-bg: #EAF0FF;
+      --rl-card: #FFFFFF;
+      --rl-primary: #3548A5;
+      --rl-primary-deep: #25337A;
+      --rl-accent: #A9B8FF;
+      --rl-text: #202B59;
+      --rl-muted: #596581;
+      --rl-border: #DCE3F5;
     }
 
     body {
-      background-color: var(--rl-ivory);
-      background-image: radial-gradient(ellipse at 50% 25%, rgba(197, 139, 145, 0.20), transparent 58%);
+      background-color: var(--rl-bg);
+      background-image: radial-gradient(ellipse at 50% 0%, rgba(169, 184, 255, 0.35), transparent 60%);
       color: var(--rl-text);
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
     }
 
     .charcoal-card {
-      background: var(--rl-white);
+      background: var(--rl-card);
       border: 1px solid var(--rl-border);
-      box-shadow: 0 12px 32px rgba(75, 30, 40, 0.06);
+      box-shadow: 0 12px 32px rgba(32, 43, 89, 0.06);
       transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
     }
 
     .charcoal-card:hover {
       transform: translateY(-2px);
-      border-color: var(--rl-rose);
-      box-shadow: 0 18px 40px rgba(112, 38, 56, 0.12);
+      border-color: var(--rl-accent);
+      box-shadow: 0 18px 40px rgba(53, 72, 165, 0.14);
     }
 
     .crimson-btn {
-      background: var(--rl-burgundy);
+      background: linear-gradient(135deg, #3548A5 0%, #25337A 100%);
       color: #ffffff;
-      box-shadow: 0 6px 18px rgba(112, 38, 56, 0.25);
+      box-shadow: 0 6px 18px rgba(53, 72, 165, 0.28);
       transition: all 0.2s ease;
     }
 
     .crimson-btn:hover {
-      background: var(--rl-deep);
+      background: linear-gradient(135deg, #4358BD 0%, #3548A5 100%);
       transform: translateY(-1px);
     }
 
     .crimson-glow:focus-within {
-      border-color: var(--rl-burgundy);
-      box-shadow: 0 0 0 3px rgba(112, 38, 56, 0.14), 0 12px 32px rgba(75, 30, 40, 0.10);
+      border-color: var(--rl-primary);
+      box-shadow: 0 0 0 3px rgba(53, 72, 165, 0.16), 0 12px 32px rgba(32, 43, 89, 0.10);
     }
   </style>
 </head>
