@@ -9,7 +9,7 @@
   root.id = "rl-chatbot-root";
   root.innerHTML = `
     <button id="rl-chat-toggle" type="button" aria-label="Open RecruiterLens AI"
-      style="background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%); box-shadow: 0 8px 28px rgba(220, 38, 38, 0.45); z-index: 9999;"
+      style="background: #702638; box-shadow: 0 8px 28px rgba(112, 38, 56, 0.35); z-index: 9999;"
       class="fixed bottom-5 right-5 w-14 h-14 rounded-full text-white flex items-center justify-center cursor-pointer transition-transform hover:scale-105">
       <svg class="w-6 h-6 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/>
@@ -18,27 +18,27 @@
 
     <div id="rl-chat-panel"
       style="z-index: 9999; bottom: 5.5rem;"
-      class="hidden fixed right-4 sm:right-5 w-[calc(100vw-2rem)] sm:w-96 max-h-[78vh] flex flex-col rounded-2xl bg-[#0c0c10] border border-red-600/40 shadow-2xl overflow-hidden transition-all">
-      <div class="px-4 py-3 bg-[#14141a] border-b border-white/10 flex items-center justify-between">
+      class="hidden fixed right-4 sm:right-5 w-[calc(100vw-2rem)] sm:w-96 max-h-[78vh] flex flex-col rounded-2xl bg-[#FFFCF7] border border-[#E8DCD3] shadow-2xl overflow-hidden transition-all text-[#292124]">
+      <div class="px-4 py-3 bg-[#F6F0E7] border-b border-[#E8DCD3] flex items-center justify-between">
         <div class="flex items-center gap-2.5">
-          <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-red-600 to-red-800 text-white font-bold text-sm flex items-center justify-center">AI</div>
+          <div class="w-8 h-8 rounded-lg bg-[#702638] text-white font-bold text-sm flex items-center justify-center">AI</div>
           <div>
-            <div class="text-sm font-bold text-white leading-tight">RecruiterLens AI</div>
-            <div class="text-[11px] text-red-400">Agentic Placement Assistant</div>
+            <div class="text-sm font-bold text-[#292124] leading-tight">RecruiterLens AI</div>
+            <div class="text-[11px] text-[#702638] font-medium">Agentic Placement Assistant</div>
           </div>
         </div>
         <div class="flex items-center gap-2">
-          <button id="rl-chat-clear" title="Clear chat" class="text-[11px] px-2.5 py-1 rounded-md bg-white/5 hover:bg-white/10 text-zinc-300 cursor-pointer">Clear</button>
-          <button id="rl-chat-close" aria-label="Close chat" class="text-zinc-400 hover:text-white text-lg leading-none px-1 cursor-pointer">&times;</button>
+          <button id="rl-chat-clear" title="Clear chat" class="text-[11px] px-2.5 py-1 rounded-md bg-white border border-[#E8DCD3] text-[#702638] hover:bg-[#702638] hover:text-white cursor-pointer">Clear</button>
+          <button id="rl-chat-close" aria-label="Close chat" class="text-[#81747A] hover:text-[#292124] text-lg leading-none px-1 cursor-pointer">&times;</button>
         </div>
       </div>
 
-      <div id="rl-chat-messages" class="flex-1 overflow-y-auto p-4 space-y-3 text-xs sm:text-sm"></div>
+      <div id="rl-chat-messages" class="flex-1 overflow-y-auto p-4 space-y-3 text-xs sm:text-sm bg-[#FFFCF7]"></div>
 
-      <form id="rl-chat-form" class="p-3 bg-[#14141a] border-t border-white/10 flex items-center gap-2">
+      <form id="rl-chat-form" class="p-3 bg-[#F6F0E7] border-t border-[#E8DCD3] flex items-center gap-2">
         <input id="rl-chat-input" type="text" autocomplete="off" placeholder="Ask about companies, branches, years..."
-          class="flex-1 bg-black/60 border border-white/15 rounded-full px-3.5 py-2 text-xs sm:text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-red-500" />
-        <button type="submit" class="px-4 py-2 rounded-full bg-red-600 hover:bg-red-500 text-white text-xs font-semibold cursor-pointer shrink-0">Send</button>
+          class="flex-1 bg-[#FFFCF7] border border-[#E8DCD3] rounded-full px-3.5 py-2 text-xs sm:text-sm text-[#292124] placeholder-[#A69AA0] focus:outline-none focus:border-[#702638]" />
+        <button type="submit" class="px-4 py-2 rounded-full bg-[#702638] hover:bg-[#431824] text-white text-xs font-semibold cursor-pointer shrink-0">Send</button>
       </form>
     </div>
   `;

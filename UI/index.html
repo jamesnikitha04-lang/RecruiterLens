@@ -10,47 +10,52 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
+    :root {
+      --rl-ivory: #F6F0E7;
+      --rl-white: #FFFCF7;
+      --rl-burgundy: #702638;
+      --rl-deep: #431824;
+      --rl-rose: #C58B91;
+      --rl-text: #292124;
+      --rl-muted: #81747A;
+      --rl-border: #E8DCD3;
+    }
+
     body {
-      background-color: #060608;
-      background-image:
-        radial-gradient(circle at 50% 0%, rgba(220, 38, 38, 0.14) 0%, transparent 55%),
-        linear-gradient(rgba(6, 6, 8, 0.90), rgba(10, 10, 14, 0.96)),
-        url('/UI/campus.jpg');
-      background-size: cover;
-      background-position: center;
-      background-attachment: fixed;
-      color: #f4f4f5;
+      background-color: var(--rl-ivory);
+      background-image: radial-gradient(ellipse at 50% 25%, rgba(197, 139, 145, 0.20), transparent 58%);
+      color: var(--rl-text);
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
     }
 
     .charcoal-card {
-      background: rgba(18, 18, 22, 0.88);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+      background: var(--rl-white);
+      border: 1px solid var(--rl-border);
+      box-shadow: 0 12px 32px rgba(75, 30, 40, 0.06);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
     }
 
     .charcoal-card:hover {
       transform: translateY(-2px);
-      border-color: rgba(220, 38, 38, 0.5);
-      box-shadow: 0 10px 30px -10px rgba(220, 38, 38, 0.25);
+      border-color: var(--rl-rose);
+      box-shadow: 0 18px 40px rgba(112, 38, 56, 0.12);
     }
 
     .crimson-btn {
-      background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+      background: var(--rl-burgundy);
       color: #ffffff;
-      box-shadow: 0 4px 18px rgba(220, 38, 38, 0.35);
+      box-shadow: 0 6px 18px rgba(112, 38, 56, 0.25);
       transition: all 0.2s ease;
     }
 
     .crimson-btn:hover {
-      background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
-      box-shadow: 0 6px 24px rgba(239, 68, 68, 0.5);
+      background: var(--rl-deep);
+      transform: translateY(-1px);
     }
 
     .crimson-glow:focus-within {
-      border-color: #ef4444;
-      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.25), 0 12px 32px rgba(0, 0, 0, 0.6);
+      border-color: var(--rl-burgundy);
+      box-shadow: 0 0 0 3px rgba(112, 38, 56, 0.14), 0 12px 32px rgba(75, 30, 40, 0.10);
     }
   </style>
 </head>
@@ -146,27 +151,6 @@
       </div>
     </section>
 
-    <!-- Suggested Example Queries -->
-    <section class="w-full max-w-3xl flex flex-wrap items-center justify-center gap-2 mb-12">
-      <span class="text-xs text-zinc-500 mr-1">Try:</span>
-      <button type="button" data-query="Which companies hired ECE students in 2024-25?"
-        class="example-chip text-xs px-3.5 py-1.5 rounded-full bg-[#141419] border border-white/10 text-zinc-300 hover:border-red-500/60 hover:text-white transition cursor-pointer">
-        ECE recruiters in 2024-25
-      </button>
-      <button type="button" data-query="Show Infosys offers across all branches"
-        class="example-chip text-xs px-3.5 py-1.5 rounded-full bg-[#141419] border border-white/10 text-zinc-300 hover:border-red-500/60 hover:text-white transition cursor-pointer">
-        Infosys offers across branches
-      </button>
-      <button type="button" data-query="Which companies hired Mechanical students?"
-        class="example-chip text-xs px-3.5 py-1.5 rounded-full bg-[#141419] border border-white/10 text-zinc-300 hover:border-red-500/60 hover:text-white transition cursor-pointer">
-        Mechanical recruiters
-      </button>
-      <button type="button" data-query="Tell me about Tech Mahindra placements"
-        class="example-chip text-xs px-3.5 py-1.5 rounded-full bg-[#141419] border border-white/10 text-zinc-300 hover:border-red-500/60 hover:text-white transition cursor-pointer">
-        Tech Mahindra history
-      </button>
-    </section>
-
     <!-- Results Section (Hidden initially, shown ONLY after query submission) -->
     <section id="results-section" class="hidden w-full max-w-5xl space-y-6 mb-14">
       <!-- Real-Time Agentic AI Activity Tracker -->
@@ -200,49 +184,6 @@
       </div>
 
       <div id="cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
-    </section>
-
-    <!-- Four Quick-Access Feature Cards -->
-    <section id="features" class="w-full max-w-5xl grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-14">
-      <button type="button" data-query="Which companies hired CSE students in 2024-25?"
-        class="feature-card charcoal-card rounded-2xl p-5 text-left cursor-pointer">
-        <div
-          class="w-9 h-9 rounded-lg bg-red-600/15 border border-red-500/30 text-red-400 flex items-center justify-center mb-3 font-bold">
-          B</div>
-        <h3 class="text-sm font-semibold text-white mb-1">Branch Explorer</h3>
-        <p class="text-xs text-zinc-400 leading-relaxed">Discover companies that recruited from your engineering branch.
-        </p>
-      </button>
-
-      <button type="button" data-query="Show Infosys offers across all branches"
-        class="feature-card charcoal-card rounded-2xl p-5 text-left cursor-pointer">
-        <div
-          class="w-9 h-9 rounded-lg bg-red-600/15 border border-red-500/30 text-red-400 flex items-center justify-center mb-3 font-bold">
-          C</div>
-        <h3 class="text-sm font-semibold text-white mb-1">Cross-Branch Comparison</h3>
-        <p class="text-xs text-zinc-400 leading-relaxed">Compare hiring counts across CSE, ISE, ECE, Mechanical, and
-          Civil.</p>
-      </button>
-
-      <button type="button" data-query="Tell me about Tech Mahindra placements"
-        class="feature-card charcoal-card rounded-2xl p-5 text-left cursor-pointer">
-        <div
-          class="w-9 h-9 rounded-lg bg-red-600/15 border border-red-500/30 text-red-400 flex items-center justify-center mb-3 font-bold">
-          R</div>
-        <h3 class="text-sm font-semibold text-white mb-1">Repeat Recruiter Finder</h3>
-        <p class="text-xs text-zinc-400 leading-relaxed">Identify companies that visited MIT Mysore across multiple
-          years.</p>
-      </button>
-
-      <button type="button" data-query="2025-2026 placements"
-        class="feature-card charcoal-card rounded-2xl p-5 text-left cursor-pointer">
-        <div
-          class="w-9 h-9 rounded-lg bg-red-600/15 border border-red-500/30 text-red-400 flex items-center justify-center mb-3 font-bold">
-          A</div>
-        <h3 class="text-sm font-semibold text-white mb-1">Placement Analytics</h3>
-        <p class="text-xs text-zinc-400 leading-relaxed">Visualize offer distributions and year-wise recruitment trends.
-        </p>
-      </button>
     </section>
 
     <!-- Short Platform Introduction -->
