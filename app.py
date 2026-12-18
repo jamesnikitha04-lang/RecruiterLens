@@ -121,6 +121,11 @@ def companies_page():
     return send_from_directory("UI", "companies.html")
 
 
+@app.route("/branches")
+def branches_page():
+    return send_from_directory("UI", "branches.html")
+
+
 @app.route("/api/analytics", methods=["GET"])
 def api_analytics():
     """Return exact aggregated placement rows from placements.db for dashboard charts."""

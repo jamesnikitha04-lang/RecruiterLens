@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RecruiterLens — Branch Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body { background-color: #060608; color: #f4f4f5; font-family: 'Inter', system-ui, sans-serif; }
+    .charcoal-card { background: #121216; border: 1px solid rgba(255, 255, 255, 0.08); }
+    .crimson-btn { background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%); color: #fff; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased">
+
+  <header class="sticky top-0 z-40 w-full border-b border-white/10 bg-[#08080b]/90 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between">
+      <a href="/" class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-lg crimson-btn flex items-center justify-center font-extrabold text-base">R</div>
+        <span class="text-lg font-bold text-white">RecruiterLens</span>
+        <span class="hidden sm:inline-block text-[11px] uppercase tracking-widest text-red-400 font-semibold">Branch Intelligence</span>
+      </a>
+      <nav class="flex flex-wrap items-center gap-4 sm:gap-6 text-xs sm:text-sm font-medium text-zinc-300">
+        <a href="/" class="hover:text-white transition">Home</a>
+        <a href="/#ai-assistant" class="hover:text-white transition">AI Placement Search</a>
+        <a href="/analytics" class="hover:text-white transition">Analytics</a>
+        <a href="/companies" class="hover:text-white transition">Company Explorer</a>
+        <a href="/branches" class="text-red-400 font-semibold">Branch Intelligence</a>
+        <a href="/#about" class="hover:text-white transition">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-8 space-y-6">
+    <div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold text-white">Branch Intelligence Explorer</h1>
+      <p class="text-xs sm:text-sm text-zinc-400">Select a branch to view recruiting companies, repeat recruiters, year-wise trends, or compare multiple branches.</p>
+    </div>
+
+    <section class="charcoal-card rounded-2xl p-5 space-y-4">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div>
+          <label class="block text-xs text-zinc-400 mb-1">Primary Branch</label>
+          <select id="primary-branch" class="w-full bg-black/60 border border-white/15 rounded-lg px-3 py-2 text-sm text-white"></select>
+        </div>
+        <div>
+          <label class="block text-xs text-zinc-400 mb-1">Compare With Branch (Optional)</label>
+          <select id="compare-branch" class="w-full bg-black/60 border border-white/15 rounded-lg px-3 py-2 text-sm text-white">
+            <option value="NONE">None</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+      <div class="charcoal-card rounded-xl p-4"><p class="text-xs text-zinc-400">Total Offers</p><p id="b-offers" class="text-2xl font-extrabold text-white mt-1">0</p></div>
+      <div class="charcoal-card rounded-xl p-4"><p class="text-xs text-zinc-400">Recruiting Companies</p><p id="b-companies" class="text-2xl font-extrabold text-red-400 mt-1">0</p></div>
+      <div class="charcoal-card rounded-xl p-4"><p class="text-xs text-zinc-400">Repeat Recruiters (&gt;1 yr)</p><p id="b-repeat" class="text-2xl font-extrabold text-white mt-1">0</p></div>
+      <div class="charcoal-card rounded-xl p-4"><p class="text-xs text-zinc-400">Common With Compared</p><p id="b-common" class="text-2xl font-extrabold text-red-400 mt-1">-</p></div>
+    </section>
+
+    <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div class="charcoal-card rounded-2xl p-5">
+        <h2 class="text-xs font-semibold uppercase tracking-wider text-red-400 mb-3">Year-Wise Hiring Trend</h2>
+        <canvas id="branch-year-chart" height="200"></canvas>
+      </div>
+      <div class="charcoal-card rounded-2xl p-5">
+        <h2 class="text-xs font-semibold uppercase tracking-wider text-red-400 mb-3">Repeat Recruiters in Branch</h2>
+        <div id="branch-repeat-list" class="space-y-2 max-h-64 overflow-y-auto text-xs"></div>
+      </div>
+    </section>
+
+    <section class="charcoal-card rounded-2xl p-5">
+      <h2 class="text-xs font-semibold uppercase tracking-wider text-red-400 mb-3">Companies Hiring From Selected Branch</h2>
+      <div id="branch-companies-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs"></div>
+    </section>
+  </main>
+
+  <footer class="border-t border-white/10 bg-[#08080b] px-6 py-4 text-center text-xs text-zinc-500">
+    Historical hiring data does not guarantee future recruitment.
+  </footer>
+
+  <script>
+    (function () {
+      let ALL_ROWS = [];
+      let chart = null;
+      const primarySel = document.getElementById("primary-branch");
+      const compareSel = document.getElementById("compare-branch");
+
+      function render() {
+        const b1 = primarySel.value;
+        const b2 = compareSel.value;
+        const rows1 = ALL_ROWS.filter((r) => r.department === b1);
+
+        const compMap = {};
+        const yearMap = {};
+        rows1.forEach((r) => {
+          yearMap[r.academic_year] = (yearMap[r.academic_year] || 0) + r.offer_count;
+          if (!compMap[r.company_name]) compMap[r.company_name] = { years: new Set(), offers: 0 };
+          compMap[r.company_name].years.add(r.academic_year);
+          compMap[r.company_name].offers += r.offer_count;
+        });
+
+        const repeats = Object.entries(compMap).filter(([, v]) => v.years.size > 1);
+        document.getElementById("b-offers").textContent = rows1.reduce((s, r) => s + r.offer_count, 0);
+        document.getElementById("b-companies").textContent = Object.keys(compMap).length;
+        document.getElementById("b-repeat").textContent = repeats.length;
+
+        if (b2 !== "NONE" && b2 !== b1) {
+          const set2 = new Set(ALL_ROWS.filter((r) => r.department === b2).map((r) => r.company_name));
+          const common = Object.keys(compMap).filter((c) => set2.has(c));
+          document.getElementById("b-common").textContent = common.length;
+        } else {
+          document.getElementById("b-common").textContent = "-";
+        }
+
+        const years = Object.keys(yearMap).sort();
+        if (chart) chart.destroy();
+        chart = new Chart(document.getElementById("branch-year-chart").getContext("2d"), {
+          type: "bar",
+          data: {
+            labels: years,
+            datasets: [{ label: `${b1} Offers`, data: years.map((y) => yearMap[y]), backgroundColor: "rgba(220,38,38,0.75)", borderColor: "#ef4444", borderWidth: 1 }],
+          },
+          options: {
+            plugins: { legend: { labels: { color: "#d4d4d8" } } },
+            scales: { x: { ticks: { color: "#a1a1aa" } }, y: { ticks: { color: "#a1a1aa" } } },
+          },
+        });
+
+        document.getElementById("branch-repeat-list").innerHTML = repeats
+          .map(([c, v]) => `<div class="flex justify-between p-2.5 rounded-lg bg-black/40 border border-white/5"><span class="text-white font-medium">${c}</span><span class="text-red-400">${[...v.years].sort().join(", ")} (${v.offers} offers)</span></div>`)
+          .join("") || `<p class="text-zinc-500">No repeat recruiters recorded for ${b1}.</p>`;
+
+        document.getElementById("branch-companies-grid").innerHTML = Object.entries(compMap)
+          .sort((a, b) => b[1].offers - a[1].offers)
+          .map(([c, v]) => `<div class="p-3 rounded-xl bg-black/40 border border-white/10"><div class="font-semibold text-white">${c}</div><div class="text-zinc-400 mt-1">Years: ${[...v.years].sort().join(", ")}</div><div class="text-red-400 font-semibold mt-1">${v.offers} offers</div></div>`)
+          .join("");
+      }
+
+      [primarySel, compareSel].forEach((el) => el.addEventListener("change", render));
+
+      fetch("/api/analytics")
+        .then((r) => r.json())
+        .then((data) => {
+          ALL_ROWS = data.rows || [];
+          (data.branches || []).forEach((b) => {
+            primarySel.insertAdjacentHTML("beforeend", `<option value="${b}">${b}</option>`);
+            compareSel.insertAdjacentHTML("beforeend", `<option value="${b}">${b}</option>`);
+          });
+          render();
+        });
+    })();
+  </script>
+</body>
+</html>
