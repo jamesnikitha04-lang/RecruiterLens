@@ -370,11 +370,13 @@
         a.click();
       });
 
+      const APPROVED_BRANCHES = ["BCA", "CIVIL", "MECHANICAL", "CSBS", "CSDS", "CSE", "CSE-AI", "ECE", "ISE", "MBA", "MCA"];
+
       fetch("/api/analytics")
         .then((r) => r.json())
         .then((data) => {
-          ALL_ROWS = data.rows || [];
-          ALL_BRANCHES = data.branches || [];
+          ALL_ROWS = (data.rows || []).filter((r) => APPROVED_BRANCHES.includes(r.department));
+          ALL_BRANCHES = APPROVED_BRANCHES;
           ALL_YEARS = data.years || [];
           renderFilterChips();
           updateDashboard();

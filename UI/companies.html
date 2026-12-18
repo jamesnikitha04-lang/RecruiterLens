@@ -228,12 +228,14 @@
 
       [searchInput, branchSelect, yearSelect, sortSelect].forEach((el) => el.addEventListener("input", renderDirectory));
 
+      const APPROVED_BRANCHES = ["BCA", "CIVIL", "MECHANICAL", "CSBS", "CSDS", "CSE", "CSE-AI", "ECE", "ISE", "MBA", "MCA"];
+
       fetch("/api/analytics")
         .then((r) => r.json())
         .then((data) => {
           COMPANIES = buildCompanyProfiles(data.rows || []);
           TOTAL_DATASET_YEARS = (data.years || []).length || 4;
-          (data.branches || []).forEach((b) => branchSelect.insertAdjacentHTML("beforeend", `<option value="${b}">${b}</option>`));
+          APPROVED_BRANCHES.forEach((b) => branchSelect.insertAdjacentHTML("beforeend", `<option value="${b}">${b}</option>`));
           (data.years || []).forEach((y) => yearSelect.insertAdjacentHTML("beforeend", `<option value="${y}">${y}</option>`));
           COMPANIES.slice().sort((a, b) => a.name.localeCompare(b.name)).forEach((c) => {
             compareA.insertAdjacentHTML("beforeend", `<option value="${c.name}">${c.name}</option>`);

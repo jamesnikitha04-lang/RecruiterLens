@@ -141,11 +141,13 @@
 
       [primarySel, compareSel].forEach((el) => el.addEventListener("change", render));
 
+      const APPROVED_BRANCHES = ["BCA", "CIVIL", "MECHANICAL", "CSBS", "CSDS", "CSE", "CSE-AI", "ECE", "ISE", "MBA", "MCA"];
+
       fetch("/api/analytics")
         .then((r) => r.json())
         .then((data) => {
           ALL_ROWS = data.rows || [];
-          (data.branches || []).forEach((b) => {
+          APPROVED_BRANCHES.forEach((b) => {
             primarySel.insertAdjacentHTML("beforeend", `<option value="${b}">${b}</option>`);
             compareSel.insertAdjacentHTML("beforeend", `<option value="${b}">${b}</option>`);
           });
