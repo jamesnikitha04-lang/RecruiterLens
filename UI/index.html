@@ -11,16 +11,17 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     :root {
-      --rl-bg: #111D2B;
-      --rl-sidebar: #0D1722;
-      --rl-panel: #192A3A;
-      --rl-card: #203247;
-      --rl-hover: #29475B;
-      --rl-teal: #167C80;
-      --rl-teal-light: #4B9B9D;
-      --rl-text: #DCE8F1;
-      --rl-muted: #A6B5C2;
-      --rl-border: #304457;
+      --rl-bg: #090916;
+      --rl-sidebar: #101021;
+      --rl-header: #0C0C1B;
+      --rl-card: #17172B;
+      --rl-card-2: #1D1D35;
+      --rl-purple: #7955F5;
+      --rl-highlight: #9B7CFF;
+      --rl-text: #F7F7FF;
+      --rl-muted: #9999B2;
+      --rl-border: #292943;
+      --rl-green: #35C995;
     }
 
     @keyframes rlFadeUp {
@@ -30,6 +31,7 @@
 
     body {
       background-color: var(--rl-bg);
+      background-image: radial-gradient(circle at 75% 10%, rgba(121, 85, 245, 0.14), transparent 45%);
       color: var(--rl-text);
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
     }
@@ -39,39 +41,38 @@
     .charcoal-card {
       background: var(--rl-card);
       border: 1px solid var(--rl-border);
-      box-shadow: 0 10px 28px rgba(13, 23, 34, 0.45);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
       transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
     }
 
     .charcoal-card:hover {
       transform: translateY(-2px);
-      background: var(--rl-hover);
-      border-color: var(--rl-teal-light);
+      background: var(--rl-card-2);
+      border-color: var(--rl-purple);
     }
 
     .crimson-btn {
-      background: var(--rl-teal);
-      color: #DCE8F1;
-      transition: background-color 0.2s ease, transform 0.2s ease;
+      background: linear-gradient(135deg, #7955F5 0%, #6D28D9 100%);
+      color: #F7F7FF;
+      box-shadow: 0 6px 18px rgba(121, 85, 245, 0.35);
+      transition: all 0.2s ease;
     }
 
     .crimson-btn:hover {
-      background: var(--rl-teal-light);
-      color: #0D1722;
+      background: linear-gradient(135deg, #9B7CFF 0%, #7955F5 100%);
       transform: translateY(-1px);
     }
 
     .crimson-glow:focus-within {
-      border-color: var(--rl-teal-light);
-      box-shadow: 0 0 0 3px rgba(22, 124, 128, 0.28);
+      border-color: var(--rl-highlight);
+      box-shadow: 0 0 0 3px rgba(121, 85, 245, 0.25);
     }
 
-    /* Enforce Dark Slate + Deep Teal across all utility classes */
-    header, footer { background: #0D1722 !important; border-color: #304457 !important; }
-    [class*="text-white"], [class*="text-zinc-"], [class*="text-red-"] { color: #DCE8F1 !important; }
-    [class*="bg-black"], [class*="bg-[#"] { background-color: #192A3A !important; }
-    [class*="border-white"], [class*="border-[#"] { border-color: #304457 !important; }
-    input::placeholder { color: #A6B5C2 !important; }
+    header, footer { background: #0C0C1B !important; border-color: #292943 !important; }
+    [class*="text-white"], [class*="text-zinc-"], [class*="text-red-"] { color: #F7F7FF !important; }
+    [class*="bg-black"], [class*="bg-[#"] { background-color: #17172B !important; }
+    [class*="border-white"], [class*="border-[#"] { border-color: #292943 !important; }
+    input::placeholder { color: #9999B2 !important; }
   </style>
 </head>
 
