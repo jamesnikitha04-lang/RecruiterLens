@@ -401,20 +401,15 @@
       <a href="/analytics" class="nav-item"><i data-lucide="bar-chart-3"></i> Analytics</a>
       <button type="button" class="nav-item active" data-view="generator"><i data-lucide="sparkles"></i> Career Roadmap</button>
       <button type="button" class="nav-item" data-view="progress"><i data-lucide="trending-up"></i> My Progress</button>
-
-      <div class="nav-section-label" style="margin-top:12px;">TOOLS</div>
-      <a href="/#ai-assistant" class="nav-item"><i data-lucide="bot"></i> AI Career Advisor</a>
     </div>
 
     <div class="sidebar-profile">
-      <div class="profile-row">
+      <div class="profile-row" style="margin-bottom:0;">
         <div class="avatar">ST</div>
         <div>
           <div style="font-size:13px;font-weight:600;">Student</div>
-          <div id="sidebar-level" style="font-size:11px;color:var(--purple-light);">Level 1 &bull; 0 XP</div>
         </div>
       </div>
-      <div class="xp-track"><div id="sidebar-xp-bar" class="xp-fill" style="width:12%"></div></div>
     </div>
   </aside>
 
@@ -586,11 +581,8 @@
       function updateXP() {
         const count = Object.values(state.done).filter(Boolean).length;
         const xp = count * 50;
-        const lvl = Math.floor(xp / 200) + 1;
         document.getElementById("xp-today").textContent = xp;
         document.getElementById("badge-count").textContent = Math.floor(count / 2);
-        document.getElementById("sidebar-level").textContent = `Level ${lvl} • ${xp} XP`;
-        document.getElementById("sidebar-xp-bar").style.width = `${Math.min(100, (xp % 200) / 2)}%`;
       }
 
       function renderRoadmap() {
