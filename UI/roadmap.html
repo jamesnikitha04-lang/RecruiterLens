@@ -402,15 +402,6 @@
       <button type="button" class="nav-item active" data-view="generator"><i data-lucide="sparkles"></i> Career Roadmap</button>
       <button type="button" class="nav-item" data-view="progress"><i data-lucide="trending-up"></i> My Progress</button>
     </div>
-
-    <div class="sidebar-profile">
-      <div class="profile-row" style="margin-bottom:0;">
-        <div class="avatar">ST</div>
-        <div>
-          <div style="font-size:13px;font-weight:600;">Student</div>
-        </div>
-      </div>
-    </div>
   </aside>
 
   <!-- Main -->
@@ -422,11 +413,6 @@
           <div class="greet-title">Good morning, Student!</div>
           <div class="greet-sub">Ready to level up your skills today?</div>
         </div>
-      </div>
-      <div class="topbar-stats">
-        <div class="pill-stat"><i data-lucide="flame" style="width:14px;height:14px;color:#A78BFA;"></i> 3 Day Streak</div>
-        <div class="pill-stat"><i data-lucide="zap" style="width:14px;height:14px;color:#A78BFA;"></i> <span id="xp-today">0</span> XP Today</div>
-        <div class="pill-stat"><i data-lucide="award" style="width:14px;height:14px;color:#A78BFA;"></i> <span id="badge-count">0</span> Badges</div>
       </div>
     </header>
 
@@ -579,10 +565,12 @@
       }
 
       function updateXP() {
+        const xpEl = document.getElementById("xp-today");
+        const badgeEl = document.getElementById("badge-count");
+        if (!xpEl && !badgeEl) return;
         const count = Object.values(state.done).filter(Boolean).length;
-        const xp = count * 50;
-        document.getElementById("xp-today").textContent = xp;
-        document.getElementById("badge-count").textContent = Math.floor(count / 2);
+        if (xpEl) xpEl.textContent = count * 50;
+        if (badgeEl) badgeEl.textContent = Math.floor(count / 2);
       }
 
       function renderRoadmap() {
