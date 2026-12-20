@@ -82,11 +82,24 @@ def generate_answer(query: str, rows: list[dict], dept: str | None) -> str:
     if not rows:
         return "No hiring record for this branch." if dept else "No matching placement records found."
 
-    context_lines = [
-        f"- {r['company_name']} | Branch: {r['department']} | Year: {r['academic_year']} | Offers: {r['offer_count']}"
-        for r in rows
-    ]
-    context = "\n".join(context_lines)
+    wants_years = bool(re.search(r"\b(year|years|when|visited|visit|history|trend|trends|repeat|repeated|repeatedly|multiple|2022|2023|2024|2025|2026)\b", query.lower()))
+    wants_offers = bool(re.search(r"\b(offer|offers|count|counts|how many|most|top|number|students)\b", query.lower()))
+
+    if not wants_years and not wants_offers:
+        unique_companies = sorted({r["company_name"] for r in rows})
+        context = "\n".join(f"- {name}" for name in unique_companies)
+        fallback = "Companies:\n" + context
+    else:
+        context_lines = []
+        for r in rows:
+            parts = [r["company_name"], f"Branch: {r['department']}"]
+            if wants_years:
+                parts.append(f"Year: {r['academic_year']}")
+            if wants_offers:
+                parts.append(f"Offers: {r['offer_count']}")
+            context_lines.append("- " + " | ".join(parts))
+        context = "\n".join(context_lines)
+        fallback = f"Matching historical placement records:\n{context}"
 
     if GROQ_API_KEY and GROQ_API_KEY != "your_groq_api_key_here":
         try:
@@ -100,11 +113,11 @@ def generate_answer(query: str, rows: list[dict], dept: str | None) -> str:
                     {"role": "user", "content": f"Context:\n{context}\n\nQuestion: {query}"},
                 ],
             )
-            return resp.choices[0].message.content or context
+            return resp.choices[0].message.content or fallback
         except Exception:
             pass
 
-    return f"Matching historical placement records:\n{context}"
+    return fallback
 
 
 @app.route("/")

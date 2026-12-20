@@ -31,9 +31,41 @@ SYSTEM_PROMPT = (
     "2. NEVER invent company names, branches, recruitment years, or offer counts.\n"
     "3. NEVER include individual student names, USNs, or personal details.\n"
     "4. NEVER predict or guarantee future placement drives.\n"
-    "5. If Context is empty, say 'No hiring record for this branch.' (for a branch query) "
+    "5. If the user asks for company names or a list of companies without asking for years or offers, "
+    "list ONLY the unique company names and do NOT include the years visited or offer counts.\n"
+    "6. If Context is empty, say 'No hiring record for this branch.' (for a branch query) "
     "or 'No matching placement records found.'."
 )
+
+
+def _wants_years(query: str) -> bool:
+    import re
+    q = query.lower()
+    return bool(re.search(r"\b(year|years|when|visited|visit|history|trend|trends|repeat|repeated|repeatedly|multiple|2022|2023|2024|2025|2026)\b", q))
+
+
+def _wants_offers(query: str) -> bool:
+    import re
+    q = query.lower()
+    return bool(re.search(r"\b(offer|offers|count|counts|how many|most|top|number|students)\b", q))
+
+
+def _format_fallback(query: str, rows: list[dict]) -> str:
+    include_years = _wants_years(query)
+    include_offers = _wants_offers(query)
+    if not include_years and not include_offers:
+        unique_companies = sorted({r["company_name"] for r in rows})
+        return "Companies:\n" + "\n".join(f"- {name}" for name in unique_companies)
+
+    lines = []
+    for r in rows:
+        parts = [r["company_name"], f"Branch: {r['department']}"]
+        if include_years:
+            parts.append(f"Year: {r['academic_year']}")
+        if include_offers:
+            parts.append(f"Offers: {r['offer_count']}")
+        lines.append("- " + " | ".join(parts))
+    return "Matching historical placement records:\n" + "\n".join(lines)
 
 
 def _llm_generate(query: str, rows: list[dict], dept: str | None) -> str:
@@ -41,11 +73,17 @@ def _llm_generate(query: str, rows: list[dict], dept: str | None) -> str:
     if not rows:
         return "No hiring record for this branch" if dept else "No matching placement records found."
 
-    context_lines = [
-        f"- {r['company_name']} | Branch: {r['department']} | Year: {r['academic_year']} | Offers: {r['offer_count']}"
-        for r in rows
-    ]
-    context = "\n".join(context_lines)
+    include_years = _wants_years(query)
+    include_offers = _wants_offers(query)
+    if not include_years and not include_offers:
+        context = "\n".join(f"- {name}" for name in sorted({r["company_name"] for r in rows}))
+    else:
+        context_lines = [
+            f"- {r['company_name']} | Branch: {r['department']} | Year: {r['academic_year']} | Offers: {r['offer_count']}"
+            for r in rows
+        ]
+        context = "\n".join(context_lines)
+
     api_key = os.getenv("GROQ_API_KEY", "")
     model = os.getenv("GROQ_MODEL", "llama-3.1-8b-instant")
     temperature = float(os.getenv("GROQ_TEMPERATURE", "0.1"))
@@ -69,7 +107,7 @@ def _llm_generate(query: str, rows: list[dict], dept: str | None) -> str:
             except Exception:
                 continue
 
-    return f"Matching historical placement records:\n{context}"
+    return _format_fallback(query, rows)
 
 
 def supervisor_node(state: AgentState) -> dict:
