@@ -396,14 +396,13 @@
     <div class="sidebar-scroll">
       <div class="nav-section-label">MAIN MENU</div>
       <a href="/" class="nav-item"><i data-lucide="layout-dashboard"></i> Dashboard</a>
-      <button type="button" class="nav-item active" data-view="generator"><i data-lucide="sparkles"></i> Generate Roadmap</button>
-      <button type="button" class="nav-item" data-view="progress"><i data-lucide="trending-up"></i> Progress</button>
-      <a href="/analytics" class="nav-item"><i data-lucide="bar-chart-3"></i> Insights</a>
-      <a href="/branches" class="nav-item"><i data-lucide="git-compare"></i> Compare Careers</a>
-      <a href="/companies" class="nav-item"><i data-lucide="folder-kanban"></i> Projects</a>
+      <a href="/companies" class="nav-item"><i data-lucide="building-2"></i> Company Explorer</a>
+      <a href="/branches" class="nav-item"><i data-lucide="git-compare"></i> Branch Comparison</a>
+      <a href="/analytics" class="nav-item"><i data-lucide="bar-chart-3"></i> Analytics</a>
+      <button type="button" class="nav-item active" data-view="generator"><i data-lucide="sparkles"></i> Career Roadmap</button>
+      <button type="button" class="nav-item" data-view="progress"><i data-lucide="trending-up"></i> My Progress</button>
 
       <div class="nav-section-label" style="margin-top:12px;">TOOLS</div>
-      <a href="/analytics" class="nav-item"><i data-lucide="network"></i> Skill Graph</a>
       <a href="/#ai-assistant" class="nav-item"><i data-lucide="bot"></i> AI Career Advisor</a>
     </div>
 
@@ -460,6 +459,7 @@
                 <option>Mechanical Design Engineer</option>
                 <option>Embedded Systems Engineer</option>
                 <option>Civil Engineer</option>
+                <option>Electrical Engineer</option>
               </select>
             </div>
             <div class="field">
@@ -469,6 +469,10 @@
                 <option>Intermediate</option>
                 <option>Advanced</option>
               </select>
+            </div>
+            <div class="field" style="grid-column: 1 / -1;">
+              <label for="dream-company-input">Dream Company (Optional — checks MIT Mysore historical records)</label>
+              <input id="dream-company-input" type="text" placeholder="e.g., Infosys, TCS, IBM, Tech Mahindra..." style="width:100%;background:#101023;border:1px solid var(--border);color:#fff;border-radius:10px;padding:12px 14px;font-size:14px;outline:none;" />
             </div>
           </div>
           <button id="generate-btn" class="btn-glow">Generate My Roadmap</button>
@@ -489,6 +493,7 @@
           </div>
           <button id="back-to-gen" class="btn-outline" style="margin-top:0;">Change Role</button>
         </div>
+        <div id="dream-company-result" class="resource-box" style="display:none;margin-top:0;"></div>
         <div id="roadmap-next" class="resource-box" style="margin-top:0;"></div>
         <div id="roadmap-phases" style="display:flex;flex-direction:column;gap:12px;"></div>
       </section>
@@ -534,6 +539,7 @@
         "Mechanical Design Engineer": ["Engineering Mechanics & Material Science", "CAD Modeling (SolidWorks/CATIA) & GD&T", "FEA Simulation & Manufacturing Processes", "Capstone Product Design Portfolio"],
         "Embedded Systems Engineer": ["C/C++ & Digital Electronics", "Microcontrollers (ARM/STM32), GPIO, SPI & I2C", "RTOS, Firmware Debugging & PCB Basics", "IoT / Embedded Prototype Project"],
         "Civil Engineer": ["Structural Analysis & Surveying Fundamentals", "AutoCAD, Revit & STAAD.Pro", "Concrete Technology & Construction Management", "Structural Design & Site Estimation Report"],
+        "Electrical Engineer": ["Circuit Theory, Power Systems & Machines", "Control Systems, Power Electronics & PLC/SCADA", "MATLAB/Simulink & Protection Relay Basics", "Power Distribution or Automation Capstone Project"],
       };
 
       let state = { role: "Frontend Developer", level: "Beginner", done: {} };
@@ -676,9 +682,31 @@
         });
       });
 
-      document.getElementById("generate-btn").addEventListener("click", () => {
+      document.getElementById("generate-btn").addEventListener("click", async () => {
         state.role = document.getElementById("role-select").value;
         state.level = document.getElementById("level-select").value;
+        const dreamCompany = document.getElementById("dream-company-input").value.trim();
+        const dreamEl = document.getElementById("dream-company-result");
+        if (dreamCompany) {
+          dreamEl.style.display = "block";
+          dreamEl.innerHTML = "Checking MIT Mysore historical placement records...";
+          try {
+            const res = await fetch("/api/analytics");
+            const data = await res.json();
+            const q = dreamCompany.toLowerCase();
+            const matches = (data.rows || []).filter((r) => r.company_name.toLowerCase().includes(q));
+            if (matches.length === 0) {
+              dreamEl.innerHTML = `<strong>${dreamCompany}</strong>: No hiring record for this branch<br/><span style="color:#94A3B8;font-size:11px;">Past hiring activity does not guarantee future recruitment drives or placement opportunities.</span>`;
+            } else {
+              const summary = matches.map((m) => `${m.company_name} (${m.department}, ${m.academic_year}: ${m.offer_count} offers)`).join(" &bull; ");
+              dreamEl.innerHTML = `<strong>Historical Records for "${dreamCompany}":</strong><br/>${summary}<br/><span style="color:#94A3B8;font-size:11px;">Past hiring activity does not guarantee future recruitment drives or placement opportunities.</span>`;
+            }
+          } catch (e) {
+            dreamEl.innerHTML = "Unable to check historical placement records right now.";
+          }
+        } else {
+          dreamEl.style.display = "none";
+        }
         save();
         renderRoadmap();
         switchView("roadmap");
