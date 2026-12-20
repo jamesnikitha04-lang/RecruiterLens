@@ -76,7 +76,17 @@
   </style>
 </head>
 
-<body class="min-h-screen flex flex-col antialiased">
+<body class="min-h-screen flex flex-col antialiased md:pl-56">
+
+  <!-- Left Sidebar Navigation -->
+  <aside class="hidden md:flex md:flex-col fixed top-0 left-0 bottom-0 w-56 z-40 border-r border-[#292943] bg-[#101021] p-4 gap-1">
+    <div class="text-[10px] font-bold tracking-widest text-[#9999B2] uppercase px-3 py-2">Menu</div>
+    <a href="#home" class="px-3 py-2.5 rounded-lg text-sm font-semibold bg-[#7955F5]/20 border border-[#7955F5]/50 text-[#F7F7FF]">Home</a>
+    <a href="/analytics" class="px-3 py-2.5 rounded-lg text-sm font-medium text-[#9999B2] hover:text-[#F7F7FF] hover:bg-[#1D1D35] transition">Analytics</a>
+    <a href="/companies" class="px-3 py-2.5 rounded-lg text-sm font-medium text-[#9999B2] hover:text-[#F7F7FF] hover:bg-[#1D1D35] transition">Company Explorer</a>
+    <a href="/roadmap" class="px-3 py-2.5 rounded-lg text-sm font-medium text-[#9999B2] hover:text-[#F7F7FF] hover:bg-[#1D1D35] transition">Roadmap</a>
+    <a href="#about" class="px-3 py-2.5 rounded-lg text-sm font-medium text-[#9999B2] hover:text-[#F7F7FF] hover:bg-[#1D1D35] transition">About RecruiterLens</a>
+  </aside>
 
   <!-- Welcome Pop-up Modal -->
   <div id="welcome-modal"
@@ -109,7 +119,7 @@
             Mysore</span>
         </div>
       </a>
-      <nav class="flex flex-wrap items-center gap-4 sm:gap-6 text-xs sm:text-sm font-medium text-zinc-300">
+      <nav class="flex md:hidden flex-wrap items-center gap-3 text-xs font-medium text-zinc-300">
         <a href="#home" class="text-red-400 font-semibold">Home</a>
         <a href="/analytics" class="hover:text-white transition">Analytics</a>
         <a href="/companies" class="hover:text-white transition">Company Explorer</a>
