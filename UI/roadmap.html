@@ -552,14 +552,27 @@
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
       }
 
-      function buildPhases(role) {
+      function buildPhases(role, level) {
         const core = ROLE_SKILLS[role] || ROLE_SKILLS["Frontend Developer"];
+        const lvl = level || state.level || "Beginner";
+        const levelTask =
+          lvl === "Advanced"
+            ? "Optimize performance, scalability, and review production trade-offs"
+            : lvl === "Intermediate"
+              ? "Build end-to-end mini-modules and write clean unit tests"
+              : "Complete guided starter exercises and build conceptual notes";
+        const aptTask =
+          lvl === "Advanced"
+            ? "Timed full-length placement aptitude & verbal mock tests"
+            : lvl === "Intermediate"
+              ? "Practice permutations, probability, data interpretation & puzzles"
+              : "Master percentages, ratios, time-speed-distance & logical reasoning";
         return [
-          { title: "PHASE 1: Fundamentals", desc: `Core foundations for ${role}`, resources: "Official docs, CS50 / freeCodeCamp basics", tasks: [core[0], "Version control with Git & GitHub"] },
-          { title: "PHASE 2: Core Technical Skills", desc: "Deep-dive into role-specific tools", resources: "Hands-on tutorials & problem sets", tasks: [core[1], core[2]] },
-          { title: "PHASE 3: Projects and Practical Experience", desc: "Build demonstrable portfolio work", resources: "GitHub README templates & deployment guides", tasks: [core[3], "Publish project with live demo link"] },
-          { title: "PHASE 4: Interview Preparation", desc: "Technical rounds & problem solving", resources: "Topic-wise mock questions & system basics", tasks: ["Practice core technical interview questions", "Review project architecture trade-offs"] },
-          { title: "PHASE 5: Placement Readiness", desc: "Final polish for campus drives", resources: "ATS resume checklist & mock HR prompts", tasks: ["Finalize one-page technical resume", "Complete 2 mock interviews"] },
+          { title: "PHASE 1: Fundamentals", desc: `Core foundations for ${role} (${lvl})`, resources: "Official docs, CS50 / freeCodeCamp basics", tasks: [core[0], levelTask, "Version control with Git & GitHub"] },
+          { title: "PHASE 2: Technical Skills", desc: "Deep-dive into role-specific tools", resources: "Hands-on tutorials & problem sets", tasks: [core[1], core[2]] },
+          { title: "PHASE 3: Projects and Practical Experience", desc: "Build demonstrable portfolio work", resources: "GitHub README templates & deployment guides", tasks: [core[3], "Publish project with clean README & live demo link"] },
+          { title: "PHASE 4: Aptitude and Reasoning", desc: "Prepare for online placement screening rounds", resources: "IndiaBIX / timed quantitative & logical sets", tasks: [aptTask, "Practice verbal ability & reading comprehension"] },
+          { title: "PHASE 5: Interview Preparation & Placement Readiness", desc: "Final polish for technical & HR rounds", resources: "ATS resume checklist, core CS & mock HR prompts", tasks: [`Practice ${role} technical interview questions`, "Finalize one-page technical resume & complete 2 mock interviews"] },
         ];
       }
 
