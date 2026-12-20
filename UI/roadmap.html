@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Career Roadmap — RecruiterLens</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    :root {
+      --navy: #14243A;
+      --navy-hover: #1E3352;
+      --blue: #2563EB;
+      --blue-light: #EFF6FF;
+      --blue-border: #BFDBFE;
+      --bg: #F8FAFC;
+      --surface: #FFFFFF;
+      --border: #E2E8F0;
+      --text: #0F172A;
+      --muted: #64748B;
+      --green: #16A34A;
+      --green-bg: #DCFCE7;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 250px;
+      background: var(--navy);
+      color: #CBD5E1;
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      display: flex;
+      flex-direction: column;
+      z-index: 50;
+      transition: transform 0.25s ease;
+    }
+
+    .sidebar-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 20px 22px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      color: #FFFFFF;
+      text-decoration: none;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: var(--blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFFFFF;
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .sidebar-nav {
+      padding: 16px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex: 1;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      color: #CBD5E1;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-link:hover {
+      background: var(--navy-hover);
+      color: #FFFFFF;
+    }
+
+    .nav-link.active {
+      background: var(--blue);
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+
+    .nav-link i { width: 18px; height: 18px; flex-shrink: 0; }
+
+    .sidebar-footer {
+      padding: 16px 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 12px;
+      color: #94A3B8;
+    }
+
+    /* Overlay for mobile */
+    .sidebar-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      z-index: 40;
+    }
+
+    /* Main Wrapper */
+    .main-wrapper {
+      flex: 1;
+      margin-left: 250px;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* Top Navbar */
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .menu-btn {
+      display: none;
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 6px;
+      cursor: pointer;
+      color: var(--text);
+    }
+
+    .breadcrumb {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+
+    .topbar-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .icon-btn {
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px;
+      cursor: pointer;
+      color: var(--muted);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .icon-btn:hover { background: var(--bg); color: var(--text); }
+
+    .profile {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--navy);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .profile-info { line-height: 1.25; }
+    .profile-name { font-size: 13px; font-weight: 600; color: var(--text); }
+    .profile-role { font-size: 11px; color: var(--muted); }
+
+    /* Content */
+    .content {
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 28px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .page-header h1 {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .page-header p {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* Dream Career Banner */
+    .hero-banner {
+      background: linear-gradient(135deg, #14243A 0%, #1D4ED8 100%);
+      color: #FFFFFF;
+      border-radius: 14px;
+      padding: 28px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      box-shadow: 0 4px 16px rgba(20, 36, 58, 0.14);
+    }
+
+    .banner-label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #BFDBFE;
+      margin-bottom: 6px;
+    }
+
+    .hero-banner h2 {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .hero-banner p {
+      font-size: 13px;
+      color: #E2E8F0;
+      max-width: 560px;
+      margin-bottom: 14px;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag {
+      font-size: 12px;
+      font-weight: 500;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #FFFFFF;
+    }
+
+    .banner-icon {
+      width: 72px;
+      height: 72px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .banner-icon i { width: 36px; height: 36px; color: #BFDBFE; }
+
+    /* Stats Grid */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+
+    .stat-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .stat-value {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: #E2E8F0;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--blue);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    /* Preparation Journey */
+    .journey-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+
+    .journey-header {
+      margin-bottom: 18px;
+    }
+
+    .journey-header h3 {
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .journey-header p {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .phase-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .phase-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: #FFFFFF;
+    }
+
+    .phase-toggle {
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-align: left;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .phase-toggle:hover { background: #F8FAFC; }
+
+    .phase-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: var(--blue-light);
+      color: var(--blue);
+      font-weight: 700;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .phase-meta { flex: 1; min-width: 0; }
+
+    .phase-title-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 3px;
+      flex-wrap: wrap;
+    }
+
+    .phase-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .status-badge {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #F1F5F9;
+      color: var(--muted);
+    }
+
+    .status-badge.completed {
+      background: var(--green-bg);
+      color: var(--green);
+    }
+
+    .status-badge.in-progress {
+      background: var(--blue-light);
+      color: var(--blue);
+    }
+
+    .phase-desc {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .phase-progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .phase-progress-wrap .progress-track { height: 6px; max-width: 240px; }
+    .phase-pct { font-size: 11px; font-weight: 600; color: var(--muted); }
+
+    .chevron { color: var(--muted); transition: transform 0.2s ease; flex-shrink: 0; }
+    .phase-item.open .chevron { transform: rotate(180deg); }
+
+    .phase-body {
+      display: none;
+      padding: 12px 18px 16px 66px;
+      border-top: 1px solid var(--border);
+      background: #F8FAFC;
+    }
+
+    .phase-item.open .phase-body { display: block; }
+
+    .task-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .task-item label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .task-item input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--blue);
+      cursor: pointer;
+    }
+
+    .task-item.done span {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    /* Next Step Card */
+    .next-step-card {
+      background: var(--blue-light);
+      border: 1px solid var(--blue-border);
+      border-radius: 12px;
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .next-step-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .next-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: #FFFFFF;
+      border: 1px solid var(--blue-border);
+      color: var(--blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .next-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--blue);
+      margin-bottom: 2px;
+    }
+
+    .next-task-text {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .btn-primary {
+      background: var(--blue);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 18px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease;
+    }
+
+    .btn-primary:hover { background: #1D4ED8; }
+
+    /* Footer */
+    .footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 18px 28px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .footer strong { color: var(--navy); }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .stats-grid { grid-template-columns: 1fr; }
+      .sidebar { transform: translateX(-100%); }
+      .sidebar.open { transform: translateX(0); }
+      .sidebar-overlay.open { display: block; }
+      .main-wrapper { margin-left: 0; }
+      .menu-btn { display: flex; }
+      .hero-banner { flex-direction: column; align-items: flex-start; }
+      .next-step-card { flex-direction: column; align-items: flex-start; }
+      .phase-body { padding-left: 18px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="sidebar-overlay" class="sidebar-overlay"></div>
+
+  <!-- Dark Navy Left Sidebar -->
+  <aside id="sidebar" class="sidebar">
+    <a href="/" class="sidebar-brand">
+      <div class="brand-icon">
+        <i data-lucide="graduation-cap"></i>
+      </div>
+      <span class="brand-text">RecruiterLens</span>
+    </a>
+
+    <nav class="sidebar-nav">
+      <a href="/" class="nav-link"><i data-lucide="layout-dashboard"></i> Dashboard</a>
+      <a href="/companies" class="nav-link"><i data-lucide="building-2"></i> Company Explorer</a>
+      <a href="/analytics" class="nav-link"><i data-lucide="bar-chart-3"></i> Analytics</a>
+      <a href="/branches" class="nav-link"><i data-lucide="git-branch"></i> Branch Insights</a>
+      <a href="/roadmap" class="nav-link active"><i data-lucide="map"></i> Career Roadmap</a>
+    </nav>
+
+    <div class="sidebar-footer">
+      MIT Mysore &bull; Placement Intelligence
+    </div>
+  </aside>
+
+  <!-- Main Content Wrapper -->
+  <div class="main-wrapper">
+    <!-- White Top Navbar -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button id="menu-btn" class="menu-btn" aria-label="Toggle menu">
+          <i data-lucide="menu"></i>
+        </button>
+        <div>
+          <div class="breadcrumb">MIT Mysore / Career Roadmap</div>
+          <div class="topbar-title">My Career Roadmap</div>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <button class="icon-btn" aria-label="Notifications">
+          <i data-lucide="bell" style="width:18px;height:18px;"></i>
+        </button>
+        <div class="profile">
+          <div class="avatar">ST</div>
+          <div class="profile-info">
+            <div class="profile-name">Student</div>
+            <div class="profile-role">CSE &bull; 2026 Batch</div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="content">
+      <div class="page-header">
+        <h1>My Career Roadmap</h1>
+        <p>Your journey towards your dream job starts here.</p>
+      </div>
+
+      <!-- Dream Career Banner -->
+      <section class="hero-banner">
+        <div>
+          <div class="banner-label">Dream Career Target</div>
+          <h2>Software Developer</h2>
+          <p>Structured preparation milestones aligned with historical MIT Mysore campus recruitment expectations.</p>
+          <div class="tag-row">
+            <span class="tag">Branch: CSE / ISE</span>
+            <span class="tag">Goal: Campus Placement</span>
+            <span class="tag">4-Phase Roadmap</span>
+          </div>
+        </div>
+        <div class="banner-icon">
+          <i data-lucide="target"></i>
+        </div>
+      </section>
+
+      <!-- Three Statistics Cards -->
+      <section class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">Overall Progress</div>
+          <div id="stat-overall" class="stat-value">0%</div>
+          <div class="progress-track">
+            <div id="stat-overall-bar" class="progress-fill" style="width: 0%;"></div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Completed Tasks</div>
+          <div id="stat-tasks" class="stat-value">0 / 12</div>
+          <div style="font-size:12px;color:#64748B;">Across all roadmap phases</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Roadmap Stages</div>
+          <div id="stat-stages" class="stat-value">0 / 4</div>
+          <div style="font-size:12px;color:#64748B;">Completed stages</div>
+        </div>
+      </section>
+
+      <!-- Preparation Journey -->
+      <section class="journey-card">
+        <div class="journey-header">
+          <h3>Preparation Journey</h3>
+          <p>Expand each phase to track your learning checklist and update your progress.</p>
+        </div>
+        <div id="phase-list" class="phase-list"></div>
+      </section>
+
+      <!-- Your Next Step -->
+      <section class="next-step-card">
+        <div class="next-step-left">
+          <div class="next-icon">
+            <i data-lucide="lightbulb"></i>
+          </div>
+          <div>
+            <div class="next-label">Your Next Step</div>
+            <div id="next-task-text" class="next-task-text">Loading next step...</div>
+          </div>
+        </div>
+        <button id="continue-btn" class="btn-primary">Continue Learning</button>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <strong>RecruiterLens</strong> &bull; MIT Mysore &bull; Placement Intelligence Platform
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "rl_roadmap_state_v1";
+
+      const ROADMAP_PHASES = [
+        {
+          id: "phase-1",
+          number: 1,
+          title: "Programming & CS Fundamentals",
+          desc: "Build a strong base in programming, OOP, DBMS, and Operating Systems.",
+          tasks: [
+            { id: "p1-t1", label: "Master core syntax and problem solving in Python or Java", done: true },
+            { id: "p1-t2", label: "Review Object-Oriented Programming concepts", done: true },
+            { id: "p1-t3", label: "Practice SQL queries and DBMS normalization", done: true },
+          ],
+        },
+        {
+          id: "phase-2",
+          number: 2,
+          title: "Data Structures & Algorithms",
+          desc: "Prepare for online coding rounds and technical interviews.",
+          tasks: [
+            { id: "p2-t1", label: "Arrays, strings, and hash maps practice", done: true },
+            { id: "p2-t2", label: "Linked lists, stacks, queues, and binary trees", done: false },
+            { id: "p2-t3", label: "Dynamic programming and graph traversal basics", done: false },
+          ],
+        },
+        {
+          id: "phase-3",
+          number: 3,
+          title: "Projects & System Design Basics",
+          desc: "Build portfolio-ready projects and understand web architecture.",
+          tasks: [
+            { id: "p3-t1", label: "Deploy one full-stack project with clean documentation", done: false },
+            { id: "p3-t2", label: "Learn REST API design and database indexing", done: false },
+            { id: "p3-t3", label: "Prepare project architecture walkthrough notes", done: false },
+          ],
+        },
+        {
+          id: "phase-4",
+          number: 4,
+          title: "Interview & Placement Readiness",
+          desc: "Finalize your resume, aptitude, and mock interviews.",
+          tasks: [
+            { id: "p4-t1", label: "Polish ATS-friendly one-page resume", done: false },
+            { id: "p4-t2", label: "Practice quantitative aptitude and logical reasoning", done: false },
+            { id: "p4-t3", label: "Complete two mock HR and technical interviews", done: false },
+          ],
+        },
+      ];
+
+      function loadState() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+          ROADMAP_PHASES.forEach((p) => {
+            p.tasks.forEach((t) => {
+              if (typeof saved[t.id] === "boolean") t.done = saved[t.id];
+            });
+          });
+        } catch (e) {}
+      }
+
+      function saveState() {
+        const state = {};
+        ROADMAP_PHASES.forEach((p) => p.tasks.forEach((t) => { state[t.id] = t.done; }));
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      }
+
+      let openPhaseId = "phase-2";
+      let nextTaskTargetPhase = null;
+
+      function render() {
+        let totalTasks = 0;
+        let doneTasks = 0;
+        let completedStages = 0;
+        let nextTask = null;
+        nextTaskTargetPhase = null;
+
+        const listEl = document.getElementById("phase-list");
+        listEl.innerHTML = ROADMAP_PHASES.map((p) => {
+          const pTotal = p.tasks.length;
+          const pDone = p.tasks.filter((t) => t.done).length;
+          const pct = Math.round((pDone / pTotal) * 100);
+          totalTasks += pTotal;
+          doneTasks += pDone;
+
+          let statusClass = "";
+          let statusLabel = "Not Started";
+          if (pDone === pTotal) {
+            statusClass = "completed";
+            statusLabel = "Completed";
+            completedStages += 1;
+          } else if (pDone > 0) {
+            statusClass = "in-progress";
+            statusLabel = "In Progress";
+          }
+
+          if (!nextTask) {
+            const firstIncomplete = p.tasks.find((t) => !t.done);
+            if (firstIncomplete) {
+              nextTask = firstIncomplete.label;
+              nextTaskTargetPhase = p.id;
+            }
+          }
+
+          const isOpen = openPhaseId === p.id;
+          return `
+            <div class="phase-item ${isOpen ? "open" : ""}" data-phase="${p.id}">
+              <button type="button" class="phase-toggle" data-toggle="${p.id}">
+                <div class="phase-num">${p.number}</div>
+                <div class="phase-meta">
+                  <div class="phase-title-row">
+                    <span class="phase-title">${p.title}</span>
+                    <span class="status-badge ${statusClass}">${statusLabel}</span>
+                  </div>
+                  <div class="phase-desc">${p.desc}</div>
+                  <div class="phase-progress-wrap">
+                    <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+                    <span class="phase-pct">${pct}% (${pDone}/${pTotal})</span>
+                  </div>
+                </div>
+                <i data-lucide="chevron-down" class="chevron" style="width:18px;height:18px;"></i>
+              </button>
+              <div class="phase-body">
+                <ul class="task-list">
+                  ${p.tasks.map((t) => `
+                    <li class="task-item ${t.done ? "done" : ""}">
+                      <label>
+                        <input type="checkbox" data-task="${t.id}" ${t.done ? "checked" : ""} />
+                        <span>${t.label}</span>
+                      </label>
+                    </li>
+                  `).join("")}
+                </ul>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        const overallPct = totalTasks ? Math.round((doneTasks / totalTasks) * 100) : 0;
+        document.getElementById("stat-overall").textContent = `${overallPct}%`;
+        document.getElementById("stat-overall-bar").style.width = `${overallPct}%`;
+        document.getElementById("stat-tasks").textContent = `${doneTasks} / ${totalTasks}`;
+        document.getElementById("stat-stages").textContent = `${completedStages} / ${ROADMAP_PHASES.length}`;
+        document.getElementById("next-task-text").textContent = nextTask || "All roadmap tasks completed! Great job.";
+
+        listEl.querySelectorAll("[data-toggle]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            openPhaseId = openPhaseId === btn.dataset.toggle ? null : btn.dataset.toggle;
+            render();
+          });
+        });
+
+        listEl.querySelectorAll("[data-task]").forEach((chk) => {
+          chk.addEventListener("change", () => {
+            const tid = chk.dataset.task;
+            ROADMAP_PHASES.forEach((p) => {
+              const t = p.tasks.find((x) => x.id === tid);
+              if (t) t.done = chk.checked;
+            });
+            saveState();
+            render();
+          });
+        });
+
+        if (window.lucide) lucide.createIcons();
+      }
+
+      document.getElementById("continue-btn").addEventListener("click", () => {
+        if (nextTaskTargetPhase) {
+          openPhaseId = nextTaskTargetPhase;
+          render();
+          const el = document.querySelector(`[data-phase="${nextTaskTargetPhase}"]`);
+          if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+      });
+
+      const sidebar = document.getElementById("sidebar");
+      const overlay = document.getElementById("sidebar-overlay");
+      document.getElementById("menu-btn").addEventListener("click", () => {
+        sidebar.classList.toggle("open");
+        overlay.classList.toggle("open");
+      });
+      overlay.addEventListener("click", () => {
+        sidebar.classList.remove("open");
+        overlay.classList.remove("open");
+      });
+
+      loadState();
+      render();
+    })();
+  </script>
+</body>
+</html>
