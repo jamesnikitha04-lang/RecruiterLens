@@ -112,8 +112,8 @@
         2025–26). Click any company to view its full historical profile.</p>
     </div>
 
-    <!-- Search, Filter, Sort & Compare Controls -->
-    <section class="charcoal-card rounded-2xl p-5 space-y-4">
+    <!-- Search, Filter & Sort Controls -->
+    <section class="charcoal-card rounded-2xl p-5">
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <div>
           <label class="block text-xs text-zinc-400 mb-1">Search Company</label>
@@ -143,31 +143,6 @@
           </select>
         </div>
       </div>
-
-      <!-- Compare Two Companies -->
-      <div class="pt-3 border-t border-white/10 flex flex-col sm:flex-row items-stretch sm:items-end gap-3">
-        <div class="flex-1">
-          <label class="block text-xs text-zinc-400 mb-1">Compare Company A</label>
-          <select id="compare-a"
-            class="w-full bg-black/60 border border-white/15 rounded-lg px-3 py-2 text-sm text-white"></select>
-        </div>
-        <div class="flex-1">
-          <label class="block text-xs text-zinc-400 mb-1">Compare Company B</label>
-          <select id="compare-b"
-            class="w-full bg-black/60 border border-white/15 rounded-lg px-3 py-2 text-sm text-white"></select>
-        </div>
-        <button id="compare-btn"
-          class="crimson-btn px-5 py-2 rounded-lg text-sm font-semibold cursor-pointer">Compare</button>
-      </div>
-    </section>
-
-    <!-- Comparison Panel -->
-    <section id="compare-panel" class="hidden charcoal-card rounded-2xl p-6 border border-red-500/40">
-      <div class="flex items-center justify-between mb-4">
-        <h2 class="text-sm font-bold uppercase tracking-wider text-red-400">Side-by-Side Company Comparison</h2>
-        <button id="close-compare" class="text-xs text-zinc-400 hover:text-white cursor-pointer">Close</button>
-      </div>
-      <div id="compare-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
     </section>
 
     <!-- Selected Company Detail Panel -->
@@ -201,8 +176,6 @@
       const yearSelect = document.getElementById("filter-year");
       const sortSelect = document.getElementById("sort-by");
       const companyGrid = document.getElementById("company-grid");
-      const compareA = document.getElementById("compare-a");
-      const compareB = document.getElementById("compare-b");
 
       function buildCompanyProfiles(rows) {
         const map = {};
@@ -290,23 +263,6 @@
       }
 
       document.getElementById("close-detail").addEventListener("click", () => document.getElementById("detail-panel").classList.add("hidden"));
-      document.getElementById("close-compare").addEventListener("click", () => document.getElementById("compare-panel").classList.add("hidden"));
-
-      document.getElementById("compare-btn").addEventListener("click", () => {
-        const c1 = COMPANIES.find((c) => c.name === compareA.value);
-        const c2 = COMPANIES.find((c) => c.name === compareB.value);
-        if (!c1 || !c2) return;
-        document.getElementById("compare-grid").innerHTML = [c1, c2].map((c) => `
-          <div class="p-4 rounded-xl bg-black/50 border border-white/10 space-y-2 text-xs">
-            <h3 class="text-base font-bold text-white">${c.name}</h3>
-            <p class="text-zinc-400">Total Offers: <strong class="text-red-400">${c.totalOffers}</strong></p>
-            <p class="text-zinc-400">Hiring Frequency: <strong class="text-white">${c.years.length}/${TOTAL_DATASET_YEARS} years</strong></p>
-            <p class="text-zinc-400">Branches: <span class="text-zinc-200">${c.branches.join(", ")}</span></p>
-            <p class="text-zinc-400">Year-Wise: ${c.years.map((y) => `${y} (${c.yearOffers[y]})`).join(", ")}</p>
-          </div>
-        `).join("");
-        document.getElementById("compare-panel").classList.remove("hidden");
-      });
 
       [searchInput, branchSelect, yearSelect, sortSelect].forEach((el) => el.addEventListener("input", renderDirectory));
 
@@ -319,11 +275,6 @@
           TOTAL_DATASET_YEARS = (data.years || []).length || 4;
           APPROVED_BRANCHES.forEach((b) => branchSelect.insertAdjacentHTML("beforeend", `<option value="${b}">${b}</option>`));
           (data.years || []).forEach((y) => yearSelect.insertAdjacentHTML("beforeend", `<option value="${y}">${y}</option>`));
-          COMPANIES.slice().sort((a, b) => a.name.localeCompare(b.name)).forEach((c) => {
-            compareA.insertAdjacentHTML("beforeend", `<option value="${c.name}">${c.name}</option>`);
-            compareB.insertAdjacentHTML("beforeend", `<option value="${c.name}">${c.name}</option>`);
-          });
-          if (COMPANIES.length > 1) compareB.selectedIndex = 1;
           renderDirectory();
         });
     })();
