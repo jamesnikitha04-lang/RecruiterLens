@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -7,42 +8,83 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://unpkg.com/lucide@latest"></script>
   <style>
-    body { background-color: #090916; color: #F7F7FF; font-family: 'Inter', system-ui, sans-serif; }
-    .charcoal-card { background: #17172B; border: 1px solid #292943; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35); transition: border-color 0.2s ease, transform 0.2s ease; }
-    .charcoal-card:hover { background: #1D1D35; border-color: #7955F5; }
-    .crimson-btn { background: #7955F5; color: #F7F7FF; }
-    .crimson-btn:hover { background: #9B7CFF; }
-    header, footer { background: #0C0C1B !important; border-color: #292943 !important; }
-    [class*="text-white"], [class*="text-zinc-"], [class*="text-red-"] { color: #F7F7FF !important; }
-    [class*="bg-black"] { background-color: #1D1D35 !important; }
-    [class*="border-white"] { border-color: #292943 !important; }
+    body {
+      background-color: #090916;
+      color: #F7F7FF;
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+
+    .charcoal-card {
+      background: #17172B;
+      border: 1px solid #292943;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .charcoal-card:hover {
+      background: #1D1D35;
+      border-color: #7955F5;
+    }
+
+    .crimson-btn {
+      background: #7955F5;
+      color: #F7F7FF;
+    }
+
+    .crimson-btn:hover {
+      background: #9B7CFF;
+    }
+
+    header,
+    footer {
+      background: #0C0C1B !important;
+      border-color: #292943 !important;
+    }
+
+    [class*="text-white"],
+    [class*="text-zinc-"],
+    [class*="text-red-"] {
+      color: #F7F7FF !important;
+    }
+
+    [class*="bg-black"] {
+      background-color: #1D1D35 !important;
+    }
+
+    [class*="border-white"] {
+      border-color: #292943 !important;
+    }
   </style>
 </head>
+
 <body class="min-h-screen flex flex-col antialiased md:pl-56">
 
   <!-- Left Sidebar Navigation -->
-  <aside class="hidden md:flex md:flex-col fixed top-0 left-0 bottom-0 w-56 z-40 border-r border-[#292943] bg-[#101021] p-4 gap-1">
-    <div class="flex items-center justify-between px-2 pb-4 mb-2 border-b border-[#292943]">
-      <a href="/" class="flex items-center gap-2.5">
-        <div class="w-8 h-8 rounded-lg flex items-center justify-center text-white" style="background: linear-gradient(135deg, #7955F5, #A78BFA); box-shadow: 0 0 16px rgba(121,85,245,0.45);">
-          <i data-lucide="graduation-cap" class="w-4 h-4"></i>
-        </div>
-        <div>
-          <div class="text-sm font-bold text-[#F7F7FF] leading-tight">RecruiterLens</div>
-          <div class="text-[9px] tracking-widest text-[#9B7CFF] font-semibold">AI CAREER OS</div>
-        </div>
-      </a>
-      <span class="p-1 rounded-md border border-[#292943] text-[#9999B2]"><i data-lucide="panel-left-close" class="w-3.5 h-3.5"></i></span>
+  <aside
+    class="hidden md:flex md:flex-col fixed top-0 left-0 bottom-0 w-56 z-40 border-r border-[#292943] bg-[#101021] p-4 gap-1">
+    <div class="flex items-center gap-2.5 px-2 pb-4 mb-2 border-b border-[#292943]">
+      <div class="w-8 h-8 rounded-lg flex items-center justify-center font-bold text-sm text-white"
+        style="background: linear-gradient(135deg, #7955F5, #A78BFA);">R</div>
+      <div>
+        <div class="text-sm font-bold text-[#F7F7FF] leading-tight">RecruiterLens</div>
+        <div class="text-[9px] tracking-widest text-[#9B7CFF] font-semibold">AI CAREER OS</div>
+      </div>
     </div>
     <div class="text-[10px] font-bold tracking-widest text-[#9999B2] uppercase px-3 py-2">MAIN MENU</div>
-    <a href="/" class="flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-sm font-medium text-[#9999B2] hover:text-[#F7F7FF] hover:bg-[#1D1D35] transition"><i data-lucide="layout-dashboard" class="w-4 h-4"></i> Dashboard</a>
-    <a href="/companies" class="flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-sm font-semibold bg-[#7955F5]/20 border border-[#7955F5]/50 text-[#F7F7FF]"><i data-lucide="building-2" class="w-4 h-4"></i> Company Explorer</a>
-    <a href="/branches" class="flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-sm font-medium text-[#9999B2] hover:text-[#F7F7FF] hover:bg-[#1D1D35] transition"><i data-lucide="git-compare" class="w-4 h-4"></i> Branch Comparison</a>
-    <a href="/analytics" class="flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-sm font-medium text-[#9999B2] hover:text-[#F7F7FF] hover:bg-[#1D1D35] transition"><i data-lucide="bar-chart-3" class="w-4 h-4"></i> Analytics</a>
-    <a href="/roadmap" class="flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-sm font-medium text-[#9999B2] hover:text-[#F7F7FF] hover:bg-[#1D1D35] transition"><i data-lucide="sparkles" class="w-4 h-4"></i> Career Roadmap</a>
-    <a href="/roadmap" class="flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-sm font-medium text-[#9999B2] hover:text-[#F7F7FF] hover:bg-[#1D1D35] transition"><i data-lucide="trending-up" class="w-4 h-4"></i> My Progress</a>
+    <a href="/"
+      class="px-3 py-2.5 rounded-lg text-sm font-medium text-[#9999B2] hover:text-[#F7F7FF] hover:bg-[#1D1D35] transition">Dashboard</a>
+    <a href="/companies"
+      class="px-3 py-2.5 rounded-lg text-sm font-semibold bg-[#7955F5]/20 border border-[#7955F5]/50 text-[#F7F7FF]">Company
+      Explorer</a>
+    <a href="/branches"
+      class="px-3 py-2.5 rounded-lg text-sm font-medium text-[#9999B2] hover:text-[#F7F7FF] hover:bg-[#1D1D35] transition">Branch
+      Comparison</a>
+    <a href="/analytics"
+      class="px-3 py-2.5 rounded-lg text-sm font-medium text-[#9999B2] hover:text-[#F7F7FF] hover:bg-[#1D1D35] transition">Analytics</a>
+    <a href="/roadmap"
+      class="px-3 py-2.5 rounded-lg text-sm font-medium text-[#9999B2] hover:text-[#F7F7FF] hover:bg-[#1D1D35] transition">Career
+      Roadmap</a>
   </aside>
 
   <header class="sticky top-0 z-40 w-full border-b border-white/10 bg-[#08080b]/90 backdrop-blur-md">
@@ -50,7 +92,8 @@
       <a href="/" class="flex items-center gap-3">
         <div class="w-9 h-9 rounded-lg crimson-btn flex items-center justify-center font-extrabold text-base">R</div>
         <span class="text-lg font-bold text-white">RecruiterLens</span>
-        <span class="hidden sm:inline-block text-[11px] uppercase tracking-widest text-red-400 font-semibold">Company Explorer</span>
+        <span class="hidden sm:inline-block text-[11px] uppercase tracking-widest text-red-400 font-semibold">Company
+          Explorer</span>
       </a>
       <nav class="flex md:hidden flex-wrap items-center gap-3 text-xs font-medium text-zinc-300">
         <a href="/" class="hover:text-white transition">Home</a>
@@ -65,7 +108,8 @@
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-8 space-y-6">
     <div>
       <h1 class="text-2xl sm:text-3xl font-extrabold text-white">Company Intelligence Explorer</h1>
-      <p class="text-xs sm:text-sm text-zinc-400">Searchable directory of all MIT Mysore campus recruiters (2022–23 to 2025–26). Click any company to view its full historical profile.</p>
+      <p class="text-xs sm:text-sm text-zinc-400">Searchable directory of all MIT Mysore campus recruiters (2022–23 to
+        2025–26). Click any company to view its full historical profile.</p>
     </div>
 
     <!-- Search, Filter, Sort & Compare Controls -->
@@ -73,23 +117,27 @@
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <div>
           <label class="block text-xs text-zinc-400 mb-1">Search Company</label>
-          <input id="search-company" type="text" placeholder="Type company name..." class="w-full bg-black/60 border border-white/15 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-red-500" />
+          <input id="search-company" type="text" placeholder="Type company name..."
+            class="w-full bg-black/60 border border-white/15 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-red-500" />
         </div>
         <div>
           <label class="block text-xs text-zinc-400 mb-1">Filter by Branch</label>
-          <select id="filter-branch" class="w-full bg-black/60 border border-white/15 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-red-500">
+          <select id="filter-branch"
+            class="w-full bg-black/60 border border-white/15 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-red-500">
             <option value="ALL">All Branches</option>
           </select>
         </div>
         <div>
           <label class="block text-xs text-zinc-400 mb-1">Filter by Year</label>
-          <select id="filter-year" class="w-full bg-black/60 border border-white/15 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-red-500">
+          <select id="filter-year"
+            class="w-full bg-black/60 border border-white/15 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-red-500">
             <option value="ALL">All Years</option>
           </select>
         </div>
         <div>
           <label class="block text-xs text-zinc-400 mb-1">Sort By</label>
-          <select id="sort-by" class="w-full bg-black/60 border border-white/15 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-red-500">
+          <select id="sort-by"
+            class="w-full bg-black/60 border border-white/15 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-red-500">
             <option value="offers">Total Historical Offers</option>
             <option value="frequency">Hiring Frequency (Years)</option>
           </select>
@@ -100,13 +148,16 @@
       <div class="pt-3 border-t border-white/10 flex flex-col sm:flex-row items-stretch sm:items-end gap-3">
         <div class="flex-1">
           <label class="block text-xs text-zinc-400 mb-1">Compare Company A</label>
-          <select id="compare-a" class="w-full bg-black/60 border border-white/15 rounded-lg px-3 py-2 text-sm text-white"></select>
+          <select id="compare-a"
+            class="w-full bg-black/60 border border-white/15 rounded-lg px-3 py-2 text-sm text-white"></select>
         </div>
         <div class="flex-1">
           <label class="block text-xs text-zinc-400 mb-1">Compare Company B</label>
-          <select id="compare-b" class="w-full bg-black/60 border border-white/15 rounded-lg px-3 py-2 text-sm text-white"></select>
+          <select id="compare-b"
+            class="w-full bg-black/60 border border-white/15 rounded-lg px-3 py-2 text-sm text-white"></select>
         </div>
-        <button id="compare-btn" class="crimson-btn px-5 py-2 rounded-lg text-sm font-semibold cursor-pointer">Compare</button>
+        <button id="compare-btn"
+          class="crimson-btn px-5 py-2 rounded-lg text-sm font-semibold cursor-pointer">Compare</button>
       </div>
     </section>
 
@@ -136,7 +187,8 @@
   </main>
 
   <footer class="border-t border-white/10 bg-[#08080b] px-6 py-4 text-center text-xs text-zinc-500">
-    RecruiterLens provides information based on historical MIT Mysore placement data. Past hiring records do not guarantee future recruitment drives.
+    RecruiterLens provides information based on historical MIT Mysore placement data. Past hiring records do not
+    guarantee future recruitment drives.
   </footer>
 
   <script>
@@ -277,6 +329,6 @@
     })();
   </script>
   <script src="/UI/chatbot.js"></script>
-  <script>if (window.lucide) lucide.createIcons();</script>
 </body>
+
 </html>
